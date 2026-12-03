@@ -20,7 +20,7 @@ export default function StandardQrCreator() {
     }
     if(kind==="email")return "mailto:"+v+(emailSubject.trim()?"?subject="+encodeURIComponent(emailSubject.trim()):"");
     if(kind==="phone")return "tel:"+v.replace(/[^+0-9]/g,"");
-    if(kind==="wifi")return "WIFI:T:"+wifiSecurity+";S:"+v.replace(/[\\;,:"]/g,"\\if(kind==="wifi")return "WIFI:T:"+wifiSecurity+";S:"+v.replace(/[\\;,:"]/g,"\\$&")+";P:"+wifiPassword.replace(/[\\;,:"]/g,"\\$&")+";;";")+";"+(wifiSecurity==="nopass"?"":"P:"+wifiPassword.replace(/[\\;,:"]/g,"\\if(kind==="wifi")return "WIFI:T:"+wifiSecurity+";S:"+v.replace(/[\\;,:"]/g,"\\$&")+";P:"+wifiPassword.replace(/[\\;,:"]/g,"\\$&")+";;";")+";")+";";
+    if(kind==="wifi"){const escapeWifi=(part:string)=>part.replace(/([\\;,:"])/g,"\\$1");return "WIFI:T:"+wifiSecurity+";S:"+escapeWifi(v)+";"+(wifiSecurity==="nopass"?"":"P:"+escapeWifi(wifiPassword)+";")+";";}
     return v;
   },[kind,value,emailSubject,wifiPassword,wifiSecurity]);
   const valid=!!encoded && (kind!=="link" || /^https?:\/\//.test(encoded)) && (kind!=="email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) && (kind!=="phone" || value.replace(/\D/g,"").length>=5);
