@@ -21,14 +21,14 @@ export default function HostedProfileCreator() {
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to create profile."); }
     finally { setBusy(false); }
   }
-  return <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:py-16">
+  return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-14">
     <div className="mx-auto max-w-2xl">
       <a href="/" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← Back to Qrivora</a>
-      <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:mt-6 sm:p-10">
         <p className="text-xs font-bold uppercase tracking-[.2em] text-slate-500">No account required</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight">Create your hosted profile</h1>
-        <p className="mt-3 text-slate-600">Bring your links together on one page. Your private edit key is issued once and is not recoverable.</p>
-        {!result ? <form onSubmit={submit} className="mt-8 space-y-5">
+        <p className="mt-3 text-slate-600">One page for all your links. Save your private edit key; it cannot be recovered.</p>
+        {!result ? <form onSubmit={submit} className="mt-7 space-y-4">
           <label className="block text-sm font-semibold">Your name<input required maxLength={80} value={displayName} onChange={e=>setDisplayName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" placeholder="Alex Morgan"/></label>
           <label className="block text-sm font-semibold">Profile URL slug<input required minLength={3} maxLength={30} pattern="[a-z0-9][a-z0-9-]*[a-z0-9]" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,""))} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" placeholder="alex-morgan"/><span className="mt-1 block text-xs font-normal text-slate-500">Your link: {window.location.origin}/p/{slug || "your-name"}</span></label>
           <label className="block text-sm font-semibold">Headline<input maxLength={120} value={headline} onChange={e=>setHeadline(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" placeholder="Designer · Creator · Founder"/></label>
