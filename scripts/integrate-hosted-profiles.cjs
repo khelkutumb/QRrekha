@@ -138,7 +138,7 @@ if (!source.includes("HostedProfileCreator")) {
       "your next introduction"
     ]);
     document.querySelectorAll("body *").forEach(node => {
-      if (unwanted.has(normalize(node.textContent)) && ![...node.children].some(child => normalize(child.textContent) === normalize(node.textContent))) {
+      if (unwanted.has(normalize(node.innerText || node.textContent)) && ![...node.children].some(child => normalize(child.innerText || child.textContent) === normalize(node.innerText || node.textContent))) {
         node.style.setProperty("display", "none", "important");
       }
     });
@@ -150,7 +150,7 @@ if (!source.includes("HostedProfileCreator")) {
       }
     });
 
-    const featureHeading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.textContent) === "make it easy to find you");
+    const featureHeading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.innerText || node.textContent) === "make it easy to find you");
     const featureSection = featureHeading && (featureHeading.closest("section") || featureHeading.parentElement?.parentElement);
     if (featureSection) {
       featureSection.style.setProperty("min-height", "0", "important");
@@ -217,7 +217,7 @@ if (!source.includes("HostedProfileCreator")) {
     });
   };
   const polishReadySection = () => {
-    const heading = [...document.querySelectorAll("h1,h2,h3,h4")].find(node => normalize(node.textContent) === "ready in a few moments");
+    const heading = [...document.querySelectorAll("h1,h2,h3,h4")].find(node => normalize(node.innerText || node.textContent) === "ready in a few moments");
     if (!heading) return;
     const section = heading.closest("section") || heading.parentElement?.parentElement;
     if (!section) return;
@@ -585,7 +585,7 @@ function QrivoraRoot() {
   if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
   if (path === "/hosted") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
-  if (path === "/") return <><App /><AccountMenu /><SiteFooter /></>;
+  if (path === "/") return <><App /><AccountMenu /></>;
   return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to Qrivora</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
 }
 
