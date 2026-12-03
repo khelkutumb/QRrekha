@@ -141,8 +141,8 @@ async function authenticatedUser(req: Request): Promise<string | null> {
   const user = await authenticatedAccount(req);
   return user?.id ?? null;
 }
-function isQrivoraAdmin(user: { app_metadata?: Record<string, unknown> } | null) {
-  return user?.app_metadata?.qrivora_role === "admin";
+function isQrivoraAdmin(user: { email?: string; email_confirmed_at?: string | null } | null) {
+  return user?.email?.toLowerCase() === "khelkutumb@gmail.com" && !!user.email_confirmed_at;
 }
 function hasRecentAuthentication(req: Request, maxAgeSeconds = 300) {
   const match = (req.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
@@ -165,6 +165,32 @@ async function handle(req: Request) {
   if (req.method === "OPTIONS") return response({ ok: true }, 200, origin);
   if (req.method === "GET") {
     const url = new URL(req.url);
+    if (url.searchParams.get("admin") === "overview") {
+      const admin = await authenticatedAccount(req);
+      if (!isQrivoraAdmin(admin)) return response({ error: "Administrator access is restricted to the verified Qrivora owner account." }, 403, origin);
+      if (!await rateLimit(req, "admin-overview", 30, 60)) return response({ error: "Too many requests." }, 429, origin);
+      const [{ data: userPage, error: userError }, { data: profiles, error: profileError }, { data: reports, error: reportError }, { data: accountProfiles, error: accountProfileError }] = await Promise.all([
+        supabase.auth.admin.listUsers({ page: 1, perPage: 100 }),
+        supabase.from("profiles").select("id,slug,display_name,owner_id,is_published,created_at,updated_at").order("created_at", { ascending: false }).limit(200),
+        supabase.from("profile_reports").select("id,status").limit(1000),
+        supabase.from("user_profiles").select("user_id,username,full_name,avatar_url,created_at").limit(200)
+      ]);
+      if (userError || profileError || reportError || accountProfileError) return response({ error: "Unable to load the admin overview." }, 500, origin);
+      const users = (userPage?.users ?? []).map(user => ({
+        id: user.id, email: user.email, created_at: user.created_at,
+        last_sign_in_at: user.last_sign_in_at, email_confirmed_at: user.email_confirmed_at,
+        banned_until: user.banned_until ?? null
+      }));
+      return response({
+        users, profiles: profiles ?? [], accountProfiles: accountProfiles ?? [],
+        stats: {
+          totalUsers: users.length, totalSocialProfiles: (profiles ?? []).length,
+          publishedProfiles: (profiles ?? []).filter(p => p.is_published).length,
+          totalReports: (reports ?? []).length, openReports: (reports ?? []).filter(r => r.status === "new").length
+        },
+        userListLimited: users.length === 100
+      }, 200, origin);
+    }
     if (url.searchParams.get("admin") === "reports") {
       const admin = await authenticatedAccount(req);
       if (!isQrivoraAdmin(admin)) return response({ error: "Administrator access is required." }, 403, origin);
