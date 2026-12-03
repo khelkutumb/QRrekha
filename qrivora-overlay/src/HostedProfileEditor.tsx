@@ -12,6 +12,7 @@ export default function HostedProfileEditor() {
   const [loaded,setLoaded] = useState(false);
   const [busy,setBusy] = useState(false);
   const [message,setMessage] = useState("");
+  const [newKey,setNewKey] = useState("");
   const [error,setError] = useState("");
   async function load() {
     setBusy(true); setError(""); setMessage("");
@@ -34,7 +35,7 @@ export default function HostedProfileEditor() {
   async function rotate() {
     if (!confirm("Rotate your edit key? The current key will stop working.")) return;
     setBusy(true); setError(""); setMessage("");
-    try { const r=await rotateHostedProfileKey(slug.trim().toLowerCase(),editKey); setEditKey(r.editKey); setMessage("New edit key: copy and save it now. The previous key no longer works."); }
+    try { const r=await rotateHostedProfileKey(slug.trim().toLowerCase(),editKey); setEditKey(r.editKey); setNewKey(r.editKey); setMessage("New edit key issued. Copy and save it now; the previous key no longer works."); }
     catch(e) { setError(e instanceof Error ? e.message : "Unable to rotate key."); }
     finally { setBusy(false); }
   }
@@ -55,6 +56,7 @@ export default function HostedProfileEditor() {
         <label className="text-sm font-semibold">Private edit key<input type="password" value={editKey} onChange={e=>setEditKey(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" placeholder="64-character key"/></label>
       </div>
       <button onClick={load} disabled={busy || !slug} className="mt-4 rounded-xl border border-slate-300 px-5 py-3 font-semibold disabled:opacity-50">{busy ? "Loading…" : "Load profile"}</button>
+      {newKey && <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4"><p className="text-xs font-bold uppercase tracking-wide text-amber-900">New edit key — save it now</p><p className="mt-2 break-all font-mono text-xs text-amber-950">{newKey}</p><button type="button" onClick={()=>navigator.clipboard?.writeText(newKey)} className="mt-3 rounded-lg border border-amber-400 px-3 py-2 text-sm font-semibold text-amber-950">Copy new key</button></div>}
       {loaded && <form onSubmit={save} className="mt-8 space-y-5">
         <label className="block text-sm font-semibold">Display name<input value={displayName} maxLength={80} onChange={e=>setDisplayName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal"/></label>
         <label className="block text-sm font-semibold">Headline<input value={headline} maxLength={120} onChange={e=>setHeadline(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal"/></label>
