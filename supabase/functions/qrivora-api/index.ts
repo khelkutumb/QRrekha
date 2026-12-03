@@ -144,6 +144,19 @@ async function authenticatedUser(req: Request): Promise<string | null> {
 function isQrivoraAdmin(user: { app_metadata?: Record<string, unknown> } | null) {
   return user?.app_metadata?.qrivora_role === "admin";
 }
+function hasRecentAuthentication(req: Request, maxAgeSeconds = 300) {
+  const match = (req.headers.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  if (!match) return false;
+  try {
+    const payloadPart = match[1].split(".")[1];
+    if (!payloadPart) return false;
+    const normalized = payloadPart.replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(normalized));
+    const issuedAt = Number(payload.iat);
+    const age = Date.now() / 1000 - issuedAt;
+    return Number.isFinite(issuedAt) && age >= 0 && age <= maxAgeSeconds;
+  } catch { return false; }
+}
 
 async function handle(req: Request) {
   const origin = req.headers.get("origin");
@@ -201,6 +214,7 @@ async function handle(req: Request) {
   if (action === "delete-account") {
     const account = await authenticatedAccount(req);
     if (!account) return response({ error: "Please sign in again before deleting your account." }, 401, origin);
+    if (!hasRecentAuthentication(req)) return response({ error: "Please confirm your password again before deleting your account." }, 401, origin);
     if (!await rateLimit(req, "account-delete:" + account.id, 3, 3600)) {
       return response({ error: "Account deletion limit reached. Please try again later." }, 429, origin);
     }
