@@ -24,7 +24,34 @@ export default function HostedProfile({ slug }: { slug: string }) {
 
   useEffect(() => {
     let live = true;
-    fetchHostedProfile(slug).then(value => { if (live) setData(value); })
+    fetchHostedProfile(slug).then(value => {
+      if (!live) return;
+      setData(value);
+      const title = value.profile.display_name + " | Qrivora";
+      const description = (value.profile.bio || value.profile.headline || ("View " + value.profile.display_name + "'s links on Qrivora.")).slice(0, 200);
+      const canonicalUrl = window.location.origin + "/p/" + encodeURIComponent(slug);
+      document.title = title;
+      const setMeta = (attribute: "name" | "property", key: string, content: string) => {
+        let tag = document.querySelector(`meta[${attribute}="${key}"]`) as HTMLMetaElement | null;
+        if (!tag) {
+          tag = document.createElement("meta");
+          tag.setAttribute(attribute, key);
+          document.head.appendChild(tag);
+        }
+        tag.content = content;
+      };
+      setMeta("name", "description", description);
+      setMeta("property", "og:title", title);
+      setMeta("property", "og:description", description);
+      setMeta("property", "og:url", canonicalUrl);
+      let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+      }
+      canonical.href = canonicalUrl;
+    })
       .catch(e => { if (live) setError(e.message || "Profile not found."); })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
