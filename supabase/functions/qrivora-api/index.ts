@@ -46,7 +46,8 @@ function validHttps(value: unknown): value is string {
     const url = new URL(value);
     const host = url.hostname.toLowerCase();
     if (url.protocol !== "https:" || url.username || url.password) return false;
-    if (!host.includes(".") || host === "localhost" || host.endsWith(".localhost")) return false;
+    if (!host.includes(".") || host === "localhost" || host.endsWith(".localhost") ||
+      host.endsWith(".local") || host.endsWith(".internal")) return false;
     if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(":")) return false;
     return true;
   } catch { return false; }
@@ -146,6 +147,7 @@ async function handle(req: Request) {
     if (url.searchParams.get("mine") === "1") {
       const ownerId = await authenticatedUser(req);
       if (!ownerId) return response({ error: "Please sign in to view your profiles." }, 401, origin);
+      if (!await rateLimit(req, "mine", 60, 60)) return response({ error: "Too many requests. Please try again shortly." }, 429, origin);
       const { data: profiles, error } = await supabase.from("profiles")
         .select("id,slug,display_name,headline,bio,avatar_url,cover_url,theme,is_published,created_at,updated_at")
         .eq("owner_id", ownerId).order("created_at", { ascending: false });
