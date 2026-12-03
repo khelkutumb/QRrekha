@@ -48,15 +48,15 @@ if (!source.includes("HostedProfileCreator")) {
   const root = String.raw`
 function QrivoraRoot() {
   const path = window.location.pathname;
-  if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup") || new URLSearchParams(window.location.search).has("code")) return <><AuthPage /><SiteFooter /></>;
+  if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup") || new URLSearchParams(window.location.search).has("code")) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
-  if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
-  if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AuthPage /><SiteFooter /></>;
-  if (["/about", "/help", "/privacy", "/terms", "/report"].includes(path)) return <><InfoPage page={path.slice(1) as "about" | "help" | "privacy" | "terms" | "report"} /><SiteFooter /></>;
-  if (path === "/admin" || path === "/admin/") return <><AdminDashboard /><SiteFooter /></>;
-  if (path === "/account" || path === "/account/") return <><AccountDashboard /><SiteFooter /></>;
-  if (path === "/hosted" || path === "/hosted/") return <><HostedProfileCreator /><SiteFooter /></>;
-  if (path === "/edit-profile" || path === "/edit-profile/") return <><HostedProfileEditor /><SiteFooter /></>;
+  if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /></>;
+  if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
+  if (["/about", "/help", "/privacy", "/terms", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "privacy" | "terms" | "report"} /><SiteFooter /></>;
+  if (path === "/admin" || path === "/admin/") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
+  if (path === "/account" || path === "/account/") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
+  if (path === "/hosted" || path === "/hosted/") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
+  if (path === "/edit-profile" || path === "/edit-profile/") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
   return <><App /><SiteFooter /><AccountMenu /></>;
 }
 
