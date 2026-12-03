@@ -103,7 +103,7 @@ function ReportForm() {
     {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
     {message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{message}</p>}
     <button disabled={busy} className="w-full rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50">{busy ? "Sending report…" : "Submit report"}</button>
-    <p className="text-xs leading-5 text-slate-500">Reports are rate-limited to reduce abuse. Submitting a report does not guarantee immediate action.</p>
+    <p className="text-xs leading-5 text-slate-500">Reports are rate-limited to reduce abuse. For follow-up, email <a className="font-semibold underline" href="mailto:khelkutumb@gmail.com?subject=Qrivora%20report">khelkutumb@gmail.com</a>. Submitting a report does not guarantee immediate action.</p>
   </form>;
 }
 
@@ -134,7 +134,7 @@ export default function InfoPage({ page }: { page: Page }) {
         <p className="mt-3 text-sm leading-7 text-slate-600">{answer}</p>
       </details>)}
     </div>
-    <p className="mt-7 border-t border-slate-100 pt-5 text-sm text-slate-600">Still stuck? For a public-profile safety concern, use <a href="/report" className="font-semibold text-slate-900 underline underline-offset-4">Report a profile</a>.</p>
+    <p className="mt-7 border-t border-slate-100 pt-5 text-sm text-slate-600">Still stuck? For support, email <a href="mailto:khelkutumb@gmail.com?subject=Qrivora%20support" className="font-semibold underline underline-offset-4">khelkutumb@gmail.com</a>, or <a href="/report" className="font-semibold text-slate-900 underline underline-offset-4">report a profile</a>.</p>
   </PageShell>;
 
   if (page === "contact") return <PageShell page={page}>
