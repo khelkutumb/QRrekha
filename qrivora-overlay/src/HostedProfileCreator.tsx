@@ -4,7 +4,7 @@ import { createHostedProfile, parseLinkLines } from "./qrivoraApi";
 import { qrivoraSupabase } from "./qrivoraAuth";
 
 type SocialLink = { id: number; label: string; url: string };
-const platforms = ["Instagram", "YouTube", "WhatsApp", "Facebook", "LinkedIn", "X", "Snapchat", "TikTok", "Website", "Email"];
+const platforms = ["Instagram", "YouTube", "WhatsApp", "Facebook", "LinkedIn", "TikTok", "X", "Snapchat", "Threads", "Telegram", "Pinterest", "Website"];
 function makeSlug(value: string) {
   return value.toLowerCase().trim().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30).replace(/-+$/g, "");
 }
@@ -56,6 +56,27 @@ export default function HostedProfileCreator() {
     setLinks(current => current.map(link => link.id === id ? {...link,[field]:value} : link));
   }
   function removeLink(id:number) { setLinks(current => current.filter(link => link.id !== id)); }
+  function moveLink(id:number, direction:-1|1) {
+    setLinks(current => {
+      const index = current.findIndex(link => link.id === id);
+      const target = index + direction;
+      if (index < 0 || target < 0 || target >= current.length) return current;
+      const next = [...current];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  }
+  function linkPlaceholder(label:string) {
+    const examples:Record<string,string> = {
+      Instagram:"instagram.com/username", YouTube:"youtube.com/@channel",
+      WhatsApp:"wa.me/919876543210", Facebook:"facebook.com/yourprofile",
+      LinkedIn:"linkedin.com/in/yourname", TikTok:"tiktok.com/@username",
+      X:"x.com/username", Snapchat:"snapchat.com/add/username",
+      Threads:"threads.net/@username", Telegram:"t.me/username",
+      Pinterest:"pinterest.com/username", Website:"yourwebsite.com"
+    };
+    return examples[label] || "https://…";
+  }
 
   async function publish(event: React.FormEvent) {
     event.preventDefault(); setError("");
@@ -124,7 +145,7 @@ export default function HostedProfileCreator() {
             <div className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-full bg-slate-900 text-sm font-bold text-white">2</span><div><h2 className="font-bold">Your social links</h2><p className="text-xs text-slate-500">Add the places you want people to visit · up to 10</p></div></div>
             <div className="mt-5 flex flex-wrap gap-2">{platforms.filter(p=>!links.some(l=>l.label.toLowerCase()===p.toLowerCase())).map(p=><button key={p} type="button" onClick={()=>addLink(p)} disabled={links.length>=10} className="rounded-full border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-slate-900 hover:bg-slate-50 disabled:opacity-40">＋ {p}</button>)}</div>
             {links.length===0&&<div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center"><p className="text-sm font-semibold text-slate-700">Add your first link</p><p className="mt-1 text-xs text-slate-500">Choose a platform above to get started.</p></div>}
-            <div className="mt-4 space-y-3">{links.map((link,i)=><div key={link.id} className="rounded-xl border border-slate-200 p-3"><div className="mb-2 flex items-center justify-between"><span className="text-xs font-bold text-slate-500">LINK {i+1}</span><button type="button" onClick={()=>removeLink(link.id)} className="text-xs font-semibold text-red-600">Remove</button></div><div className="grid gap-2 sm:grid-cols-[.65fr_1.35fr]"><input aria-label="Link label" maxLength={60} value={link.label} onChange={e=>updateLink(link.id,"label",e.target.value)} placeholder="Platform name" className="min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-slate-900"/><input aria-label={link.label+" URL"} type="text" inputMode="url" value={link.url} onChange={e=>updateLink(link.id,"url",e.target.value)} placeholder="https://…" className="min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-slate-900"/></div></div>)}</div>
+            <div className="mt-4 space-y-3">{links.map((link,i)=><div key={link.id} className="rounded-xl border border-slate-200 p-3"><div className="mb-2 flex items-center justify-between"><span className="text-xs font-bold text-slate-500">{link.label || "LINK"} · {i+1} OF {links.length}</span><div className="flex items-center gap-3"><button type="button" aria-label="Move link up" disabled={i===0} onClick={()=>moveLink(link.id,-1)} className="text-xs font-semibold text-slate-500 disabled:opacity-30">↑</button><button type="button" aria-label="Move link down" disabled={i===links.length-1} onClick={()=>moveLink(link.id,1)} className="text-xs font-semibold text-slate-500 disabled:opacity-30">↓</button><button type="button" onClick={()=>removeLink(link.id)} className="text-xs font-semibold text-red-600">Remove</button></div></div><div className="grid gap-2 sm:grid-cols-[.65fr_1.35fr]"><input aria-label="Link label" maxLength={60} value={link.label} onChange={e=>updateLink(link.id,"label",e.target.value)} placeholder="Platform name" className="min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-slate-900"/><input aria-label={link.label+" URL"} type="text" inputMode="url" value={link.url} onChange={e=>updateLink(link.id,"url",e.target.value)} placeholder={linkPlaceholder(link.label)} className="min-w-0 rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-slate-900"/></div></div>)}</div>
             {links.length>0&&<button type="button" onClick={()=>addLink("Website")} disabled={links.length>=10} className="mt-3 text-xs font-semibold text-slate-600 underline underline-offset-4 disabled:opacity-40">＋ Add another link</button>}
           </section>
           {error&&<p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
@@ -133,7 +154,7 @@ export default function HostedProfileCreator() {
         <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-5">
           <div className="flex items-center justify-between"><h2 className="text-sm font-bold">Live preview</h2><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500">PUBLIC PAGE</span></div>
           <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-5"><div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-slate-200 text-xl font-bold text-slate-600">{displayName.trim().slice(0,1).toUpperCase()||"Y"}</div><h3 className="mt-3 text-center text-xl font-bold">{displayName.trim()||"Your name"}</h3>{bio&&<p className="mt-2 text-center text-xs leading-5 text-slate-500">{bio}</p>}<div className="mt-5 space-y-2">{(links.length?links:[{id:0,label:"Your social link",url:""}]).map(link=><div key={link.id} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-center text-xs font-semibold">{link.label||"Social link"} <span className="text-slate-400">↗</span></div>)}</div></div>
-          <p className="mt-3 break-all text-center text-xs text-slate-400">{profileUrl}</p><p className="mt-4 text-xs leading-5 text-slate-500">Your profile is public when published. You can edit or unpublish it anytime from My Social QRs.</p>
+          <p className="mt-3 break-all text-center text-xs text-slate-400">{profileUrl}</p><p className="mt-4 text-xs leading-5 text-slate-500">Your profile is public when published. You can edit or unpublish it anytime from My Social QRs. Before printing, scan your downloaded QR with another phone to test it.</p>
         </aside>
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur sm:hidden"><button type="submit" disabled={busy} className="w-full rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-bold text-white disabled:opacity-50">{busy?"Publishing…":"Publish Social QR →"}</button></div>
       </form>
