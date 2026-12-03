@@ -245,11 +245,11 @@ if (!source.includes("HostedProfileCreator")) {
     const section = document.createElement("section");
     section.setAttribute("data-qrivora-three-steps", "true");
     section.setAttribute("aria-labelledby", "qrivora-steps-title");
-    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(48px,7vw,88px) auto;padding:0;color:inherit;box-sizing:border-box;";
+    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(48px,7vw,88px) auto;padding:0;color:var(--qr-text, inherit);box-sizing:border-box;";
     const heading = document.createElement("h2");
     heading.id = "qrivora-steps-title";
     heading.textContent = "How it works";
-    heading.style.cssText = "margin:0 0 28px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:inherit;";
+    heading.style.cssText = "margin:0 0 28px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:var(--qr-text, inherit)!important;";
     const grid = document.createElement("div");
     grid.style.cssText = "display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important;width:100%!important;";
     const steps = [
@@ -259,23 +259,23 @@ if (!source.includes("HostedProfileCreator")) {
     ];
     steps.forEach(step => {
       const card = document.createElement("article");
-      card.style.cssText = "position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-width:0!important;min-height:220px!important;width:100%!important;box-sizing:border-box!important;padding:26px!important;border:1px solid var(--border, #e8e8e8)!important;border-radius:20px!important;background:var(--card, #fff)!important;box-shadow:0 8px 28px rgba(0,0,0,.045)!important;text-align:left!important;";
+      card.style.cssText = "position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-width:0!important;min-height:220px!important;width:100%!important;box-sizing:border-box!important;padding:26px!important;border:1px solid var(--qr-border, #e3e8f0)!important;border-radius:20px!important;background:var(--qr-surface, #fff)!important;box-shadow:var(--qr-shadow, 0 8px 28px rgba(0,0,0,.045))!important;text-align:left!important;";
       const top = document.createElement("div");
       top.style.cssText = "width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;";
       const icon = document.createElement("div");
       icon.innerHTML = step.icon;
-      icon.style.cssText = "width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:var(--muted, #f3f3f3);color:var(--foreground, #171717);";
+      icon.style.cssText = "width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:var(--qr-accent-soft, #eeedff)!important;color:var(--qr-accent, #5145cd)!important;";
       icon.firstElementChild.style.cssText = "width:25px;height:25px;";
       const number = document.createElement("span");
       number.textContent = step.number;
-      number.style.cssText = "font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--muted-foreground, #888);";
+      number.style.cssText = "font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--qr-muted, #718096)!important;";
       top.append(icon,number);
       const title = document.createElement("h3");
       title.textContent = step.title;
-      title.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0 0 10px!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.025em!important;color:var(--foreground, #171717)!important;text-align:left!important;white-space:normal!important;";
+      title.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0 0 10px!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.025em!important;color:var(--qr-text, #172033)!important;text-align:left!important;white-space:normal!important;";
       const description = document.createElement("p");
       description.textContent = step.description;
-      description.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:1.7!important;font-weight:400!important;color:var(--muted-foreground, #6b6b6b)!important;text-align:left!important;white-space:normal!important;";
+      description.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:1.7!important;font-weight:400!important;color:var(--qr-text-secondary, #46536a)!important;text-align:left!important;white-space:normal!important;";
       card.append(top,title,description);
       grid.appendChild(card);
     });
