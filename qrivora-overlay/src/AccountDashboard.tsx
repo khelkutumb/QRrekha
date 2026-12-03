@@ -68,7 +68,7 @@ export default function AccountDashboard() {
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">My Social QRs</h1>
           <p className="mt-2 text-sm text-slate-600">{email}</p>
         </div>
-        <a href="/hosted" className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700">Create a Social QR</a>
+        <div className="flex flex-wrap gap-2"><a href="/profile-settings" className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Edit account profile</a><a href="/hosted" className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700">Create a Social QR</a></div>
       </div>
       {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {loading ? <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Loading your profiles…</div>
