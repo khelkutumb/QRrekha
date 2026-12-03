@@ -225,4 +225,4 @@ for (const page of pages) {
   fs.writeFileSync(output, html, "utf8");
 }
 
-console.log("Prerendered " + pages.length + " public Qrivora pages with route-specific content, metadata and structured data.");
+console.log("Prerendered " + pages.length + " public Qrivora pages with route-specific initial HTML, metadata and structured data.");
