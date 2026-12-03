@@ -71,7 +71,9 @@ export default function AccountDashboard() {
           </div>
           <p className="mt-3 text-sm text-slate-500">{profile.links.length} social {profile.links.length === 1 ? "link" : "links"}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <a href={`/p/${profile.slug}`} target="_blank" rel="noreferrer" className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white">View profile</a>
+            {profile.is_published
+              ? <a href={`/p/${profile.slug}`} target="_blank" rel="noreferrer" className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white">View profile</a>
+              : <span className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500">Not public</span>}
             <a href={`/edit-profile?slug=${encodeURIComponent(profile.slug)}`} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">Edit</a>
             <button onClick={()=>void remove(profile)} disabled={busySlug===profile.slug} className="rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 disabled:opacity-50">{busySlug===profile.slug ? "Deleting…" : "Delete"}</button>
           </div>
