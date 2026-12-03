@@ -34,6 +34,8 @@ export default function HostedProfileCreator() {
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
   const [bio, setBio] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [links, setLinks] = useState<SocialLink[]>([]);
   const [nextId, setNextId] = useState(1);
   const [busy, setBusy] = useState(false);
@@ -81,6 +83,23 @@ export default function HostedProfileCreator() {
     });
   }
 
+  async function uploadAvatar(file?: File) {
+    if (!file) return;
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) { setError("Choose a JPG, PNG or WebP image under 5 MB."); return; }
+    setUploadingAvatar(true); setError("");
+    try {
+      const { data: { user } } = await qrivoraSupabase.auth.getUser();
+      if (!user) throw new Error("Please sign in again.");
+      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = user.id + "/social-" + crypto.randomUUID() + "." + ext;
+      const { error } = await qrivoraSupabase.storage.from("qrivora-avatars").upload(path,file,{contentType:file.type,upsert:false});
+      if (error) throw error;
+      const { data } = qrivoraSupabase.storage.from("qrivora-avatars").getPublicUrl(path);
+      setAvatarUrl(data.publicUrl);
+    } catch(e) { setError(e instanceof Error ? e.message : "Unable to upload profile photo."); }
+    finally { setUploadingAvatar(false); }
+  }
+
   async function publish(event: React.FormEvent) {
     event.preventDefault();
     setError("");
@@ -100,7 +119,7 @@ export default function HostedProfileCreator() {
       const lines = filledLinks.map((link,i) => link.label.trim() + " | " + cleanLinks[i]).join("\n");
       const created = await createHostedProfile({
         slug:slug.trim().toLowerCase(), displayName:displayName.trim(), headline:"", bio:bio.trim(),
-        links:parseLinkLines(lines),
+        links:parseLinkLines(lines), avatarUrl,
       });
       setResult({slug:created.profile.slug});
       window.scrollTo({top:0,behavior:"smooth"});
@@ -180,8 +199,8 @@ export default function HostedProfileCreator() {
                 </label>
               </div>
               <div className="flex flex-row items-center gap-3 rounded-2xl bg-[#f5f6ff] p-4 sm:flex-col sm:justify-center sm:text-center">
-                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white text-xl font-bold text-indigo-700 shadow-sm ring-1 ring-indigo-100">{initials}</div>
-                <div><p className="text-xs font-bold text-slate-700">Your profile identity</p><p className="mt-1 text-[11px] leading-5 text-slate-500">Your name and intro appear at the top of your public page.</p></div>
+                <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white text-xl font-bold text-indigo-700 shadow-sm ring-1 ring-indigo-100">{avatarUrl?<img src={avatarUrl} alt="Profile photo preview" className="h-full w-full object-cover"/>:initials}</div>
+                <div><p className="text-xs font-bold text-slate-700">Your profile identity</p><p className="mt-1 text-[11px] leading-5 text-slate-500">Your name and intro appear at the top of your public page.</p><label className="mt-2 inline-flex cursor-pointer rounded-lg border border-indigo-200 bg-white px-3 py-2 text-[11px] font-semibold text-indigo-700">{uploadingAvatar?"Uploading…":avatarUrl?"Change photo":"Add profile photo"}<input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" disabled={uploadingAvatar} onChange={e=>void uploadAvatar(e.target.files?.[0])}/></label>{avatarUrl&&<button type="button" onClick={()=>setAvatarUrl(null)} className="ml-2 text-[11px] font-semibold text-rose-600">Remove</button>}</div>
               </div>
             </div>
           </section>
@@ -214,7 +233,7 @@ export default function HostedProfileCreator() {
           </section>
 
           {error&&<p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
-          <div className="hidden sm:block"><button type="submit" disabled={busy} className="w-full rounded-2xl bg-slate-950 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-slate-900/10 transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-60">{busy?"Creating your Social QR…":"Create my Social QR  →"}</button><p className="mt-3 text-center text-[11px] text-slate-400">You can edit your profile and links anytime after publishing.</p></div>
+          <div className="hidden sm:block"><button type="submit" disabled={busy || uploadingAvatar} className="w-full rounded-2xl bg-slate-950 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-slate-900/10 transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-60">{busy?"Creating your Social QR…":"Create my Social QR  →"}</button><p className="mt-3 text-center text-[11px] text-slate-400">You can edit your profile and links anytime after publishing.</p></div>
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-5">
