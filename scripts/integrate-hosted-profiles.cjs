@@ -39,7 +39,7 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
 `;
-  source = source.replace(marker, redirectLegacyQrFlow + "\n" + marker);
+  source = source.replace(marker, redirectLegacyQrFlow + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
