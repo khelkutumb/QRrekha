@@ -224,6 +224,71 @@ if (!source.includes("HostedProfileCreator")) {
       if (rect.width > 0 && rect.width <= 58 && rect.height <= 58) node.style.setProperty("display", "none", "important");
     });
   };
+  const polishReadySection = () => {
+    const heading = [...document.querySelectorAll("h1,h2,h3,h4")].find(node => normalize(node.textContent) === "ready in a few moments");
+    if (!heading) return;
+    const section = heading.closest("section") || heading.parentElement?.parentElement;
+    if (!section) return;
+    section.setAttribute("data-qrivora-ready-section", "true");
+    section.style.setProperty("width", "min(1080px, calc(100% - 40px))", "important");
+    section.style.setProperty("max-width", "1080px", "important");
+    section.style.setProperty("min-height", "0", "important");
+    section.style.setProperty("height", "auto", "important");
+    section.style.setProperty("margin", "clamp(36px, 5vw, 64px) auto", "important");
+    section.style.setProperty("padding", "clamp(22px, 4vw, 40px)", "important");
+    section.style.setProperty("box-sizing", "border-box", "important");
+    section.style.setProperty("border-radius", "24px", "important");
+    section.style.setProperty("overflow", "hidden", "important");
+    heading.style.setProperty("font-size", "clamp(28px, 4vw, 42px)", "important");
+    heading.style.setProperty("line-height", "1.08", "important");
+    heading.style.setProperty("letter-spacing", "-.045em", "important");
+    heading.style.setProperty("max-width", "680px", "important");
+    heading.style.setProperty("margin-inline", "auto", "important");
+    section.querySelectorAll("p").forEach(p => {
+      if (/add your links|download a qr/i.test(p.textContent)) {
+        p.style.setProperty("max-width", "660px", "important");
+        p.style.setProperty("margin-inline", "auto", "important");
+        p.style.setProperty("line-height", "1.65", "important");
+      }
+    });
+    const cards = [...section.querySelectorAll("article,[class*=card]")].filter(card => card !== section);
+    if (cards.length >= 3 && cards.every(card => card.parentElement === cards[0].parentElement)) {
+      const grid = cards[0].parentElement;
+      grid.style.setProperty("display", "grid", "important");
+      grid.style.setProperty("grid-template-columns", "repeat(3,minmax(0,1fr))", "important");
+      grid.style.setProperty("gap", "16px", "important");
+      grid.style.setProperty("align-items", "stretch", "important");
+      cards.forEach(card => {
+        card.style.setProperty("min-width", "0", "important");
+        card.style.setProperty("min-height", "148px", "important");
+        card.style.setProperty("height", "auto", "important");
+        card.style.setProperty("padding", "20px", "important");
+        card.style.setProperty("border-radius", "18px", "important");
+        card.style.setProperty("box-sizing", "border-box", "important");
+        card.style.setProperty("text-align", "left", "important");
+      });
+      if (!section.querySelector("[data-qrivora-ready-responsive]")) {
+        const style = document.createElement("style");
+        style.setAttribute("data-qrivora-ready-responsive", "true");
+        style.textContent = "@media(max-width:760px){[data-qrivora-ready-section] article,[data-qrivora-ready-section] [class*=card]{min-height:0!important}}@media(max-width:560px){[data-qrivora-ready-section]{width:calc(100% - 28px)!important;padding:22px 16px!important;border-radius:20px!important;margin:32px auto!important}[data-qrivora-ready-section] article,[data-qrivora-ready-section] [class*=card]{padding:17px!important}}";
+        section.appendChild(style);
+      }
+    }
+    section.querySelectorAll("a,button,[role=button]").forEach(control => {
+      if (!normalize(control.textContent || control.getAttribute("aria-label")).includes("build your profile")) return;
+      if (control.tagName === "A") control.setAttribute("href", "/hosted");
+      control.setAttribute("aria-label", "Build your profile");
+      control.setAttribute("data-qrivora-ready-cta", "true");
+      control.style.setProperty("display", "inline-flex", "important");
+      control.style.setProperty("align-items", "center", "important");
+      control.style.setProperty("justify-content", "center", "important");
+      control.style.setProperty("min-height", "48px", "important");
+      control.style.setProperty("padding", "12px 22px", "important");
+      control.style.setProperty("border-radius", "14px", "important");
+      control.style.setProperty("text-decoration", "none", "important");
+      control.style.setProperty("cursor", "pointer", "important");
+    });
+  };
   const removeOverlappedDesktopAction = () => {
     if (!window.matchMedia("(min-width: 768px)").matches) return;
     const controls = document.querySelector("[data-qrivora-controls='true']");
@@ -286,7 +351,7 @@ if (!source.includes("HostedProfileCreator")) {
     if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend",section);
     else main.appendChild(section);
   };
-  const run = () => { removeUnneededHeadings(); ensureThreeSteps(); removeOverlappedDesktopAction(); };
+  const run = () => { removeUnneededHeadings(); polishReadySection(); ensureThreeSteps(); removeOverlappedDesktopAction(); };
   run();
   const observer = new MutationObserver(run);
   observer.observe(document.documentElement, {childList:true,subtree:true});
