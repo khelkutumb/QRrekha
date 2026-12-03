@@ -129,13 +129,20 @@ async function replaceLinks(profileId: string, links: Array<{ platform: string; 
     if (error) throw error;
   }
 }
-async function authenticatedUser(req: Request): Promise<string | null> {
+async function authenticatedAccount(req: Request) {
   const authorization = req.headers.get("authorization") || "";
   const match = authorization.match(/^Bearer\s+(.+)$/i);
   if (!match) return null;
   const { data, error } = await supabase.auth.getUser(match[1]);
   if (error || !data.user) return null;
-  return data.user.id;
+  return data.user;
+}
+async function authenticatedUser(req: Request): Promise<string | null> {
+  const user = await authenticatedAccount(req);
+  return user?.id ?? null;
+}
+function isQrivoraAdmin(user: { app_metadata?: Record<string, unknown> } | null) {
+  return user?.app_metadata?.qrivora_role === "admin";
 }
 
 async function handle(req: Request) {
@@ -144,6 +151,16 @@ async function handle(req: Request) {
   if (req.method === "OPTIONS") return response({ ok: true }, 200, origin);
   if (req.method === "GET") {
     const url = new URL(req.url);
+    if (url.searchParams.get("admin") === "reports") {
+      const admin = await authenticatedAccount(req);
+      if (!isQrivoraAdmin(admin)) return response({ error: "Administrator access is required." }, 403, origin);
+      if (!await rateLimit(req, "admin-reports", 60, 60)) return response({ error: "Too many requests." }, 429, origin);
+      const { data: reports, error } = await supabase.from("profile_reports")
+        .select("id,profile_id,profile_slug,reason,details,status,created_at,reviewed_at")
+        .order("created_at", { ascending: false }).limit(100);
+      if (error) return response({ error: "Unable to load reports." }, 500, origin);
+      return response({ reports: reports ?? [] }, 200, origin);
+    }
     if (url.searchParams.get("mine") === "1") {
       const ownerId = await authenticatedUser(req);
       if (!ownerId) return response({ error: "Please sign in to view your profiles." }, 401, origin);
@@ -181,6 +198,31 @@ async function handle(req: Request) {
   let body: Record<string, unknown>;
   try { body = JSON.parse(raw); } catch { return response({ error: "Invalid JSON" }, 400, origin); }
   const action = body.action;
+  if (action === "moderate-report" || action === "unpublish-reported-profile") {
+    const admin = await authenticatedAccount(req);
+    if (!isQrivoraAdmin(admin)) return response({ error: "Administrator access is required." }, 403, origin);
+    if (!await rateLimit(req, "admin-moderate", 60, 60)) return response({ error: "Too many requests." }, 429, origin);
+    const reportId = body.reportId;
+    if (typeof reportId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(reportId)) {
+      return response({ error: "Invalid report reference." }, 400, origin);
+    }
+    const { data: report, error: reportLookupError } = await supabase.from("profile_reports")
+      .select("id,profile_id").eq("id", reportId).maybeSingle();
+    if (reportLookupError || !report) return response({ error: "Report not found." }, 404, origin);
+    if (action === "unpublish-reported-profile") {
+      if (!report.profile_id) return response({ error: "The reported profile is no longer available." }, 404, origin);
+      const { error: unpublishError } = await supabase.from("profiles")
+        .update({ is_published: false }).eq("id", report.profile_id);
+      if (unpublishError) return response({ error: "Unable to unpublish the reported profile." }, 500, origin);
+    }
+    const status = action === "unpublish-reported-profile" ? "reviewed" : body.status;
+    if (status !== "reviewed" && status !== "dismissed") return response({ error: "Invalid report status." }, 400, origin);
+    const { error: updateError } = await supabase.from("profile_reports").update({
+      status, reviewed_by: admin!.id, reviewed_at: new Date().toISOString(),
+    }).eq("id", reportId);
+    if (updateError) return response({ error: "Unable to update report status." }, 500, origin);
+    return response({ ok: true, status }, 200, origin);
+  }
   if (action === "report") {
     if (!await rateLimit(req, "report", 5, 3600)) {
       return response({ error: "Report limit reached. Please try again later." }, 429, origin);
