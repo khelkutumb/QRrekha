@@ -1,0 +1,32 @@
+const fs = require("node:fs");
+const path = "qrivora/src/main.tsx";
+let source = fs.readFileSync(path, "utf8");
+if (!source.includes("HostedProfileCreator")) {
+  const imports = [
+    'import HostedProfile from "./HostedProfile";',
+    'import HostedProfileCreator from "./HostedProfileCreator";',
+    'import HostedProfileEditor from "./HostedProfileEditor";'
+  ].join("\n") + "\n";
+  const importApp = /import\s+App\s+from\s+["'][^"']+["'];?\s*/;
+  if (!importApp.test(source)) throw new Error("Could not find the App import in main.tsx.");
+  source = source.replace(importApp, match => match + imports);
+  const marker = /ReactDOM\.createRoot\s*\(/;
+  if (!marker.test(source)) throw new Error("Could not find ReactDOM.createRoot in main.tsx.");
+  const root = `
+function QrivoraRoot() {
+  const path = window.location.pathname;
+  const profileMatch = path.match(/^\\/p\\/([a-z0-9-]+)\\/?$/);
+  if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
+  if (path === "/hosted" || path === "/hosted/") return <HostedProfileCreator />;
+  if (path === "/edit-profile" || path === "/edit-profile/") return <HostedProfileEditor />;
+  return <><App /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create hosted profile</a></>;
+}
+
+`;
+  source = source.replace(marker, root + "ReactDOM.createRoot(");
+  source = source.replace(/<App\s*\/>/, "<QrivoraRoot />");
+  fs.writeFileSync(path, source);
+  console.log("Integrated hosted profile routes and creator/editor entry points.");
+} else {
+  console.log("Hosted profile routes already integrated.");
+}
