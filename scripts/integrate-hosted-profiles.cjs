@@ -25,25 +25,6 @@ if (!source.includes("HostedProfileCreator")) {
 
   const marker = /ReactDOM\.createRoot\s*\(/;
   if (!marker.test(source)) throw new Error("Could not find ReactDOM.createRoot in main.tsx.");
-  const redirectLegacyQrFlow = String.raw`
-(function () {
-  if (window.location.pathname === "/hosted" || window.location.pathname === "/hosted/") return;
-  const legacyCopy = ["Downloadable profile", "Hosted profile", "SERVICE SETUP IN PROGRESS", "Where will you host your profile?"];
-  const redirectIfLegacyQrFlow = () => {
-    const text = document.body && document.body.innerText || "";
-    if (legacyCopy.every(label => text.includes(label))) {
-      window.location.replace("/hosted");
-      return true;
-    }
-    return false;
-  };
-  if (redirectIfLegacyQrFlow()) return;
-  const observer = new MutationObserver(() => {
-    if (redirectIfLegacyQrFlow()) observer.disconnect();
-  });
-  observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-})();
-`;
   const socialCreatorRouting = String.raw`
 (function () {
   if (window.__qrivoraSocialCreatorRouting) return;
@@ -547,7 +528,7 @@ fs.writeFileSync(
     "Disallow: /admin",
     "Sitemap: https://qrivora.pages.dev/sitemap.xml",
     "",
-  ].join("\\n")
+  ].join("\n")
 );
 fs.writeFileSync(
   publicDir + "/_headers",
