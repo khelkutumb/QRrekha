@@ -145,8 +145,10 @@ if (!source.includes("HostedProfileCreator")) {
       "three easy steps",
       "your next introduction"
     ]);
-    document.querySelectorAll("h1,h2,h3,h4,h5,p").forEach(node => {
-      if (unwanted.has(normalize(node.textContent))) node.style.setProperty("display", "none", "important");
+    document.querySelectorAll("body *").forEach(node => {
+      if (unwanted.has(normalize(node.textContent)) && ![...node.children].some(child => normalize(child.textContent) === normalize(node.textContent))) {
+        node.style.setProperty("display", "none", "important");
+      }
     });
     document.querySelectorAll("a,button,[role=button],[role=link]").forEach(node => {
       const label = normalize(node.textContent || node.getAttribute("aria-label"));
