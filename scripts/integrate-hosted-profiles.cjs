@@ -245,38 +245,45 @@ if (!source.includes("HostedProfileCreator")) {
     const section = document.createElement("section");
     section.setAttribute("data-qrivora-three-steps", "true");
     section.setAttribute("aria-labelledby", "qrivora-steps-title");
-    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(42px,7vw,84px) auto;padding:clamp(24px,4vw,42px);border:1px solid #e8e8e8;border-radius:24px;background:#fff;color:#171717;box-sizing:border-box;";
+    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(48px,7vw,88px) auto;padding:0;color:inherit;box-sizing:border-box;";
     const heading = document.createElement("h2");
     heading.id = "qrivora-steps-title";
     heading.textContent = "How it works";
-    heading.style.cssText = "margin:0 0 24px;text-align:center;font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.03em;color:inherit;";
+    heading.style.cssText = "margin:0 0 28px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:inherit;";
     const grid = document.createElement("div");
-    grid.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;";
+    grid.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;";
     const steps = [
-      ["01", "Add your links", "Choose the profiles you want to share"],
-      ["02", "Make it yours", "Add your name and a short introduction"],
-      ["03", "Download your QR", "Save it as a PNG or SVG file"]
+      { number:"01", title:"Add your links", description:"Choose the profiles you want to share", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72'/><path d='M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72'/></svg>" },
+      { number:"02", title:"Make it yours", description:"Add your name and a short introduction", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M5 21v-2a7 7 0 0 1 14 0v2'/></svg>" },
+      { number:"03", title:"Download your QR", description:"Save it as a PNG or SVG file", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><path d='M14 14h3v3h-3zM20 14v2M14 20h2M20 19v2'/></svg>" }
     ];
-    steps.forEach(([number, title, description]) => {
+    steps.forEach(step => {
       const card = document.createElement("article");
-      card.style.cssText = "min-width:0;padding:22px;border:1px solid #ededed;border-radius:16px;background:#fafafa;";
-      const numberEl = document.createElement("div");
-      numberEl.textContent = number;
-      numberEl.style.cssText = "margin-bottom:16px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#737373;";
-      const titleEl = document.createElement("h3");
-      titleEl.textContent = title;
-      titleEl.style.cssText = "margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;color:#171717;";
-      const descriptionEl = document.createElement("p");
-      descriptionEl.textContent = description;
-      descriptionEl.style.cssText = "margin:0;font-size:14px;line-height:1.6;color:#666;";
-      card.append(numberEl, titleEl, descriptionEl);
+      card.style.cssText = "position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:218px;padding:26px;border:1px solid var(--border, #e8e8e8);border-radius:20px;background:var(--card, #fff);box-shadow:0 8px 28px rgba(0,0,0,.045);";
+      const top = document.createElement("div");
+      top.style.cssText = "width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;";
+      const icon = document.createElement("div");
+      icon.innerHTML = step.icon;
+      icon.style.cssText = "width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:var(--muted, #f3f3f3);color:var(--foreground, #171717);";
+      icon.firstElementChild.style.cssText = "width:25px;height:25px;";
+      const number = document.createElement("span");
+      number.textContent = step.number;
+      number.style.cssText = "font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--muted-foreground, #888);";
+      top.append(icon,number);
+      const title = document.createElement("h3");
+      title.textContent = step.title;
+      title.style.cssText = "margin:0 0 9px;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.025em;color:var(--foreground, #171717);";
+      const description = document.createElement("p");
+      description.textContent = step.description;
+      description.style.cssText = "margin:0;font-size:14px;line-height:1.65;color:var(--muted-foreground, #6b6b6b);";
+      card.append(top,title,description);
       grid.appendChild(card);
     });
     const responsive = document.createElement("style");
-    responsive.textContent = "@media(max-width:700px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:12px!important}[data-qrivora-three-steps] article{padding:18px!important}}";
-    section.append(heading, grid, responsive);
+    responsive.textContent = "@media(max-width:760px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:12px!important}[data-qrivora-three-steps] article{min-height:0!important;padding:21px!important}[data-qrivora-three-steps] article>div:first-child{margin-bottom:18px!important}}";
+    section.append(heading,grid,responsive);
     const hero = main.querySelector(":scope > section");
-    if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend", section);
+    if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend",section);
     else main.appendChild(section);
   };
   const run = () => { removeUnneededHeadings(); ensureThreeSteps(); removeOverlappedDesktopAction(); };
