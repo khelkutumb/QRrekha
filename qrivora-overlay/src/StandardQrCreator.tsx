@@ -47,6 +47,7 @@ export default function StandardQrCreator() {
   const [cornerStyle, setCornerStyle] = useState("extra-rounded");
   const [cornerDotStyle, setCornerDotStyle] = useState("dot");
   const [cornerColor, setCornerColor] = useState("#17152f");
+  const [cornerDotColor, setCornerDotColor] = useState("#17152f");
   const [gradient, setGradient] = useState(false);
   const [gradientEnd, setGradientEnd] = useState("#7765e8");
   const [margin, setMargin] = useState(12);
@@ -144,7 +145,7 @@ export default function StandardQrCreator() {
         qrOptions: { errorCorrectionLevel: level },
         dotsOptions,
         cornersSquareOptions: { color: cornerColor || foreground, type: cornerStyle },
-        cornersDotOptions: { color: cornerColor || foreground, type: cornerDotStyle },
+        cornersDotOptions: { color: cornerDotColor || foreground, type: cornerDotStyle },
         backgroundOptions: { color: transparent ? "transparent" : background },
         image: logo || undefined,
         imageOptions: { hideBackgroundDots: true, imageSize: logoScale, margin: 7, crossOrigin: "anonymous", saveAsBlob: true },
@@ -271,7 +272,7 @@ export default function StandardQrCreator() {
                 </label>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                {["#17152f", "#5145cd", "#087f5b", "#1769aa", "#b94768", "#111111"].map(color => <button key={color} type="button" title={"Use " + color} onClick={() => { setForeground(color); setCornerColor(color); }} className="h-8 w-8 rounded-full border-2 border-white shadow ring-1 ring-slate-300" style={{ backgroundColor: color }} />)}
+                {["#17152f", "#5145cd", "#087f5b", "#1769aa", "#b94768", "#111111"].map(color => <button key={color} type="button" title={"Use " + color} onClick={() => { setForeground(color); setCornerColor(color); setCornerDotColor(color); }} className="h-8 w-8 rounded-full border-2 border-white shadow ring-1 ring-slate-300" style={{ backgroundColor: color }} />)}
                 <button type="button" onClick={() => setGradient(value => !value)} className={"rounded-full border px-3 py-1.5 text-xs font-bold " + (gradient ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600")}> {gradient ? "Gradient on" : "Add gradient"} </button>
                 {gradient && <input aria-label="Gradient end colour" type="color" value={gradientEnd} onChange={event => setGradientEnd(event.target.value)} className="h-9 w-12 rounded-lg border border-slate-200 bg-white p-1" />}
               </div>
