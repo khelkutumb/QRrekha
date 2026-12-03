@@ -39,11 +39,17 @@ function cleanText(value: unknown, max: number): string | null {
 }
 function validHttps(value: unknown): value is string {
   if (typeof value !== "string" || value.length > 2048) return false;
-  try { return new URL(value).protocol === "https:"; } catch { return false; }
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== "https:" || url.username || url.password) return false;
+    if (!host.includes(".") || host === "localhost" || host.endsWith(".localhost")) return false;
+    if (/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(host) || host.includes(":")) return false;
+    return true;
+  } catch { return false; }
 }
 function validLinks(value: unknown): Array<{ platform: string; label: string; url: string; position: number }> | null {
-  if (value === undefined) return [];
-  if (!Array.isArray(value) || value.length > 12) return null;
+  if (!Array.isArray(value) || value.length < 1 || value.length > 12) return null;
   const out = [];
   for (let i = 0; i < value.length; i++) {
     const item = value[i];
