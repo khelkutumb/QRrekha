@@ -100,7 +100,7 @@ async function verifyEditKey(profileId: string, key: string) {
   let mismatch = 0;
   for (let i = 0; i < 64; i++) mismatch |= candidate.charCodeAt(i) ^ secret.key_hash.charCodeAt(i);
   if (mismatch !== 0) {
-    const attempts = (secret.failed_attempts ?? 0) + 1;
+    const attempts = Math.min(20, (secret.failed_attempts ?? 0) + 1);
     await supabase.from("profile_edit_keys").update({
       failed_attempts: attempts,
       locked_until: attempts >= 8 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null,
