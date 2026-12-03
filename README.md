@@ -24,7 +24,7 @@ Qrivora creates a clean, mobile-friendly social profile page and a QR code that 
 - `POST { action: "rotate-key", slug, editKey }` — rotate the private edit key.
 - `POST { action: "delete", slug, editKey }` — delete a profile.
 
-The API validates profile slugs, limits text and link counts, accepts HTTPS URLs only, applies request rate limits, and temporarily locks edit access after repeated invalid keys. Public database roles can only read published profiles and active links. Edit-key hashes and rate-limit counters are service-role-only.
+The frontend includes hosted profile routes: `/hosted` to create a profile, `/p/:slug` for its public page, and `/edit-profile` to manage it. It also generates a QR code for each hosted profile. The API validates profile slugs, limits text and link counts, accepts HTTPS URLs only, applies request rate limits, and temporarily locks edit access after repeated invalid keys. Public database roles can only read published profiles and active links. Edit-key hashes and rate-limit counters are service-role-only.
 
 The Edge Function uses the platform-provided `SUPABASE_SERVICE_ROLE_KEY`; it must never be copied into frontend environment variables or committed to Git.
 
