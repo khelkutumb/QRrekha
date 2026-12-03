@@ -70,7 +70,7 @@ function QrivoraRoot() {
 const publicDir = "qrivora/public";
 fs.mkdirSync(publicDir, { recursive: true });
 fs.writeFileSync(
-  `${publicDir}/robots.txt`,
+  publicDir + "/robots.txt",
   [
     "User-agent: *",
     "Allow: /",
@@ -84,26 +84,25 @@ fs.writeFileSync(
     "Disallow: /admin",
     "Sitemap: https://qrivora.pages.dev/sitemap.xml",
     "",
-  ].join("\\n")
+  ].join("\n")
 );
 fs.writeFileSync(
-  `${publicDir}/sitemap.xml`,
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://qrivora.pages.dev/</loc></url>
-  <url><loc>https://qrivora.pages.dev/about</loc></url>
-  <url><loc>https://qrivora.pages.dev/help</loc></url>
-  <url><loc>https://qrivora.pages.dev/report</loc></url>
-  <url><loc>https://qrivora.pages.dev/privacy</loc></url>
-  <url><loc>https://qrivora.pages.dev/terms</loc></url>
-</urlset>
-`
+  publicDir + "/sitemap.xml",
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '  <url><loc>https://qrivora.pages.dev/</loc></url>\n' +
+  '  <url><loc>https://qrivora.pages.dev/about</loc></url>\n' +
+  '  <url><loc>https://qrivora.pages.dev/help</loc></url>\n' +
+  '  <url><loc>https://qrivora.pages.dev/report</loc></url>\n' +
+  '  <url><loc>https://qrivora.pages.dev/privacy</loc></url>\n' +
+  '  <url><loc>https://qrivora.pages.dev/terms</loc></url>\n' +
+  '</urlset>\n'
 );
 
 const htmlPath = "qrivora/index.html";
 if (fs.existsSync(htmlPath)) {
   let html = fs.readFileSync(htmlPath, "utf8");
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>Qrivora — Simple QR Codes & Social Profiles</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrivora — Simple QR Codes & Social Profiles</title>");
   const headTags = [
     '<meta name="description" content="Create QR codes without an account or build one shareable Social QR profile for all your links with Qrivora.">',
     '<meta name="theme-color" content="#ffffff">',
@@ -116,14 +115,10 @@ if (fs.existsSync(htmlPath)) {
     '<link rel="canonical" href="https://qrivora.pages.dev/">',
   ];
   for (const tag of headTags) {
-    const keyMatch = tag.match(/(?:name|property|rel)="([^"]+)"/);
-    const key = keyMatch && keyMatch[1];
-    if (!key) continue;
-    const escaped = key.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
-    const attr = tag.startsWith("<link") ? "rel" : tag.includes("property=") ? "property" : "name";
-    const pattern = new RegExp(`<[^>]+\\\\b${attr}=["']${escaped}["'][^>]*>`, "i");
-    if (pattern.test(html)) html = html.replace(pattern, tag);
-    else html = html.replace(/<head[^>]*>/i, match => `${match}\\n    ${tag}`);
+    const attr = tag.match(/\b(name|property|rel)="([^"]+)"/);
+    if (!attr) continue;
+    const key = attr[1] + '="' + attr[2] + '"';
+    if (!html.includes(key)) html = html.replace(/<\/head>/i, "    " + tag + "\n</head>");
   }
   fs.writeFileSync(htmlPath, html);
 }
