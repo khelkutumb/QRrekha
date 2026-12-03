@@ -50,11 +50,11 @@ if (!source.includes("HostedProfileCreator")) {
   const canonicalPath = "/hosted";
   const isSocialCreator = (el) => {
     if (!el || el.closest("[data-qrivora-controls='true']")) return false;
-    const label = (el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+    const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
-    const socialProfile = /social\\s*qr|qr\\s*profile|social\\s*profile/.test(label);
+    const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label);
     const createAction = /create|make|build|generate|start/.test(label);
-    const legacyCreatorPath = /\\/(create-social-qr|social-qr-creator|social-profile-creator)(\\/|$)/.test(href);
+    const legacyCreatorPath = /\/(create-social-qr|social-qr-creator|social-profile-creator)(\/|$)/.test(href);
     return (socialProfile && createAction) || legacyCreatorPath;
   };
   const normalizeLinks = () => {
