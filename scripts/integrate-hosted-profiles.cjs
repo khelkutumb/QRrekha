@@ -44,6 +44,7 @@ if (!source.includes("HostedProfileCreator")) {
   const root = String.raw`
 function QrivoraRoot() {
   const path = window.location.pathname;
+  if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup")) return <AuthPage />;
   const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
   if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <AuthPage />;
