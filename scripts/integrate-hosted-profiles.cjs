@@ -533,6 +533,9 @@ if (!source.includes("HostedProfileCreator")) {
         }
       });
     });
+    document.querySelectorAll("footer .footer-brand-block a.brand > span:not(.brand-mark)").forEach(node => {
+      if (normalize(node.textContent) === "qrivora") node.style.setProperty("display", "none", "important");
+    });
   };
   clean();
   new MutationObserver(clean).observe(document.documentElement, {childList:true,subtree:true});
