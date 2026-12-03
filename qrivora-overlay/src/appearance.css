@@ -770,3 +770,24 @@ button, a[role="button"], [role="button"] { font-weight:600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+@media (max-width: 767px) {
+  [data-qrivora-controls="true"] {
+    top: max(10px, env(safe-area-inset-top)) !important;
+    right: 10px !important;
+    gap: 7px !important;
+  }
+  [data-qrivora-controls="true"] > button {
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+  [data-qrivora-controls="true"] nav {
+    right: 0 !important;
+    width: min(260px, calc(100vw - 20px)) !important;
+    max-height: calc(100dvh - 76px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  [data-qrivora-controls="true"] nav a,
+  [data-qrivora-controls="true"] nav button { min-height: 44px !important; }
+}
