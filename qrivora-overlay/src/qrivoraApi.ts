@@ -75,3 +75,34 @@ export function parseLinkLines(value: string): ProfileLink[] {
     return { platform: labelRaw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "link", label: labelRaw.slice(0, 60), url: url.href, position: index };
   });
 }
+
+export type ProfileReport = {
+  id: string;
+  profile_id: string | null;
+  profile_slug: string;
+  reason: string;
+  details: string;
+  status: "new" | "reviewed" | "dismissed";
+  created_at: string;
+  reviewed_at: string | null;
+};
+export async function fetchAdminReports(): Promise<ProfileReport[]> {
+  const headers = await authHeaders();
+  if (!headers.Authorization) throw new Error("Please sign in with an administrator account.");
+  const response = await fetch(`${API_URL}?admin=reports`, { headers });
+  return (await parseResponse<{ reports: ProfileReport[] }>(response)).reports;
+}
+export async function moderateProfileReport(reportId: string, status: "reviewed" | "dismissed") {
+  return parseResponse<{ ok: boolean; status: string }>(await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...await authHeaders() },
+    body: JSON.stringify({ action: "moderate-report", reportId, status }),
+  }));
+}
+export async function unpublishReportedProfile(reportId: string) {
+  return parseResponse<{ ok: boolean; status: string }>(await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...await authHeaders() },
+    body: JSON.stringify({ action: "unpublish-reported-profile", reportId }),
+  }));
+}
