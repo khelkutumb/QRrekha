@@ -46,14 +46,14 @@ if (!source.includes("HostedProfileCreator")) {
   const root = String.raw`
 function QrivoraRoot() {
   const path = window.location.pathname;
-  if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup")) return <AuthPage />;
+  if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup") || new URLSearchParams(window.location.search).has("code")) return <><AuthPage /><SiteFooter /></>;
   const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
   if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
-  if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <AuthPage />;
+  if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AuthPage /><SiteFooter /></>;
   if (["/about", "/help", "/privacy", "/terms", "/report"].includes(path)) return <><InfoPage page={path.slice(1) as "about" | "help" | "privacy" | "terms" | "report"} /><SiteFooter /></>;
-  if (path === "/account" || path === "/account/") return <AccountDashboard />;
-  if (path === "/hosted" || path === "/hosted/") return <HostedProfileCreator />;
-  if (path === "/edit-profile" || path === "/edit-profile/") return <HostedProfileEditor />;
+  if (path === "/account" || path === "/account/") return <><AccountDashboard /><SiteFooter /></>;
+  if (path === "/hosted" || path === "/hosted/") return <><HostedProfileCreator /><SiteFooter /></>;
+  if (path === "/edit-profile" || path === "/edit-profile/") return <><HostedProfileEditor /><SiteFooter /></>;
   return <><App /><SiteFooter /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create your social QR</a></>;
 }
 
