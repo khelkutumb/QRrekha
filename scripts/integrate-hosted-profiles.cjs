@@ -424,7 +424,7 @@ if (!source.includes("HostedProfileCreator")) {
     else main.appendChild(section);
   };
   const removeReadySection = () => {
-    const heading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.textContent) === "ready in a few moments");
+    const heading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.innerText || node.textContent) === "ready in a few moments");
     if (!heading) return;
     const section = heading.closest("section") || heading.parentElement?.parentElement;
     if (section) section.remove();
