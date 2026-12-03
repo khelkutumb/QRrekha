@@ -3,6 +3,7 @@ const path = "qrivora/src/main.tsx";
 let source = fs.readFileSync(path, "utf8");
 if (!source.includes("HostedProfileCreator")) {
   const imports = [
+    'import { useEffect } from "react";',
     'import HostedProfile from "./HostedProfile";',
     'import HostedProfileCreator from "./HostedProfileCreator";',
     'import StandardQrCreator from "./StandardQrCreator";',
@@ -569,6 +570,51 @@ if (!source.includes("HostedProfileCreator")) {
 function QrivoraRoot() {
   const rawPath = window.location.pathname;
   const path = rawPath.replace(/\/+$/, "") || "/";
+  useEffect(() => {
+    if (path !== "/create-qr") return;
+    const title = "Free QR Code Generator | Qrivora";
+    const description = "Create a free QR code for a website or supported destination. Customize your design, download the code and scan-test it before sharing.";
+    const canonicalUrl = window.location.origin + "/create-qr";
+    document.title = title;
+    const setMeta = (attribute, key, value) => {
+      let tag = document.querySelector('meta[' + attribute + '="' + key + '"]');
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute("content", value);
+    };
+    setMeta("name", "description", description);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:url", canonicalUrl);
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+    let structuredData = document.getElementById("qrivora-create-qr-structured-data");
+    if (!structuredData) {
+      structuredData = document.createElement("script");
+      structuredData.id = "qrivora-create-qr-structured-data";
+      structuredData.type = "application/ld+json";
+      document.head.appendChild(structuredData);
+    }
+    structuredData.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: "Qrivora Free QR Code Generator",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      url: canonicalUrl,
+      description
+    });
+  }, [path]);
   const legacyRoutes = {
     "/create": "/create-qr",
     "/faq": "/help",
@@ -638,6 +684,25 @@ fs.writeFileSync(
     "",
   ].join("\n")
 );
+
+fs.writeFileSync(
+  publicDir + "/_redirects",
+  [
+    "/create /create-qr 301",
+    "/faq /help 301",
+    "/faqs /help 301",
+    "/qr-generator /create-qr 301",
+    "/create-qr-code /create-qr 301",
+    "/social-qr-creator /hosted 301",
+    "/create-social-qr /hosted 301",
+    "/social-profile-creator /hosted 301",
+    "/dashboard /account 301",
+    "/my-social-qrs /account 301",
+    "/index.html / 301",
+    "",
+  ].join("\n")
+);
+
 fs.writeFileSync(
   publicDir + "/_headers",
   [
