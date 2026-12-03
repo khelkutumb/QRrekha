@@ -43,6 +43,38 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
 `;
+  const socialCreatorRouting = String.raw`
+(function () {
+  if (window.__qrivoraSocialCreatorRouting) return;
+  window.__qrivoraSocialCreatorRouting = true;
+  const canonicalPath = "/hosted";
+  const isSocialCreator = (el) => {
+    if (!el || el.closest("[data-qrivora-controls='true']")) return false;
+    const label = (el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+    const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
+    const socialProfile = /social\\s*qr|qr\\s*profile|social\\s*profile/.test(label);
+    const createAction = /create|make|build|generate|start/.test(label);
+    const legacyCreatorPath = /\\/(create-social-qr|social-qr-creator|social-profile-creator)(\\/|$)/.test(href);
+    return (socialProfile && createAction) || legacyCreatorPath;
+  };
+  const normalizeLinks = () => {
+    document.querySelectorAll("a[href]").forEach((link) => {
+      if (isSocialCreator(link)) link.setAttribute("href", canonicalPath);
+    });
+  };
+  document.addEventListener("click", (event) => {
+    const origin = event.target instanceof Element ? event.target : null;
+    const control = origin && origin.closest("a, button, [role=button], [role=link]");
+    if (!control || !isSocialCreator(control)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(canonicalPath);
+  }, true);
+  normalizeLinks();
+  const observer = new MutationObserver(normalizeLinks);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+`;
   const desktopHeaderCleanup = String.raw`
 (function () {
   const labels = new Set(["create a qr", "qr generator", "how it works", "faq"]);
@@ -72,7 +104,7 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
-  source = source.replace(marker, desktopHeaderCleanup + redirectLegacyQrFlow + "\\nReactDOM.createRoot(");
+  source = source.replace(marker, desktopHeaderCleanup + socialCreatorRouting + redirectLegacyQrFlow + "\\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
