@@ -12,8 +12,15 @@ function makeSlug(value: string) {
 function cleanUrl(value: string) {
   const input = value.trim();
   if (!input) return "";
-  const url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
-  if (url.protocol !== "https:" || !url.hostname.includes(".")) throw new Error("Enter a valid public HTTPS link.");
+  let url: URL;
+  try { url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`); }
+  catch { throw new Error("Enter a valid web address, such as instagram.com/yourname."); }
+  const host = url.hostname.toLowerCase();
+  if (url.protocol !== "https:" || url.username || url.password || !host.includes(".") ||
+    host === "localhost" || host.endsWith(".localhost") ||
+    /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(":")) {
+    throw new Error("Use a public HTTPS link, such as instagram.com/yourname.");
+  }
   return url.href;
 }
 
