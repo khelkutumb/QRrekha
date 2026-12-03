@@ -1,4 +1,4 @@
-/* Qrivora design system: consistent type, surfaces, controls and responsive behavior. */
+/* Qrivora design system — balanced light and dark palettes. */
 :root {
   color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -6,26 +6,44 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --qr-bg: #f6f8fc;
+  --qr-bg: #f7f8fc;
   --qr-surface: #ffffff;
-  --qr-surface-muted: #f8fafc;
-  --qr-text: #111827;
-  --qr-muted: #64748b;
-  --qr-border: #e2e8f0;
-  --qr-shadow: 0 12px 34px rgba(15, 23, 42, .055);
+  --qr-surface-raised: #ffffff;
+  --qr-surface-muted: #f1f4f9;
+  --qr-surface-soft: #f8faff;
+  --qr-text: #172033;
+  --qr-text-secondary: #46536a;
+  --qr-muted: #718096;
+  --qr-border: #e3e8f0;
+  --qr-border-strong: #cbd5e1;
+  --qr-accent: #5145cd;
+  --qr-accent-soft: #eeedff;
+  --qr-success: #087f5b;
+  --qr-danger: #c2415d;
+  --qr-shadow: 0 12px 34px rgba(27, 39, 66, .07);
+  --qr-shadow-raised: 0 20px 60px rgba(27, 39, 66, .12);
 }
 html.qrivora-dark, html.dark {
   color-scheme: dark;
-  --qr-bg: #0b1220;
-  --qr-surface: #111c2d;
-  --qr-surface-muted: #172337;
-  --qr-text: #edf2f9;
-  --qr-muted: #a9b7ca;
-  --qr-border: #304158;
-  --qr-shadow: 0 14px 38px rgba(0, 0, 0, .22);
+  --qr-bg: #0b1020;
+  --qr-surface: #141c2e;
+  --qr-surface-raised: #19243a;
+  --qr-surface-muted: #202c43;
+  --qr-surface-soft: #111a2c;
+  --qr-text: #f1f5fc;
+  --qr-text-secondary: #c2cde0;
+  --qr-muted: #96a5bd;
+  --qr-border: #2b3a54;
+  --qr-border-strong: #3b4d69;
+  --qr-accent: #a9a5ff;
+  --qr-accent-soft: #29294c;
+  --qr-success: #75d6b3;
+  --qr-danger: #ff9bad;
+  --qr-shadow: 0 14px 36px rgba(0, 0, 0, .22);
+  --qr-shadow-raised: 0 22px 64px rgba(0, 0, 0, .36);
 }
 html, body { min-height: 100%; max-width: 100%; }
-body { margin: 0; overflow-x: clip; background: var(--qr-bg); color: var(--qr-text); font-family: inherit; font-size: 15px; line-height: 1.6; }
+body { margin: 0; overflow-x: clip; background: var(--qr-bg); color: var(--qr-text); font-family: inherit; font-size: 15px; line-height: 1.6; transition: background-color .2s ease, color .2s ease; }
 #root { width: 100%; min-width: 0; min-height: 100vh; overflow-x: clip; color: inherit; }
 *, *::before, *::after { box-sizing: border-box; }
 button, input, textarea, select { font: inherit; }
@@ -36,32 +54,113 @@ a { text-underline-offset: 3px; }
 img, video, canvas, svg { max-width: 100%; }
 h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -.025em; }
 p { text-wrap: pretty; }
-input, textarea, select { max-width: 100%; border-color: var(--qr-border); }
-:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+input, textarea, select { max-width: 100%; }
+:focus-visible { outline: 2px solid #7770ee; outline-offset: 2px; }
 html.qrivora-dark body, html.dark body { background: var(--qr-bg) !important; color: var(--qr-text) !important; }
 html.qrivora-dark #root, html.dark #root { background: transparent; color: inherit; }
+/* Neutral surfaces */
 html.qrivora-dark .bg-white, html.dark .bg-white { background-color: var(--qr-surface) !important; }
-html.qrivora-dark .bg-slate-50, html.dark .bg-slate-50, html.qrivora-dark .bg-gray-50, html.dark .bg-gray-50 { background-color: var(--qr-surface-muted) !important; }
-html.qrivora-dark .bg-slate-100, html.dark .bg-slate-100, html.qrivora-dark .bg-gray-100, html.dark .bg-gray-100 { background-color: #202f45 !important; }
-html.qrivora-dark .bg-indigo-50, html.dark .bg-indigo-50, html.qrivora-dark .bg-violet-50, html.dark .bg-violet-50 { background-color: #242747 !important; }
-html.qrivora-dark .bg-emerald-50, html.dark .bg-emerald-50 { background-color: #12352f !important; }
-html.qrivora-dark .bg-rose-50, html.dark .bg-rose-50, html.qrivora-dark .bg-red-50, html.dark .bg-red-50 { background-color: #3a202b !important; }
-html.qrivora-dark .text-slate-950, html.qrivora-dark .text-slate-900, html.qrivora-dark .text-slate-800, html.qrivora-dark .text-slate-700, html.dark .text-slate-950, html.dark .text-slate-900, html.dark .text-slate-800, html.dark .text-slate-700 { color: #edf2f9 !important; }
-html.qrivora-dark .text-slate-600, html.qrivora-dark .text-slate-500, html.qrivora-dark .text-slate-400, html.dark .text-slate-600, html.dark .text-slate-500, html.dark .text-slate-400 { color: #a9b7ca !important; }
-html.qrivora-dark .text-indigo-700, html.qrivora-dark .text-indigo-600, html.dark .text-indigo-700, html.dark .text-indigo-600 { color: #b8c1ff !important; }
-html.qrivora-dark .text-emerald-800, html.qrivora-dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #8ce0c6 !important; }
-html.qrivora-dark .border-slate-100, html.qrivora-dark .border-slate-200, html.qrivora-dark .border-slate-300, html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-300 { border-color: var(--qr-border) !important; }
-html.qrivora-dark input, html.qrivora-dark textarea, html.qrivora-dark select, html.dark input, html.dark textarea, html.dark select { background-color: #101b2b; color: #edf2f9; border-color: #3a4b63; }
-html.qrivora-dark input::placeholder, html.qrivora-dark textarea::placeholder, html.dark input::placeholder, html.dark textarea::placeholder { color: #8798ae; opacity: 1; }
-html.qrivora-dark .shadow-sm, html.dark .shadow-sm, html.qrivora-dark .shadow-md, html.dark .shadow-md, html.qrivora-dark .shadow-xl, html.dark .shadow-xl { box-shadow: var(--qr-shadow) !important; }
-html.qrivora-dark .qrivora-footer, html.dark .qrivora-footer { background: #0e1828 !important; border-color: var(--qr-border) !important; color: var(--qr-muted) !important; }
-html.qrivora-dark .qrivora-footer a, html.dark .qrivora-footer a { color: #edf2f9 !important; }
+html.qrivora-dark .bg-slate-50, html.dark .bg-slate-50,
+html.qrivora-dark .bg-gray-50, html.dark .bg-gray-50,
+html.qrivora-dark .bg-zinc-50, html.dark .bg-zinc-50 { background-color: var(--qr-surface-soft) !important; }
+html.qrivora-dark .bg-slate-100, html.dark .bg-slate-100,
+html.qrivora-dark .bg-gray-100, html.dark .bg-gray-100,
+html.qrivora-dark .bg-zinc-100, html.dark .bg-zinc-100 { background-color: var(--qr-surface-muted) !important; }
+html.qrivora-dark .bg-slate-200, html.dark .bg-slate-200,
+html.qrivora-dark .bg-gray-200, html.dark .bg-gray-200 { background-color: #2a3850 !important; }
+/* Brand, information and status surfaces */
+html.qrivora-dark .bg-indigo-50, html.dark .bg-indigo-50,
+html.qrivora-dark .bg-violet-50, html.dark .bg-violet-50,
+html.qrivora-dark .bg-purple-50, html.dark .bg-purple-50,
+html.qrivora-dark .bg-blue-50, html.dark .bg-blue-50 { background-color: #252747 !important; }
+html.qrivora-dark .bg-indigo-100, html.dark .bg-indigo-100,
+html.qrivora-dark .bg-violet-100, html.dark .bg-violet-100,
+html.qrivora-dark .bg-purple-100, html.dark .bg-purple-100 { background-color: #30315a !important; }
+html.qrivora-dark .bg-emerald-50, html.dark .bg-emerald-50,
+html.qrivora-dark .bg-green-50, html.dark .bg-green-50,
+html.qrivora-dark .bg-teal-50, html.dark .bg-teal-50 { background-color: #15382f !important; }
+html.qrivora-dark .bg-emerald-100, html.dark .bg-emerald-100,
+html.qrivora-dark .bg-green-100, html.dark .bg-green-100 { background-color: #1c4a3e !important; }
+html.qrivora-dark .bg-rose-50, html.dark .bg-rose-50,
+html.qrivora-dark .bg-red-50, html.dark .bg-red-50,
+html.qrivora-dark .bg-pink-50, html.dark .bg-pink-50 { background-color: #402633 !important; }
+html.qrivora-dark .bg-amber-50, html.dark .bg-amber-50,
+html.qrivora-dark .bg-yellow-50, html.dark .bg-yellow-50,
+html.qrivora-dark .bg-orange-50, html.dark .bg-orange-50 { background-color: #40331f !important; }
+/* Typography */
+html.qrivora-dark .text-slate-950, html.qrivora-dark .text-slate-900,
+html.qrivora-dark .text-slate-800, html.qrivora-dark .text-slate-700,
+html.dark .text-slate-950, html.dark .text-slate-900,
+html.dark .text-slate-800, html.dark .text-slate-700,
+html.qrivora-dark .text-gray-950, html.qrivora-dark .text-gray-900,
+html.qrivora-dark .text-gray-800, html.qrivora-dark .text-gray-700,
+html.dark .text-gray-950, html.dark .text-gray-900,
+html.dark .text-gray-800, html.dark .text-gray-700 { color: var(--qr-text) !important; }
+html.qrivora-dark .text-slate-600, html.qrivora-dark .text-slate-500,
+html.qrivora-dark .text-slate-400, html.dark .text-slate-600,
+html.dark .text-slate-500, html.dark .text-slate-400,
+html.qrivora-dark .text-gray-600, html.qrivora-dark .text-gray-500,
+html.dark .text-gray-600, html.dark .text-gray-500 { color: var(--qr-muted) !important; }
+html.qrivora-dark .text-indigo-900, html.qrivora-dark .text-indigo-800,
+html.qrivora-dark .text-indigo-700, html.qrivora-dark .text-indigo-600,
+html.dark .text-indigo-900, html.dark .text-indigo-800,
+html.dark .text-indigo-700, html.dark .text-indigo-600,
+html.qrivora-dark .text-violet-700, html.dark .text-violet-700,
+html.qrivora-dark .text-blue-700, html.dark .text-blue-700 { color: #c0bcff !important; }
+html.qrivora-dark .text-emerald-900, html.qrivora-dark .text-emerald-800,
+html.qrivora-dark .text-emerald-700, html.dark .text-emerald-900,
+html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #8be0c1 !important; }
+html.qrivora-dark .text-rose-900, html.qrivora-dark .text-rose-800,
+html.qrivora-dark .text-rose-700, html.dark .text-rose-900,
+html.dark .text-rose-800, html.dark .text-rose-700,
+html.qrivora-dark .text-red-700, html.dark .text-red-700 { color: #ff9eaf !important; }
+html.qrivora-dark .text-amber-900, html.qrivora-dark .text-amber-800,
+html.qrivora-dark .text-amber-700, html.dark .text-amber-900,
+html.dark .text-amber-800, html.dark .text-amber-700 { color: #f5cb82 !important; }
+/* Borders, dividers and form controls */
+html.qrivora-dark [class*="border-slate-"], html.dark [class*="border-slate-"],
+html.qrivora-dark [class*="border-gray-"], html.dark [class*="border-gray-"],
+html.qrivora-dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]),
+html.dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]) { border-color: var(--qr-border) !important; }
+html.qrivora-dark input, html.qrivora-dark textarea, html.qrivora-dark select,
+html.dark input, html.dark textarea, html.dark select { background-color: #10192a; color: var(--qr-text); border-color: var(--qr-border-strong); }
+html.qrivora-dark input::placeholder, html.qrivora-dark textarea::placeholder,
+html.dark input::placeholder, html.dark textarea::placeholder { color: #8494ad; opacity: 1; }
+html.qrivora-dark option, html.dark option { background: var(--qr-surface); color: var(--qr-text); }
+html.qrivora-dark .placeholder-slate-400::placeholder, html.dark .placeholder-slate-400::placeholder { color: #8494ad !important; }
+/* Keep primary actions vivid and readable; soften secondary buttons. */
+html.qrivora-dark .bg-slate-950, html.dark .bg-slate-950,
+html.qrivora-dark .bg-slate-900, html.dark .bg-slate-900 { background-color: #e7e9ff !important; color: #17182c !important; }
+html.qrivora-dark .bg-indigo-600, html.dark .bg-indigo-600,
+html.qrivora-dark .bg-indigo-700, html.dark .bg-indigo-700,
+html.qrivora-dark .bg-violet-600, html.dark .bg-violet-600 { background-color: #7770e9 !important; color: #fff !important; }
+html.qrivora-dark .hover\\:bg-slate-700:hover, html.dark .hover\\:bg-slate-700:hover { background-color: #d7d9fa !important; }
+html.qrivora-dark .hover\\:bg-slate-50:hover, html.dark .hover\\:bg-slate-50:hover { background-color: var(--qr-surface-muted) !important; }
+html.qrivora-dark .shadow-sm, html.dark .shadow-sm,
+html.qrivora-dark .shadow-md, html.dark .shadow-md { box-shadow: var(--qr-shadow) !important; }
+html.qrivora-dark .shadow-xl, html.dark .shadow-xl,
+html.qrivora-dark .shadow-2xl, html.dark .shadow-2xl { box-shadow: var(--qr-shadow-raised) !important; }
+/* Tame light-theme gradients and glass surfaces without flattening brand artwork. */
+html.qrivora-dark [class*="from-slate-50"], html.dark [class*="from-slate-50"] { --tw-gradient-from: #10192a var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(16 25 42 / 0) var(--tw-gradient-to-position) !important; }
+html.qrivora-dark [class*="to-white"], html.dark [class*="to-white"] { --tw-gradient-to: #141c2e var(--tw-gradient-to-position) !important; }
+html.qrivora-dark .backdrop-blur, html.dark .backdrop-blur { background-color: rgb(20 28 46 / .92); }
+html.qrivora-dark .qrivora-footer, html.dark .qrivora-footer { background: #0e1728 !important; border-color: var(--qr-border) !important; color: var(--qr-muted) !important; }
+html.qrivora-dark .qrivora-footer a, html.dark .qrivora-footer a { color: var(--qr-text) !important; }
 html.qrivora-dark .qrivora-footer p, html.dark .qrivora-footer p { color: var(--qr-muted) !important; }
-@media (max-width: 640px) {
+/* Homepage: less dead space, compact feature cards and better mobile rhythm. */
+.qrivora-home main { min-height: auto; }
+.qrivora-home main section, .qrivora-home main article { min-height: 0; }
+.qrivora-home main section { scroll-margin-top: 5rem; }
+.qrivora-home [data-qrivora-compact-card="true"] { min-height: 0 !important; padding: 1rem !important; }
+@media (max-width: 767px) {
   body { min-width: 320px; font-size: 14px; }
   #root, main, section, article, form { min-width: 0; max-width: 100%; }
   input, textarea, select, button { max-width: 100%; }
   input, textarea, select { min-width: 0; }
   table { display: block; max-width: 100%; overflow-x: auto; }
   [class*="grid-cols-"] { min-width: 0; }
+  .qrivora-home main { padding-top: 1rem !important; padding-bottom: 1.5rem !important; }
+  .qrivora-home main section { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; }
+  .qrivora-home main article, .qrivora-home [data-qrivora-compact-card="true"] { padding: .875rem !important; }
+  .qrivora-home [class*="min-h-screen"] { min-height: auto !important; }
 }
