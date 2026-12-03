@@ -12,7 +12,7 @@ if (!source.includes("HostedProfileCreator")) {
   source = source.replace(importApp, match => match + imports);
   const marker = /ReactDOM\.createRoot\s*\(/;
   if (!marker.test(source)) throw new Error("Could not find ReactDOM.createRoot in main.tsx.");
-  const root = `
+  const root = String.raw`
 function QrivoraRoot() {
   const path = window.location.pathname;
   const profileMatch = path.match(/^\\/p\\/([a-z0-9-]+)\\/?$/);
