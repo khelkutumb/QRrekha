@@ -121,7 +121,7 @@ async function replaceLinks(profileId: string, links: Array<{ platform: string; 
 }
 async function authenticatedUser(req: Request): Promise<string | null> {
   const authorization = req.headers.get("authorization") || "";
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
   if (!match) return null;
   const { data, error } = await supabase.auth.getUser(match[1]);
   if (error || !data.user) return null;
