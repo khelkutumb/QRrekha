@@ -241,3 +241,24 @@ export default function InfoPage({ page }: { page: Page }) {
   if (page === "disclaimer") return <PageShell page={page}>
     <div className="space-y-5 text-sm leading-7 text-slate-700">
       <p className="text-xs text-slate-400">Last updated: December 3, 2026</p>
+      <div><h2 className="text-base font-bold text-slate-900">QR codes and destinations</h2><p className="mt-1">Qrivora provides tools to generate QR codes and publish Social QR profiles. We do not control what happens after someone scans a code or follows a link. Always check the destination and verify that it belongs to the person or organisation you expect.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">User-submitted content</h2><p className="mt-1">Names, descriptions and external links on public Social QR profiles are submitted by profile owners. Their appearance on Qrivora does not mean Qrivora has reviewed, verified, endorsed or guaranteed that content, person, business or destination.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Third-party services</h2><p className="mt-1">External websites and platforms linked from a QR code or profile are operated independently. Their availability, security, content and privacy practices are their own responsibility.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Availability and accuracy</h2><p className="mt-1">We work to keep Qrivora available and functioning correctly, but cannot guarantee uninterrupted service, error-free QR scanning on every device, or the continued availability and accuracy of external destinations.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Use your judgement</h2><p className="mt-1">A QR code is a convenient way to open information, not proof that the information is safe or authentic. Do not enter passwords, payment details or sensitive information on a destination unless you have independently verified it.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Contact and reporting</h2><p className="mt-1">If you find a profile that appears abusive, misleading or unsafe, <a href="/report" className="font-semibold underline underline-offset-4">report it here</a>. For other enquiries, visit <a href="/contact" className="font-semibold underline underline-offset-4">Contact Qrivora</a>.</p></div>
+    </div>
+  </PageShell>;
+
+  return <PageShell page="terms">
+    <div className="space-y-5 text-sm leading-7 text-slate-700">
+      <p className="text-xs text-slate-400">Last updated: December 3, 2026</p>
+      <div><h2 className="text-base font-bold text-slate-900">Using Qrivora</h2><p className="mt-1">Use Qrivora lawfully and do not attempt to disrupt, probe, overload or bypass its security controls. The standard QR generator can be used without an account. Social QR profile creation and management require an account.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Your content and links</h2><p className="mt-1">You are responsible for the names, text and destinations you submit. Do not use profiles for impersonation, harassment, scams, malware, unlawful material or misleading links. Only publish information you have permission to share.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Public profiles</h2><p className="mt-1">Published Social QR profiles are publicly accessible. Anyone who scans or receives the profile link may view its content and follow its external links. Do not use a public profile to store confidential or sensitive information.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">External services</h2><p className="mt-1">Qrivora does not control third-party websites linked from profiles. Check the destination before sharing a QR code and exercise normal care when opening external links.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Changes and availability</h2><p className="mt-1">Features may be updated, changed or temporarily unavailable as the service is maintained. Keep your own copy of important links and information.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Reporting concerns</h2><p className="mt-1">Use the <a href="/report" className="font-semibold text-slate-900 underline underline-offset-4">Report a profile</a> page to flag public profiles that appear to violate these rules. Reports are reviewed, but submission does not guarantee a particular outcome or response time.</p></div>
+    </div>
+  </PageShell>;
+}
