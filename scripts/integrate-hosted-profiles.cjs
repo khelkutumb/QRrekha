@@ -196,13 +196,19 @@ if (!source.includes("HostedProfileCreator")) {
         }
       });
       if (featureHeading) featureHeading.style.setProperty("display", "none", "important");
+      featureSection.setAttribute("data-qrivora-feature-section", "true");
       featureSection.style.setProperty("overflow", "visible", "important");
+      featureSection.querySelectorAll("span,small,p,div").forEach(node => {
+        if (node.children.length) return;
+        const value = (node.textContent || "").trim().toLowerCase();
+        if (/^(?:0[1-9]|[1-9]|p[1-9])$/.test(value)) node.style.setProperty("display", "none", "important");
+      });
       featureSection.querySelectorAll("span,small,p,div").forEach(node => {
         if (node.children.length > 0) return;
         const number = (node.textContent || "").trim().toLowerCase().replace(/\s+/g, "");
         if (!/^(?:0[1-9]|[1-9]|p[1-9])$/.test(number)) return;
         const rect = node.getBoundingClientRect();
-        if (rect.width > 0 && rect.width <= 58 && rect.height <= 58) node.style.setProperty("display", "none", "important");
+        if (rect.width > 0 && rect.height > 0) node.style.setProperty("display", "none", "important");
       });
     }
 
@@ -225,12 +231,15 @@ if (!source.includes("HostedProfileCreator")) {
       const edgeCard = darkCards[0];
       if (edgeCard) {
         edgeCard.classList.add("qrivora-edge-card");
+        edgeCard.style.setProperty("position", "relative", "important");
         edgeCard.style.setProperty("width", "100%", "important");
         edgeCard.style.setProperty("max-width", "none", "important");
+        edgeCard.style.setProperty("box-sizing", "border-box", "important");
         edgeCard.setAttribute("data-qrivora-edge-card", "true");
         for (let parent = edgeCard.parentElement; parent && parent !== readySection; parent = parent.parentElement) {
           parent.style.setProperty("overflow", "visible", "important");
           parent.style.setProperty("max-width", "none", "important");
+          parent.style.setProperty("width", "100%", "important");
         }
       }
     }
