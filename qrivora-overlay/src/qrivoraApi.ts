@@ -31,6 +31,15 @@ async function parseResponse<T>(response: Response): Promise<T> {
 export async function fetchHostedProfile(slug: string): Promise<ProfilePayload> {
   return parseResponse(await fetch(`${API_URL}?slug=${encodeURIComponent(slug)}`));
 }
+export async function submitProfileReport(slug: string, reason: string, details: string) {
+  return parseResponse<{ ok: boolean }>(
+    await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "report", slug, reason, details }),
+    })
+  );
+}
 export async function createHostedProfile(payload: Record<string, unknown>) {
   return parseResponse<{ profile: PublicProfile; links: ProfileLink[]; editKey: string; warning: string }>(
     await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "create", ...payload }) })
