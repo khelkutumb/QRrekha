@@ -89,7 +89,8 @@ export default function HostedProfileEditor() {
         <h1 className="mt-2 text-3xl font-bold tracking-tight">Edit your profile</h1>
         <p className="mt-2 break-all text-sm text-slate-500">qrivora.pages.dev/p/{slug}</p>
         {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        <form onSubmit={save} className="mt-7 space-y-4">\n          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 p-4">
+        <form onSubmit={save} className="mt-7 space-y-4">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 p-4">
             <div className="grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-slate-100 text-xl font-bold text-slate-400">{avatarUrl ? <img src={avatarUrl} alt="Social QR profile" className="h-full w-full object-cover"/> : displayName.slice(0,2).toUpperCase()}</div>
             <div><p className="text-sm font-bold">Profile photo</p><p className="mt-1 text-xs text-slate-500">JPG, PNG or WebP · up to 5 MB</p><label className="mt-2 inline-flex cursor-pointer rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">{uploadingAvatar?"Uploading…":"Upload photo"}<input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" disabled={uploadingAvatar} onChange={e=>void uploadAvatar(e.target.files?.[0])}/></label>{avatarUrl&&<button type="button" onClick={()=>setAvatarUrl(null)} className="ml-3 text-xs font-semibold text-rose-600">Remove</button>}</div>
           </div>
