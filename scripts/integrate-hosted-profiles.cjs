@@ -212,38 +212,6 @@ if (!source.includes("HostedProfileCreator")) {
       });
     }
 
-    const readyHeading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.textContent).includes("ready in a few moments"));
-    const readySection = readyHeading && (readyHeading.closest("section") || readyHeading.parentElement?.parentElement);
-    if (readySection) {
-      const darkCards = [...readySection.querySelectorAll("article,div")].filter(node => {
-        const rect = node.getBoundingClientRect();
-        if (rect.width < 220 || rect.height < 100) return false;
-        const classes = String(node.className || "");
-        const bg = getComputedStyle(node).backgroundColor.match(/[\d.]+/g) || [];
-        const isBlackClass = /bg-(?:black|slate-9\d\d|gray-9\d\d|zinc-9\d\d|neutral-9\d\d)/i.test(classes);
-        const isBlackColor = bg.length >= 3 && Number(bg[0]) < 58 && Number(bg[1]) < 58 && Number(bg[2]) < 58 && (bg.length < 4 || Number(bg[3]) > .05);
-        return isBlackClass || isBlackColor;
-      });
-      darkCards.sort((a,b) => {
-        const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
-        return (br.width * br.height) - (ar.width * ar.height);
-      });
-      const edgeCard = darkCards[0];
-      if (edgeCard) {
-        edgeCard.classList.add("qrivora-edge-card");
-        edgeCard.style.setProperty("position", "relative", "important");
-        edgeCard.style.setProperty("width", "100%", "important");
-        edgeCard.style.setProperty("max-width", "none", "important");
-        edgeCard.style.setProperty("box-sizing", "border-box", "important");
-        edgeCard.setAttribute("data-qrivora-edge-card", "true");
-        for (let parent = edgeCard.parentElement; parent && parent !== readySection; parent = parent.parentElement) {
-          parent.style.setProperty("overflow", "visible", "important");
-          parent.style.setProperty("max-width", "none", "important");
-          parent.style.setProperty("width", "100%", "important");
-        }
-      }
-    }
-
     const numberNodes = document.querySelectorAll("span,small,p,div");
     numberNodes.forEach(node => {
       if (node.closest("section") && normalize(node.closest("section").textContent).includes("make it easy to find you")) return;
