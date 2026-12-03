@@ -498,7 +498,7 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   if (window.__qrivoraBrandNavigationCleanup) return;
   window.__qrivoraBrandNavigationCleanup = true;
-  const normalize = value => (value || "").replace(/\\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
+  const normalize = value => (value || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
   const clean = () => {
     document.querySelectorAll("header, [role='banner'], footer, [class*=footer], [id*=footer]").forEach(region => {
       region.querySelectorAll("h1,h2,h3,h4,h5,h6,p,small,span").forEach(node => {
