@@ -198,6 +198,16 @@ async function handle(req: Request) {
   let body: Record<string, unknown>;
   try { body = JSON.parse(raw); } catch { return response({ error: "Invalid JSON" }, 400, origin); }
   const action = body.action;
+  if (action === "delete-account") {
+    const account = await authenticatedAccount(req);
+    if (!account) return response({ error: "Please sign in again before deleting your account." }, 401, origin);
+    if (!await rateLimit(req, "account-delete:" + account.id, 3, 3600)) {
+      return response({ error: "Account deletion limit reached. Please try again later." }, 429, origin);
+    }
+    const { error: deleteError } = await supabase.auth.admin.deleteUser(account.id);
+    if (deleteError) return response({ error: "Unable to delete your account. Please try again." }, 500, origin);
+    return response({ ok: true }, 200, origin);
+  }
   if (action === "moderate-report" || action === "unpublish-reported-profile") {
     const admin = await authenticatedAccount(req);
     if (!isQrivoraAdmin(admin)) return response({ error: "Administrator access is required." }, 403, origin);
