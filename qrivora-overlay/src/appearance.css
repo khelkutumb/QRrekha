@@ -1,44 +1,77 @@
-/* Qrivora shared appearance + responsive safety layer */
+/* Shared Qrivora appearance and responsive layout foundation. */
 :root { color-scheme: light; }
-html.qrivora-dark { color-scheme: dark; }
-html.qrivora-dark body { background: #0b1220 !important; color: #e5eaf2 !important; }
-html.qrivora-dark #root { background-color: transparent; color: inherit; }
+html.qrivora-dark, html.dark { color-scheme: dark; }
+html.qrivora-dark body, html.dark body {
+  background: #0b1220 !important;
+  color: #e5eaf2 !important;
+}
+html.qrivora-dark #root, html.dark #root {
+  min-height: 100vh;
+  background-color: transparent;
+  color: inherit;
+}
 html.qrivora-dark .bg-white,
-html.qrivora-dark [class~="bg-white"] { background-color: #111c2d !important; }
+html.qrivora-dark [class~="bg-white"],
+html.dark .bg-white,
+html.dark [class~="bg-white"] { background-color: #111c2d !important; }
 html.qrivora-dark .bg-slate-50,
-html.qrivora-dark [class~="bg-slate-50"] { background-color: #172337 !important; }
+html.qrivora-dark [class~="bg-slate-50"],
+html.dark .bg-slate-50,
+html.dark [class~="bg-slate-50"] { background-color: #172337 !important; }
 html.qrivora-dark .bg-slate-100,
-html.qrivora-dark [class~="bg-slate-100"] { background-color: #1d2a3e !important; }
+html.qrivora-dark [class~="bg-slate-100"],
+html.dark .bg-slate-100,
+html.dark [class~="bg-slate-100"] { background-color: #1d2a3e !important; }
+html.qrivora-dark .bg-gray-50,
+html.qrivora-dark .bg-gray-100,
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 { background-color: #172337 !important; }
+html.qrivora-dark .text-slate-950,
 html.qrivora-dark .text-slate-900,
 html.qrivora-dark .text-slate-800,
-html.qrivora-dark .text-slate-700 { color: #e5eaf2 !important; }
+html.qrivora-dark .text-slate-700,
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 { color: #e5eaf2 !important; }
 html.qrivora-dark .text-slate-600,
 html.qrivora-dark .text-slate-500,
-html.qrivora-dark .text-slate-400 { color: #a9b7ca !important; }
+html.qrivora-dark .text-slate-400,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400 { color: #a9b7ca !important; }
 html.qrivora-dark .border-slate-100,
 html.qrivora-dark .border-slate-200,
-html.qrivora-dark .border-slate-300 { border-color: #304158 !important; }
+html.qrivora-dark .border-slate-300,
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 { border-color: #304158 !important; }
 html.qrivora-dark input,
 html.qrivora-dark textarea,
-html.qrivora-dark select { background-color: #101b2b; color: #e5eaf2; border-color: #3a4b63; }
+html.qrivora-dark select,
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #101b2b;
+  color: #e5eaf2;
+  border-color: #3a4b63;
+}
 html.qrivora-dark input::placeholder,
-html.qrivora-dark textarea::placeholder { color: #8798ae; }
-html.qrivora-dark a { color: inherit; }
-html.qrivora-dark button { color: inherit; }
-html.qrivora-dark img,
-html.qrivora-dark video,
-html.qrivora-dark canvas { filter: none; }
-html, body, #root { min-height: 100%; }
-html, body { max-width: 100%; }
+html.qrivora-dark textarea::placeholder,
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #8798ae; }
+html.qrivora-dark a, html.dark a { color: inherit; }
+html, body { min-height: 100%; max-width: 100%; }
 body { overflow-x: clip; }
 #root { width: 100%; min-width: 0; overflow-x: clip; }
 *, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, svg { max-width: 100%; }
 @media (max-width: 640px) {
   body { min-width: 320px; }
   #root { min-width: 0; }
   main, section, article, form { min-width: 0; max-width: 100%; }
-  img, video, canvas, svg { max-width: 100%; }
   input, textarea, select, button { max-width: 100%; }
   input, textarea, select { min-width: 0; }
   table { display: block; max-width: 100%; overflow-x: auto; }
+  [class*="grid-cols-"] { min-width: 0; }
 }
