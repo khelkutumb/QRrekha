@@ -127,7 +127,8 @@ async function authenticatedUser(req: Request): Promise<string | null> {
   if (error || !data.user) return null;
   return data.user.id;
 }
-\nasync function handle(req: Request) {
+
+async function handle(req: Request) {
   const origin = req.headers.get("origin");
   if (origin && !allowedOrigins.has(origin)) return response({ error: "Origin not allowed" }, 403, null);
   if (req.method === "OPTIONS") return response({ ok: true }, 200, origin);
