@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import QRCodeStyling from "qr-code-styling";
 
-type Kind = "link" | "text" | "custom" | "email" | "phone" | "sms" | "wifi" | "whatsapp" | "telegram" | "contact" | "location" | "event" | "upi" | "social" | "app" | "paypal";
+type Kind = "link" | "text" | "custom" | "email" | "phone" | "sms" | "wifi" | "whatsapp" | "telegram" | "contact" | "location" | "event" | "upi" | "social" | "app";
 type Correction = "L" | "M" | "Q" | "H";
 type DotStyle = "square" | "rounded" | "dots" | "classy" | "classy-rounded" | "extra-rounded";
 
@@ -21,7 +21,6 @@ const modes: { id: Kind; label: string; note: string }[] = [
   { id: "upi", label: "UPI payment", note: "Receive a UPI payment" },
   { id: "social", label: "Social profile", note: "Open a social account" },
   { id: "app", label: "App download", note: "Link to iOS and Android" },
-  { id: "paypal", label: "PayPal", note: "Open a PayPal payment" },
 ];
 
 const inputClass = "mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-[15px] font-medium text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10";
@@ -126,12 +125,6 @@ export default function StandardQrCreator() {
         if (!chosen) return "";
         try { const url = new URL(chosen); return ["http:", "https:"].includes(url.protocol) ? url.href : ""; } catch { return ""; }
       }
-      case "paypal": {
-        const username = get("paypalName").trim().replace(/^@/, "");
-        if (!/^[A-Za-z0-9._-]{3,64}$/.test(username)) return "";
-        const amount = get("paypalAmount").trim();
-        return "https://paypal.me/" + encodeURIComponent(username) + (amount && Number(amount) > 0 ? "/" + Number(amount).toFixed(2) : "");
-      }
       default: return "";
     }
   }, [kind, fields, wifiSecurity, hiddenNetwork]);
@@ -150,7 +143,6 @@ export default function StandardQrCreator() {
     if (kind === "upi") return /^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+$/.test(get("upiId").trim()) && (!get("amount") || Number(get("amount")) > 0);
     if (kind === "social") return !!get("socialHandle").trim();
     if (kind === "app") return !!encoded;
-    if (kind === "paypal") return /^[A-Za-z0-9._-]{3,64}$/.test(get("paypalName").trim().replace(/^@/, "")) && (!get("paypalAmount") || Number(get("paypalAmount")) > 0);
     return true;
   }, [encoded, kind, fields, wifiSecurity]);
 
@@ -273,7 +265,6 @@ export default function StandardQrCreator() {
               {kind === "upi" && <>{field("upiId", "UPI ID", "name@bank", "text")}{field("payeeName", "Payee name (optional)", "Your name or business")}{field("amount", "Amount in ₹ (optional)", "0.00", "number")}<div className="sm:col-span-2">{field("paymentNote", "Payment note (optional)", "Payment for…")}</div><p className="text-xs leading-5 text-slate-500 sm:col-span-2">The QR opens a UPI app with your details. Your customer confirms the payment inside their app.</p></>}
               {kind === "social" && <><label className={labelClass}>Platform<select value={get("socialPlatform") || "instagram"} onChange={event => set("socialPlatform", event.target.value)} className={inputClass}><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="youtube">YouTube</option><option value="x">X</option><option value="linkedin">LinkedIn</option><option value="tiktok">TikTok</option></select></label>{field("socialHandle", "Username or handle", "@yourname")}</>}
               {kind === "app" && <><label className={labelClass}>Preferred store<select value={get("appPlatform") || "auto"} onChange={event => set("appPlatform", event.target.value)} className={inputClass}><option value="auto">Use available store link</option><option value="ios">Apple App Store</option><option value="android">Google Play Store</option></select></label>{field("iosUrl", "Apple App Store URL", "https://apps.apple.com/…", "url")}{field("androidUrl", "Google Play URL", "https://play.google.com/…", "url")}<p className="text-xs leading-5 text-slate-500 sm:col-span-2">Add one or both store links. Choose a preferred store or let the QR use the available link.</p></>}
-              {kind === "paypal" && <>{field("paypalName", "PayPal.Me username", "yourname")}{field("paypalAmount", "Amount (optional)", "10.00", "number")}<p className="text-xs leading-5 text-slate-500 sm:col-span-2">Customers review and confirm the payment in PayPal. Never put passwords or secret payment credentials in a QR code.</p></>}
             </div>
 
             <div className="mt-8 border-t border-slate-200 pt-6">
