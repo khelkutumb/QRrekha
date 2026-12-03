@@ -587,7 +587,8 @@ function QrivoraRoot() {
   if (accountProfileMatch) return <><AccountMenu /><PublicAccountProfile username={accountProfileMatch[1]} /><SiteFooter /></>;
   if (path === "/profile-settings") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
-  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/business-social-qr-code", "/how-it-works", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "business" | "how-it-works" | "qr-code-guide"} /><SiteFooter /></>;
+  if (path === "/business-social-qr-code") return <><AccountMenu /><InfoPage page="business" /><SiteFooter /></>;
+  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/how-it-works", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "how-it-works" | "qr-code-guide"} /><SiteFooter /></>;
   if (path === "/admin") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
   if (path === "/account") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
   if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
