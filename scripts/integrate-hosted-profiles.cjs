@@ -87,6 +87,8 @@ if (!source.includes("HostedProfileCreator")) {
     ["for businesses", "/business-social-qr-code"],
     ["how it works", "/how-it-works"],
     ["qr code guide", "/qr-code-guide"],
+    ["upi qr code", "/upi-qr-code-generator"],
+    ["upi qr code generator", "/upi-qr-code-generator"],
     ["faqs", "/faq"],
     ["faq", "/faq"],
     ["about", "/about"],
@@ -571,10 +573,15 @@ function QrivoraRoot() {
   const rawPath = window.location.pathname;
   const path = rawPath.replace(/\/+$/, "") || "/";
   useEffect(() => {
-    if (path !== "/create-qr") return;
-    const title = "Free QR Code Generator | Qrivora";
-    const description = "Create a free QR code for a website or supported destination. Customize your design, download the code and scan-test it before sharing.";
-    const canonicalUrl = window.location.origin + "/create-qr";
+    const seo = path === "/create-qr"
+      ? { title: "Free QR Code Generator | Qrivora", description: "Create a free QR code for a website or supported destination. Customize your design, download the code and scan-test it before sharing." }
+      : path === "/upi-qr-code-generator"
+        ? { title: "UPI QR Code Generator | Free Payment QR | Qrivora", description: "Create a UPI payment QR code with a UPI ID, payee name and optional amount. Download and test it with Qrivora before sharing." }
+        : null;
+    if (!seo) return;
+    const title = seo.title;
+    const description = seo.description;
+    const canonicalUrl = window.location.origin + path;
     document.title = title;
     const setMeta = (attribute: "name" | "property", key: string, value: string) => {
       let tag = document.querySelector('meta[' + attribute + '="' + key + '"]');
@@ -608,13 +615,12 @@ function QrivoraRoot() {
     structuredData.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: "Qrivora Free QR Code Generator",
+      name: path === "/upi-qr-code-generator" ? "Qrivora UPI QR Code Generator" : "Qrivora Free QR Code Generator",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any",
       url: canonicalUrl,
       description
     });
-  }, [path]);
   const legacyRoutes = {
     "/create": "/create-qr",
     "/faq": "/help",
@@ -646,6 +652,7 @@ function QrivoraRoot() {
   if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/how-it-works", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "how-it-works" | "qr-code-guide"} /><SiteFooter /></>;
   if (path === "/admin") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
   if (path === "/account") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
+  if (path === "/upi-qr-code-generator") return <><AccountMenu /><StandardQrCreator initialKind="upi" /><SiteFooter /></>;
   if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
   if (path === "/hosted") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
@@ -738,6 +745,7 @@ fs.writeFileSync(
 const publicSeoUrls = [
   "/",
   "/create-qr",
+  "/upi-qr-code-generator",
   "/business-social-qr-code",
   "/how-it-works",
   "/qr-code-guide",
