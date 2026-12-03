@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { deleteHostedProfile, fetchHostedProfile, parseLinkLines, updateHostedProfile } from "./qrivoraApi";
+import { deleteHostedProfile, fetchMyProfiles, parseLinkLines, updateHostedProfile } from "./qrivoraApi";
 import { qrivoraSupabase } from "./qrivoraAuth";
 
 export default function HostedProfileEditor() {
@@ -20,11 +20,14 @@ export default function HostedProfileEditor() {
         const { data } = await qrivoraSupabase.auth.getUser();
         if (!data.user) { window.location.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
         if (!slug) throw new Error("No profile was selected.");
-        const profile = await fetchHostedProfile(slug);
+        if (!slug) throw new Error("No profile was selected.");
+        const profiles = await fetchMyProfiles();
+        const profile = profiles.find(item => item.slug === slug);
+        if (!profile) throw new Error("This profile was not found in your account.");
         if (!active) return;
-        setDisplayName(profile.profile.display_name);
-        setHeadline(profile.profile.headline || "");
-        setBio(profile.profile.bio || "");
+        setDisplayName(profile.display_name);
+        setHeadline(profile.headline || "");
+        setBio(profile.bio || "");
         setLinks(profile.links.map(link => ({ label: link.label, url: link.url })));
       } catch (e) { if (active) setError(e instanceof Error ? e.message : "Unable to load profile."); }
       finally { if (active) setLoading(false); }
