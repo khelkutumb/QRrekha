@@ -215,7 +215,7 @@ if (!source.includes("HostedProfileCreator")) {
     if (!document.getElementById(styleId)) {
       const style = document.createElement("style");
       style.id = styleId;
-      style.textContent = `
+      style.textContent = \`
         [data-qrivora-ready-section] {
           width: min(1120px, calc(100% - 48px)) !important;
           max-width: 1120px !important;
@@ -315,7 +315,7 @@ if (!source.includes("HostedProfileCreator")) {
           [data-qrivora-ready-section] h2,
           [data-qrivora-ready-section] h3:not([data-qrivora-ready-card] h3) { font-size: 30px !important; }
         }
-      `;
+      \`;
       document.head.appendChild(style);
     }
     heading.style.setProperty("max-width", "760px", "important");
