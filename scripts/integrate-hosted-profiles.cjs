@@ -76,6 +76,29 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
+  const standardQrRouting = String.raw`
+(function () {
+  const canonicalPath = "/create-qr";
+  const isStandardQr = (el) => {
+    if (!el || el.closest("[data-qrivora-controls='true']")) return false;
+    const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
+    return ["create a qr", "create qr", "create qr code", "qr generator", "generate qr code"].includes(label) ||
+      /\/(qr-generator|create-qr-code)(\/|$)/.test(href);
+  };
+  const normalize = () => document.querySelectorAll("a[href]").forEach(link => { if (isStandardQr(link)) link.setAttribute("href", canonicalPath); });
+  document.addEventListener("click", event => {
+    const origin = event.target instanceof Element ? event.target : null;
+    const control = origin && origin.closest("a,button,[role=button],[role=link]");
+    if (!isStandardQr(control)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(canonicalPath);
+  }, true);
+  normalize();
+  new MutationObserver(normalize).observe(document.documentElement,{childList:true,subtree:true});
+})();
+`;
   const sitePageRouting = String.raw`
 (function () {
   const routes = new Map([
@@ -197,7 +220,7 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
-  source = source.replace(marker, homepagePolish + desktopHeaderCleanup + sitePageRouting + socialCreatorRouting + redirectLegacyQrFlow + "\nReactDOM.createRoot(");
+  source = source.replace(marker, homepagePolish + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + redirectLegacyQrFlow + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
