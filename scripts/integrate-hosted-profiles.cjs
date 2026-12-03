@@ -239,7 +239,47 @@ if (!source.includes("HostedProfileCreator")) {
       node.style.setProperty("display", "none", "important");
     });
   };
-  const run = () => { removeUnneededHeadings(); removeOverlappedDesktopAction(); };
+  const ensureThreeSteps = () => {
+    if (document.querySelector("[data-qrivora-three-steps]")) return;
+    const main = document.querySelector("main") || document.body;
+    const section = document.createElement("section");
+    section.setAttribute("data-qrivora-three-steps", "true");
+    section.setAttribute("aria-labelledby", "qrivora-steps-title");
+    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(42px,7vw,84px) auto;padding:clamp(24px,4vw,42px);border:1px solid #e8e8e8;border-radius:24px;background:#fff;color:#171717;box-sizing:border-box;";
+    const heading = document.createElement("h2");
+    heading.id = "qrivora-steps-title";
+    heading.textContent = "How it works";
+    heading.style.cssText = "margin:0 0 24px;text-align:center;font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.03em;color:inherit;";
+    const grid = document.createElement("div");
+    grid.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;";
+    const steps = [
+      ["01", "Add your links", "Choose the profiles you want to share"],
+      ["02", "Make it yours", "Add your name and a short introduction"],
+      ["03", "Download your QR", "Save it as a PNG or SVG file"]
+    ];
+    steps.forEach(([number, title, description]) => {
+      const card = document.createElement("article");
+      card.style.cssText = "min-width:0;padding:22px;border:1px solid #ededed;border-radius:16px;background:#fafafa;";
+      const numberEl = document.createElement("div");
+      numberEl.textContent = number;
+      numberEl.style.cssText = "margin-bottom:16px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#737373;";
+      const titleEl = document.createElement("h3");
+      titleEl.textContent = title;
+      titleEl.style.cssText = "margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;color:#171717;";
+      const descriptionEl = document.createElement("p");
+      descriptionEl.textContent = description;
+      descriptionEl.style.cssText = "margin:0;font-size:14px;line-height:1.6;color:#666;";
+      card.append(numberEl, titleEl, descriptionEl);
+      grid.appendChild(card);
+    });
+    const responsive = document.createElement("style");
+    responsive.textContent = "@media(max-width:700px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:12px!important}[data-qrivora-three-steps] article{padding:18px!important}}";
+    section.append(heading, grid, responsive);
+    const hero = main.querySelector(":scope > section");
+    if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend", section);
+    else main.appendChild(section);
+  };
+  const run = () => { removeUnneededHeadings(); ensureThreeSteps(); removeOverlappedDesktopAction(); };
   run();
   const observer = new MutationObserver(run);
   observer.observe(document.documentElement, {childList:true,subtree:true});
