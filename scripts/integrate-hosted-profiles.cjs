@@ -81,7 +81,7 @@ if (!source.includes("HostedProfileCreator")) {
   const canonicalPath = "/create-qr";
   const isStandardQr = (el) => {
     if (!el || el.closest("[data-qrivora-controls='true']")) return false;
-    const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
     return ["create a qr", "create qr", "create qr code", "qr generator", "generate qr code"].includes(label) ||
       /\/(qr-generator|create-qr-code)(\/|$)/.test(href);
