@@ -10,7 +10,8 @@ if (!source.includes("HostedProfileCreator")) {
     'import AccountDashboard from "./AccountDashboard";',
     'import SiteFooter from "./SiteFooter";',
     'import InfoPage from "./InfoPage";',
-    'import AdminDashboard from "./AdminDashboard";'
+    'import AdminDashboard from "./AdminDashboard";',
+    'import AccountMenu from "./AccountMenu";'
   ].join("\n") + "\n";
   const importApp = /import\s+App\s+from\s+["'][^"']+["'];?\s*/;
   if (!importApp.test(source)) throw new Error("Could not find the App import in main.tsx.");
@@ -56,7 +57,7 @@ function QrivoraRoot() {
   if (path === "/account" || path === "/account/") return <><AccountDashboard /><SiteFooter /></>;
   if (path === "/hosted" || path === "/hosted/") return <><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile" || path === "/edit-profile/") return <><HostedProfileEditor /><SiteFooter /></>;
-  return <><App /><SiteFooter /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create your social QR</a></>;
+  return <><App /><SiteFooter /><AccountMenu /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create your Social QR</a></>;
 }
 
 `;
