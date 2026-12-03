@@ -81,7 +81,7 @@ export default function AccountMenu() {
       <span aria-hidden="true">{dark?"☀":"☾"}</span>
     </button>
     <button type="button" aria-label="Open main menu" aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)} className="flex min-h-10 items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-4 py-2.5 text-xs font-bold text-slate-800 shadow-md backdrop-blur transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
-      <span className="grid h-5 w-5 place-items-center rounded-full bg-slate-900 text-[10px] text-white">Q</span>
+      <span className="grid h-6 w-6 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-slate-200"><img src="/qrivora-logo.svg?v=3" alt="" aria-hidden="true" className="h-full w-full object-contain" /></span>
       Menu
       <span aria-hidden="true" className="text-slate-400">{open?"⌃":"⌄"}</span>
     </button>
