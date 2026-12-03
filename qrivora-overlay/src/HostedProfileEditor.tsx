@@ -57,6 +57,7 @@ export default function HostedProfileEditor() {
   }
 
   if (loading) return <main className="grid min-h-screen place-items-center bg-slate-50 text-sm text-slate-500">Loading your profile…</main>;
+  if (error && !displayName) return <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-10"><div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-sm"><h1 className="text-xl font-bold text-slate-900">Profile unavailable</h1><p role="alert" className="mt-3 text-sm leading-6 text-slate-600">{error}</p><a href="/account" className="mt-6 inline-flex rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Back to my account</a></div></main>;
   return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
     <div className="mx-auto max-w-2xl">
       <a href="/account" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← My account</a>
