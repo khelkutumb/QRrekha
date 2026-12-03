@@ -14,14 +14,29 @@ const pageMeta: Record<Page, { title: string; description: string }> = {
 function PageShell({ page, children }: { page: Page; children: React.ReactNode }) {
   const meta = pageMeta[page];
   useEffect(() => {
-    document.title = `${meta.title} | Qrivora`;
-    let tag = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
-    if (!tag) {
-      tag = document.createElement("meta");
-      tag.name = "description";
-      document.head.appendChild(tag);
+    const title = `${meta.title} | Qrivora`;
+    const canonicalUrl = window.location.origin + window.location.pathname;
+    document.title = title;
+    const setMeta = (attribute: "name" | "property", key: string, content: string) => {
+      let tag = document.querySelector(`meta[${attribute}="${key}"]`) as HTMLMetaElement | null;
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.content = content;
+    };
+    setMeta("name", "description", meta.description);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", meta.description);
+    setMeta("property", "og:url", canonicalUrl);
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
     }
-    tag.content = meta.description;
+    canonical.href = canonicalUrl;
   }, [meta]);
   return <main className="min-h-[70vh] bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
     <div className="mx-auto max-w-3xl">
