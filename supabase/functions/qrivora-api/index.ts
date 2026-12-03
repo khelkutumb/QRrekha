@@ -1,0 +1,260 @@
+import { createClient } from "npm:@supabase/supabase-js@2.89.0";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const supabase = createClient(SUPABASE_URL, SERVICE_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
+
+const allowedOrigins = new Set([
+  "https://qrivora.pages.dev",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+]);
+
+function response(data: unknown, status = 200, origin: string | null = null) {
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Vary": "Origin",
+  });
+  if (origin && allowedOrigins.has(origin)) {
+    headers.set("Access-Control-Allow-Origin", origin);
+    headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    headers.set("Access-Control-Allow-Headers", "content-type");
+    headers.set("Access-Control-Max-Age", "86400");
+  }
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
+function validSlug(value: unknown): value is string {
+  return typeof value === "string" && /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])?$/.test(value);
+}
+function cleanText(value: unknown, max: number): string | null {
+  if (typeof value !== "string") return null;
+  const v = value.trim();
+  return v.length <= max ? v : null;
+}
+function validHttps(value: unknown): value is string {
+  if (typeof value !== "string" || value.length > 2048) return false;
+  try { return new URL(value).protocol === "https:"; } catch { return false; }
+}
+function validLinks(value: unknown): Array<{ platform: string; label: string; url: string; position: number }> | null {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 12) return null;
+  const out = [];
+  for (let i = 0; i < value.length; i++) {
+    const item = value[i];
+    if (!item || typeof item !== "object") return null;
+    const platform = cleanText(item.platform, 40);
+    const label = cleanText(item.label, 60);
+    if (!platform || !label || !validHttps(item.url)) return null;
+    out.push({ platform, label, url: item.url, position: i });
+  }
+  return out;
+}
+function validTheme(value: unknown) {
+  if (value === undefined) return undefined;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const v = value as Record<string, unknown>;
+  const hex = /^#[0-9a-fA-F]{6}$/;
+  const mode = v.mode === "dark" ? "dark" : v.mode === "light" ? "light" : null;
+  if (!mode) return null;
+  for (const k of ["accent", "background", "surface", "text"]) {
+    if (typeof v[k] !== "string" || !hex.test(v[k] as string)) return null;
+  }
+  return { mode, accent: v.accent, background: v.background, surface: v.surface, text: v.text };
+}
+async function sha256(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
+function newEditKey() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+function callerIp(req: Request) {
+  return req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    "unknown";
+}
+async function rateLimit(req: Request, action: string, limit: number, seconds: number) {
+  const hash = await sha256("qrivora:" + action + ":" + callerIp(req));
+  const { data, error } = await supabase.rpc("consume_rate_limit", {
+    p_key_hash: hash, p_limit: limit, p_window_seconds: seconds,
+  });
+  if (error) throw error;
+  return data === true;
+}
+async function verifyEditKey(profileId: string, key: string) {
+  const { data: secret, error } = await supabase
+    .from("profile_edit_keys")
+    .select("key_hash, failed_attempts, locked_until")
+    .eq("profile_id", profileId)
+    .maybeSingle();
+  if (error || !secret) return false;
+  if (secret.locked_until && new Date(secret.locked_until).getTime() > Date.now()) return false;
+  const candidate = await sha256(key);
+  let mismatch = 0;
+  for (let i = 0; i < 64; i++) mismatch |= candidate.charCodeAt(i) ^ secret.key_hash.charCodeAt(i);
+  if (mismatch !== 0) {
+    const attempts = (secret.failed_attempts ?? 0) + 1;
+    await supabase.from("profile_edit_keys").update({
+      failed_attempts: attempts,
+      locked_until: attempts >= 8 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null,
+    }).eq("profile_id", profileId);
+    return false;
+  }
+  await supabase.from("profile_edit_keys").update({ failed_attempts: 0, locked_until: null })
+    .eq("profile_id", profileId);
+  return true;
+}
+async function replaceLinks(profileId: string, links: Array<{ platform: string; label: string; url: string; position: number }>) {
+  const { error: deleteError } = await supabase.from("profile_links").delete().eq("profile_id", profileId);
+  if (deleteError) throw deleteError;
+  if (links.length) {
+    const { error } = await supabase.from("profile_links").insert(links.map(x => ({ ...x, profile_id: profileId })));
+    if (error) throw error;
+  }
+}
+async function handle(req: Request) {
+  const origin = req.headers.get("origin");
+  if (origin && !allowedOrigins.has(origin)) return response({ error: "Origin not allowed" }, 403, null);
+  if (req.method === "OPTIONS") return response({ ok: true }, 200, origin);
+  if (req.method === "GET") {
+    const slug = new URL(req.url).searchParams.get("slug");
+    if (!validSlug(slug)) return response({ error: "A valid profile slug is required" }, 400, origin);
+    if (!await rateLimit(req, "read", 120, 60)) return response({ error: "Too many requests" }, 429, origin);
+    const { data: profile, error } = await supabase.from("profiles")
+      .select("id,slug,display_name,headline,bio,avatar_url,cover_url,theme,created_at,updated_at")
+      .eq("slug", slug).eq("is_published", true).maybeSingle();
+    if (error) return response({ error: "Unable to load profile" }, 500, origin);
+    if (!profile) return response({ error: "Profile not found" }, 404, origin);
+    const { data: links, error: linkError } = await supabase.from("profile_links")
+      .select("id,platform,label,url,position").eq("profile_id", profile.id)
+      .eq("is_active", true).order("position", { ascending: true });
+    if (linkError) return response({ error: "Unable to load profile links" }, 500, origin);
+    return response({ profile, links: links ?? [] }, 200, origin);
+  }
+  if (req.method !== "POST") return response({ error: "Method not allowed" }, 405, origin);
+  const raw = await req.text();
+  if (raw.length > 65536) return response({ error: "Request too large" }, 413, origin);
+  let body: Record<string, unknown>;
+  try { body = JSON.parse(raw); } catch { return response({ error: "Invalid JSON" }, 400, origin); }
+  const action = body.action;
+  if (action === "create") {
+    if (!await rateLimit(req, "create", 5, 3600)) return response({ error: "Creation limit reached. Try again later." }, 429, origin);
+    const slug = body.slug;
+    const displayName = cleanText(body.displayName, 80);
+    const headline = cleanText(body.headline ?? "", 120);
+    const bio = cleanText(body.bio ?? "", 1000);
+    const links = validLinks(body.links);
+    const theme = validTheme(body.theme);
+    if (!validSlug(slug) || !displayName || headline === null || bio === null || !links || theme === null ||
+      (body.avatarUrl !== undefined && body.avatarUrl !== null && !validHttps(body.avatarUrl)) ||
+      (body.coverUrl !== undefined && body.coverUrl !== null && !validHttps(body.coverUrl))) {
+      return response({ error: "Please check the profile details and links." }, 400, origin);
+    }
+    const editKey = newEditKey();
+    const { data: profile, error } = await supabase.from("profiles").insert({
+      slug, display_name: displayName, headline, bio,
+      avatar_url: body.avatarUrl ?? null, cover_url: body.coverUrl ?? null,
+      ...(theme ? { theme } : {}),
+      is_published: body.isPublished !== false,
+    }).select("id,slug,display_name,headline,bio,avatar_url,cover_url,theme,is_published").single();
+    if (error) {
+      if (error.code === "23505") return response({ error: "That profile URL is already taken." }, 409, origin);
+      return response({ error: "Unable to create profile." }, 500, origin);
+    }
+    const { error: keyError } = await supabase.from("profile_edit_keys").insert({
+      profile_id: profile.id, key_hash: await sha256(editKey),
+    });
+    if (keyError) {
+      await supabase.from("profiles").delete().eq("id", profile.id);
+      return response({ error: "Unable to secure profile." }, 500, origin);
+    }
+    try { await replaceLinks(profile.id, links); } catch {
+      await supabase.from("profiles").delete().eq("id", profile.id);
+      return response({ error: "Unable to save profile links." }, 500, origin);
+    }
+    return response({ profile, links, editKey, warning: "Save this edit key securely. It is shown only once." }, 201, origin);
+  }
+  if (action === "update" || action === "delete" || action === "rotate-key") {
+    const slug = body.slug;
+    const editKey = body.editKey;
+    if (!validSlug(slug) || typeof editKey !== "string" || !/^[a-f0-9]{64}$/.test(editKey)) {
+      return response({ error: "Invalid profile credentials." }, 400, origin);
+    }
+    if (!await rateLimit(req, "edit:" + slug, 30, 60)) return response({ error: "Too many requests" }, 429, origin);
+    const { data: profile, error } = await supabase.from("profiles").select("id,slug")
+      .eq("slug", slug).maybeSingle();
+    if (error || !profile || !await verifyEditKey(profile.id, editKey)) {
+      return response({ error: "Invalid profile credentials or editing temporarily locked." }, 403, origin);
+    }
+    if (action === "delete") {
+      const { error: deleteError } = await supabase.from("profiles").delete().eq("id", profile.id);
+      if (deleteError) return response({ error: "Unable to delete profile." }, 500, origin);
+      return response({ ok: true }, 200, origin);
+    }
+    if (action === "rotate-key") {
+      const nextKey = newEditKey();
+      const { error: rotateError } = await supabase.from("profile_edit_keys").update({
+        key_hash: await sha256(nextKey), failed_attempts: 0, locked_until: null, rotated_at: new Date().toISOString(),
+      }).eq("profile_id", profile.id);
+      if (rotateError) return response({ error: "Unable to rotate edit key." }, 500, origin);
+      return response({ editKey: nextKey, warning: "Save this new edit key. The previous key no longer works." }, 200, origin);
+    }
+    const patch: Record<string, unknown> = {};
+    if (body.displayName !== undefined) {
+      const v = cleanText(body.displayName, 80); if (!v) return response({ error: "Invalid display name." }, 400, origin);
+      patch.display_name = v;
+    }
+    if (body.headline !== undefined) {
+      const v = cleanText(body.headline, 120); if (v === null) return response({ error: "Invalid headline." }, 400, origin);
+      patch.headline = v;
+    }
+    if (body.bio !== undefined) {
+      const v = cleanText(body.bio, 1000); if (v === null) return response({ error: "Invalid bio." }, 400, origin);
+      patch.bio = v;
+    }
+    if (body.avatarUrl !== undefined) {
+      if (body.avatarUrl !== null && !validHttps(body.avatarUrl)) return response({ error: "Avatar URL must use HTTPS." }, 400, origin);
+      patch.avatar_url = body.avatarUrl;
+    }
+    if (body.coverUrl !== undefined) {
+      if (body.coverUrl !== null && !validHttps(body.coverUrl)) return response({ error: "Cover URL must use HTTPS." }, 400, origin);
+      patch.cover_url = body.coverUrl;
+    }
+    if (body.theme !== undefined) {
+      const v = validTheme(body.theme); if (!v) return response({ error: "Invalid theme." }, 400, origin);
+      patch.theme = v;
+    }
+    if (body.isPublished !== undefined) {
+      if (typeof body.isPublished !== "boolean") return response({ error: "Invalid publish setting." }, 400, origin);
+      patch.is_published = body.isPublished;
+    }
+    if (Object.keys(patch).length) {
+      const { error: updateError } = await supabase.from("profiles").update(patch).eq("id", profile.id);
+      if (updateError) return response({ error: "Unable to update profile." }, 500, origin);
+    }
+    if (body.links !== undefined) {
+      const links = validLinks(body.links);
+      if (!links) return response({ error: "Invalid profile links." }, 400, origin);
+      try { await replaceLinks(profile.id, links); } catch {
+        return response({ error: "Unable to update profile links." }, 500, origin);
+      }
+    }
+    return response({ ok: true }, 200, origin);
+  }
+  return response({ error: "Unknown action." }, 400, origin);
+}
+
+Deno.serve(async (req: Request) => {
+  try { return await handle(req); }
+  catch (error) {
+    console.error("Qrivora API error", error);
+    return response({ error: "Internal server error." }, 500, req.headers.get("origin"));
+  }
+});
