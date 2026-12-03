@@ -17,7 +17,10 @@ function response(data: unknown, status = 200, origin: string | null = null) {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
-    "Referrer-Policy": "no-referrer",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "Vary": "Origin",
   });
   if (origin && allowedOrigins.has(origin)) {
@@ -44,7 +47,7 @@ function validHttps(value: unknown): value is string {
     const host = url.hostname.toLowerCase();
     if (url.protocol !== "https:" || url.username || url.password) return false;
     if (!host.includes(".") || host === "localhost" || host.endsWith(".localhost")) return false;
-    if (/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(host) || host.includes(":")) return false;
+    if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(":")) return false;
     return true;
   } catch { return false; }
 }
