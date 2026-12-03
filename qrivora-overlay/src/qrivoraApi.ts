@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_QRIVORA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
+import { getAccessToken } from "./qrivoraAuth";\n\nconst API_URL = import.meta.env.VITE_QRIVORA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
 
 export type ProfileLink = { id?: string; platform: string; label: string; url: string; position?: number };
 export type PublicProfile = {
@@ -9,7 +9,18 @@ export type PublicProfile = {
 };
 export type ProfilePayload = { profile: PublicProfile; links: ProfileLink[] };
 
-async function parseResponse<T>(response: Response): Promise<T> {
+async function authHeaders(): Promise<Record<string, string>> {
+  const token = await getAccessToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+export type OwnedProfile = PublicProfile & { is_published: boolean; links: ProfileLink[] };
+export async function fetchMyProfiles(): Promise<OwnedProfile[]> {
+  const headers = await authHeaders();
+  if (!headers.Authorization) throw new Error("Please sign in to view your profiles.");
+  const response = await fetch(`${API_URL}?mine=1`, { headers });
+  return (await parseResponse<{ profiles: OwnedProfile[] }>(response)).profiles;
+}
+\nasync function parseResponse<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error || "The request could not be completed.");
   return body as T;
@@ -19,22 +30,22 @@ export async function fetchHostedProfile(slug: string): Promise<ProfilePayload> 
 }
 export async function createHostedProfile(payload: Record<string, unknown>) {
   return parseResponse<{ profile: PublicProfile; links: ProfileLink[]; editKey: string; warning: string }>(
-    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create", ...payload }) })
+    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "create", ...payload }) })
   );
 }
 export async function updateHostedProfile(payload: Record<string, unknown>) {
   return parseResponse<{ ok: boolean }>(
-    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "update", ...payload }) })
+    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "update", ...payload }) })
   );
 }
 export async function rotateHostedProfileKey(slug: string, editKey: string) {
   return parseResponse<{ editKey: string; warning: string }>(
-    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "rotate-key", slug, editKey }) })
+    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "rotate-key", slug, editKey }) })
   );
 }
 export async function deleteHostedProfile(slug: string, editKey: string) {
   return parseResponse<{ ok: boolean }>(
-    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", slug, editKey }) })
+    await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "delete", slug, editKey }) })
   );
 }
 export function parseLinkLines(value: string): ProfileLink[] {
