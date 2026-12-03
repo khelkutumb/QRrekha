@@ -696,3 +696,38 @@ html.qrivora-dark [class*="border-"],html.dark [class*="border-"] { border-color
  .qrivora-feature-title-row { gap:.8rem !important; }
  .qrivora-feature-title-row > :first-child,.qrivora-feature-title-row img,.qrivora-feature-title-row svg { width:68px !important; height:68px !important; max-width:68px !important; max-height:68px !important; }
 }
+
+
+/* Readability pass: noticeably larger typography throughout the entire site. */
+html { font-size:17px !important; }
+body { font-size:18px !important; line-height:1.68 !important; }
+body p, body li, body label, body input, body textarea, body select,
+body button, body a { font-size:1rem; }
+body p, body li { line-height:1.7 !important; }
+body small, body .text-xs { font-size: .9rem !important; line-height:1.5 !important; }
+body .text-sm { font-size:1rem !important; line-height:1.55 !important; }
+body .text-base { font-size:1.1rem !important; }
+body .text-lg { font-size:1.25rem !important; }
+body .text-xl { font-size:1.4rem !important; }
+body .text-2xl { font-size:1.8rem !important; }
+body h1 { font-size:clamp(3.25rem,7vw,5.6rem) !important; line-height:1.02 !important; }
+body h2 { font-size:clamp(2.35rem,4.8vw,3.5rem) !important; line-height:1.08 !important; }
+body h3 { font-size:clamp(1.55rem,2.7vw,2rem) !important; line-height:1.2 !important; }
+body h4 { font-size:1.3rem !important; line-height:1.25 !important; }
+.qrivora-feature-title-row h3,.qrivora-feature-title-row h4 { font-size:1.45rem !important; line-height:1.2 !important; }
+.qrivora-feature-card p { font-size:1.05rem !important; line-height:1.55 !important; }
+header nav a, header nav button { font-size:1rem !important; }
+button, a[role="button"], [role="button"] { font-weight:600; }
+@media(max-width:767px) {
+ html { font-size:16.5px !important; }
+ body { font-size:17.5px !important; line-height:1.65 !important; }
+ body p, body li { font-size:1.04rem !important; line-height:1.65 !important; }
+ body small, body .text-xs { font-size:.88rem !important; }
+ body .text-sm { font-size:.98rem !important; }
+ body h1 { font-size:clamp(2.9rem,12vw,4rem) !important; line-height:1.03 !important; }
+ body h2 { font-size:clamp(2.15rem,8.5vw,2.85rem) !important; line-height:1.08 !important; }
+ body h3 { font-size:1.55rem !important; }
+ body h4 { font-size:1.25rem !important; }
+ .qrivora-feature-title-row h3,.qrivora-feature-title-row h4 { font-size:1.35rem !important; }
+ .qrivora-feature-card p { font-size:1rem !important; }
+}
