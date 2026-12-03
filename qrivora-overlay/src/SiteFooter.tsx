@@ -9,16 +9,16 @@ const links = [
 ];
 
 export default function SiteFooter() {
-  return <footer className="qrivora-footer border-t border-slate-200 bg-white px-4 py-9 text-slate-600">
+  return <footer className="qrivora-footer border-t px-4 py-9" style={{ background: "var(--qr-surface, #ffffff)", color: "var(--qr-text-secondary, #46536a)", borderColor: "var(--qr-border, #e3e8f0)" }}>
     <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <a href="/" className="text-base font-extrabold tracking-tight text-slate-900">Qrivora</a>
+        <a href="/" className="text-base font-extrabold tracking-tight" style={{ color: "var(--qr-text, #172033)" }}>Qrivora</a>
         <p className="mt-1 text-xs leading-5">Simple QR codes. One link for your social presence.</p>
       </div>
       <nav aria-label="Footer navigation" className="flex max-w-2xl flex-wrap gap-x-5 gap-y-3 text-xs font-semibold">
-        {links.map(link => <a key={link.href} href={link.href} className="transition hover:text-slate-950 hover:underline hover:underline-offset-4">{link.label}</a>)}
+        {links.map(link => <a key={link.href} href={link.href} className="transition hover:underline hover:underline-offset-4" style={{ color: "var(--qr-text-secondary, #46536a)" }}>{link.label}</a>)}
       </nav>
-      <p className="text-xs text-slate-400">© {new Date().getFullYear()} Qrivora</p>
+      <p className="text-xs" style={{ color: "var(--qr-muted, #718096)" }}>© {new Date().getFullYear()} Qrivora</p>
     </div>
   </footer>;
 }
