@@ -1,0 +1,145 @@
+import { useEffect, useState } from "react";
+import { submitProfileReport } from "./qrivoraApi";
+
+type Page = "about" | "help" | "privacy" | "terms" | "report";
+
+const pageMeta: Record<Page, { title: string; description: string }> = {
+  about: { title: "About Qrivora", description: "Create useful QR codes and share one page for all your social links." },
+  help: { title: "Help center", description: "Help with QR codes, Social QR profiles, accounts and profile links." },
+  privacy: { title: "Privacy", description: "Understand what information Qrivora stores for Social QR accounts and public profiles." },
+  terms: { title: "Terms of use", description: "Rules for using Qrivora QR codes and public Social QR profiles." },
+  report: { title: "Report a profile", description: "Report a public Qrivora profile that appears abusive, misleading or unsafe." },
+};
+
+function PageShell({ page, children }: { page: Page; children: React.ReactNode }) {
+  const meta = pageMeta[page];
+  useEffect(() => {
+    document.title = `${meta.title} | Qrivora`;
+    let tag = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.name = "description";
+      document.head.appendChild(tag);
+    }
+    tag.content = meta.description;
+  }, [meta]);
+  return <main className="min-h-[70vh] bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
+    <div className="mx-auto max-w-3xl">
+      <a href="/" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← Back to Qrivora</a>
+      <header className="mt-6 rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-9">
+        <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">QRIVORA</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{meta.title}</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{meta.description}</p>
+      </header>
+      <section className="mt-5 rounded-3xl border border-slate-200 bg-white px-6 py-7 shadow-sm sm:px-9 sm:py-9">
+        {children}
+      </section>
+    </div>
+  </main>;
+}
+
+function ReportForm() {
+  const [profileInput, setProfileInput] = useState("");
+  const [reason, setReason] = useState("spam");
+  const [details, setDetails] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  function getSlug() {
+    const value = profileInput.trim();
+    const match = value.match(/(?:^|\/)p\/([a-z0-9-]+)\/?(?:[?#].*)?$/i);
+    const slug = (match?.[1] || value).toLowerCase();
+    if (!/^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])?$/.test(slug)) throw new Error("Enter a valid Qrivora profile link or username.");
+    return slug;
+  }
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true); setError(""); setMessage("");
+    try {
+      await submitProfileReport(getSlug(), reason, details.trim());
+      setMessage("Your report has been sent. Thank you for helping keep Qrivora safer.");
+      setProfileInput(""); setDetails("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Your report could not be sent. Please try again.");
+    } finally { setBusy(false); }
+  }
+
+  return <form onSubmit={submit} className="space-y-5">
+    <p className="text-sm leading-7 text-slate-600">Use this form to report a public Qrivora Social QR profile. Choose the closest reason and include only information that helps us identify the issue. Do not submit passwords or other private information.</p>
+    <label className="block text-sm font-semibold">Profile link or username
+      <input required value={profileInput} onChange={e=>setProfileInput(e.target.value)} placeholder="qrivora.pages.dev/p/username" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"/>
+    </label>
+    <label className="block text-sm font-semibold">Reason
+      <select value={reason} onChange={e=>setReason(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-normal outline-none focus:border-slate-900">
+        <option value="spam">Spam or misleading content</option>
+        <option value="abuse">Harassment or abusive content</option>
+        <option value="impersonation">Impersonation</option>
+        <option value="malicious-link">Suspicious or harmful link</option>
+        <option value="other">Something else</option>
+      </select>
+    </label>
+    <label className="block text-sm font-semibold">Details <span className="font-normal text-slate-400">· optional</span>
+      <textarea rows={4} maxLength={2000} value={details} onChange={e=>setDetails(e.target.value)} placeholder="What should be reviewed?" className="mt-2 w-full resize-y rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal outline-none focus:border-slate-900"/>
+    </label>
+    {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+    {message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{message}</p>}
+    <button disabled={busy} className="w-full rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50">{busy ? "Sending report…" : "Submit report"}</button>
+    <p className="text-xs leading-5 text-slate-500">Reports are rate-limited to reduce abuse. Submitting a report does not guarantee immediate action.</p>
+  </form>;
+}
+
+export default function InfoPage({ page }: { page: Page }) {
+  if (page === "report") return <PageShell page={page}><ReportForm /></PageShell>;
+
+  if (page === "about") return <PageShell page={page}>
+    <div className="space-y-5 text-sm leading-7 text-slate-700">
+      <p>Qrivora helps you make QR codes that are easy to create and easy to share.</p>
+      <div><h2 className="text-base font-bold text-slate-900">QR codes for everyday use</h2><p className="mt-1">Create a QR code for the information you want to share. The standard QR generator remains available without creating an account.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">One page for your social links</h2><p className="mt-1">A Social QR profile brings your public links together on one Qrivora page. Creating and managing a Social QR requires an account; anyone with the published profile link can view it.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Built around control</h2><p className="mt-1">You can update or delete account-owned Social QR profiles from your account dashboard. Share only information you are comfortable making public.</p></div>
+    </div>
+  </PageShell>;
+
+  if (page === "help") return <PageShell page={page}>
+    <div className="divide-y divide-slate-100">
+      {[
+        ["Do I need an account to create a QR code?", "No. The standard QR generator is available without signing in. An account is required only to create and manage a hosted Social QR profile."],
+        ["How do I create a Social QR?", "Sign up or log in, open Create a Social QR, add your display name and profile link, add at least one HTTPS social link, review the page, and publish it."],
+        ["Where do I manage my Social QR?", "Open My Social QRs from your account. You can open, edit or delete profiles created by that account."],
+        ["Can anyone see my Social QR page?", "A published profile is public. Anyone with its profile link or QR code can view the display name, bio and links. Do not add passwords, private contact details or other sensitive information."],
+        ["How do I report a profile?", "Use the Report a profile link in the footer or the report link on a public profile. Include its Qrivora profile URL and choose a reason."],
+        ["Why does a profile link not open?", "Check that the destination URL is correct and begins with https://. Some external services may remove, restrict or change their own pages."],
+      ].map(([question, answer])=><details key={question} className="py-5 first:pt-0 last:pb-0">
+        <summary className="cursor-pointer list-none pr-6 text-sm font-bold text-slate-900 marker:hidden">{question}<span className="float-right text-slate-400">+</span></summary>
+        <p className="mt-3 text-sm leading-7 text-slate-600">{answer}</p>
+      </details>)}
+    </div>
+    <p className="mt-7 border-t border-slate-100 pt-5 text-sm text-slate-600">Still stuck? For a public-profile safety concern, use <a href="/report" className="font-semibold text-slate-900 underline underline-offset-4">Report a profile</a>.</p>
+  </PageShell>;
+
+  if (page === "privacy") return <PageShell page={page}>
+    <div className="space-y-5 text-sm leading-7 text-slate-700">
+      <p className="text-xs text-slate-400">Last updated: December 3, 2026</p>
+      <div><h2 className="text-base font-bold text-slate-900">Information used for accounts</h2><p className="mt-1">When you create a Qrivora account, the authentication service processes your email address and account credentials so you can sign in and recover access. Qrivora does not display your account email on your public Social QR profile.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Information on Social QR profiles</h2><p className="mt-1">When you create a Social QR profile, Qrivora stores the display name, optional headline and bio, profile address, selected appearance settings, and social links you submit. Published profile information and links are publicly viewable by design.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Reports</h2><p className="mt-1">When you submit a profile report, Qrivora stores the profile reference, selected reason, optional details and submission time so the report can be reviewed. Do not include passwords or unnecessary personal information in a report.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Public links and third parties</h2><p className="mt-1">Social links lead to services operated by other providers. Their privacy practices and content are controlled by those providers, not by Qrivora. A QR code or public profile should never be treated as a private channel.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Your choices</h2><p className="mt-1">You can edit or delete your Social QR profiles from your account dashboard. Deleting a profile removes its hosted profile and associated links from Qrivora; copies of its QR code or links already shared elsewhere may still exist.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Security</h2><p className="mt-1">Qrivora uses server-side account checks and database access controls to protect account-managed profiles. No internet service can promise absolute security, so avoid submitting sensitive information.</p></div>
+    </div>
+  </PageShell>;
+
+  return <PageShell page="terms">
+    <div className="space-y-5 text-sm leading-7 text-slate-700">
+      <p className="text-xs text-slate-400">Last updated: December 3, 2026</p>
+      <div><h2 className="text-base font-bold text-slate-900">Using Qrivora</h2><p className="mt-1">Use Qrivora lawfully and do not attempt to disrupt, probe, overload or bypass its security controls. The standard QR generator can be used without an account. Social QR profile creation and management require an account.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Your content and links</h2><p className="mt-1">You are responsible for the names, text and destinations you submit. Do not use profiles for impersonation, harassment, scams, malware, unlawful material or misleading links. Only publish information you have permission to share.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Public profiles</h2><p className="mt-1">Published Social QR profiles are publicly accessible. Anyone who scans or receives the profile link may view its content and follow its external links. Do not use a public profile to store confidential or sensitive information.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">External services</h2><p className="mt-1">Qrivora does not control third-party websites linked from profiles. Check the destination before sharing a QR code and exercise normal care when opening external links.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Changes and availability</h2><p className="mt-1">Features may be updated, changed or temporarily unavailable as the service is maintained. Keep your own copy of important links and information.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Reporting concerns</h2><p className="mt-1">Use the <a href="/report" className="font-semibold text-slate-900 underline underline-offset-4">Report a profile</a> page to flag public profiles that appear to violate these rules. Reports are reviewed, but submission does not guarantee a particular outcome or response time.</p></div>
+    </div>
+  </PageShell>;
+}
