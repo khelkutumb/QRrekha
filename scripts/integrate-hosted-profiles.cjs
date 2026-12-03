@@ -18,6 +18,27 @@ if (!source.includes("HostedProfileCreator")) {
 
   const marker = /ReactDOM\.createRoot\s*\(/;
   if (!marker.test(source)) throw new Error("Could not find ReactDOM.createRoot in main.tsx.");
+  const redirectLegacyQrFlow = String.raw`
+(function () {
+  if (window.location.pathname === "/hosted" || window.location.pathname === "/hosted/") return;
+  const legacyCopy = ["Downloadable profile", "Hosted profile", "SERVICE SETUP IN PROGRESS", "Where will you host your profile?"];
+  const redirectIfLegacyQrFlow = () => {
+    const text = document.body && document.body.innerText || "";
+    if (legacyCopy.every(label => text.includes(label))) {
+      window.location.replace("/hosted");
+      return true;
+    }
+    return false;
+  };
+  if (redirectIfLegacyQrFlow()) return;
+  const observer = new MutationObserver(() => {
+    if (redirectIfLegacyQrFlow()) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+})();
+`;
+  source = source.replace(marker, redirectLegacyQrFlow + "\\n" + marker);
+
   const root = String.raw`
 function QrivoraRoot() {
   const path = window.location.pathname;
