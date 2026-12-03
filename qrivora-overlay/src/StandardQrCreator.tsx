@@ -270,6 +270,9 @@ export default function StandardQrCreator() {
                 <label className={labelClass}>Corner colour
                   <div className="mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2"><input aria-label="Corner colour" type="color" value={cornerColor} onChange={event => setCornerColor(event.target.value)} className="h-10 w-12 cursor-pointer border-0 bg-transparent p-0" /><input value={cornerColor} onChange={event => setCornerColor(event.target.value)} className="min-w-0 flex-1 border-0 bg-transparent px-2 text-sm font-semibold uppercase outline-none" /></div>
                 </label>
+                <label className={labelClass}>Corner centre colour
+                  <div className="mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2"><input aria-label="Corner centre colour" type="color" value={cornerDotColor} onChange={event => setCornerDotColor(event.target.value)} className="h-10 w-12 cursor-pointer border-0 bg-transparent p-0" /><input value={cornerDotColor} onChange={event => setCornerDotColor(event.target.value)} className="min-w-0 flex-1 border-0 bg-transparent px-2 text-sm font-semibold uppercase outline-none" /></div>
+                </label>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {["#17152f", "#5145cd", "#087f5b", "#1769aa", "#b94768", "#111111"].map(color => <button key={color} type="button" title={"Use " + color} onClick={() => { setForeground(color); setCornerColor(color); setCornerDotColor(color); }} className="h-8 w-8 rounded-full border-2 border-white shadow ring-1 ring-slate-300" style={{ backgroundColor: color }} />)}
