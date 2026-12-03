@@ -134,8 +134,8 @@ html.qrivora-dark .bg-slate-900, html.dark .bg-slate-900 { background-color: #e7
 html.qrivora-dark .bg-indigo-600, html.dark .bg-indigo-600,
 html.qrivora-dark .bg-indigo-700, html.dark .bg-indigo-700,
 html.qrivora-dark .bg-violet-600, html.dark .bg-violet-600 { background-color: #7770e9 !important; color: #fff !important; }
-html.qrivora-dark .hover\\:bg-slate-700:hover, html.dark .hover\\:bg-slate-700:hover { background-color: #d7d9fa !important; }
-html.qrivora-dark .hover\\:bg-slate-50:hover, html.dark .hover\\:bg-slate-50:hover { background-color: var(--qr-surface-muted) !important; }
+html.qrivora-dark [class~="hover:bg-slate-700"]:hover, html.dark [class~="hover:bg-slate-700"]:hover { background-color: #d7d9fa !important; }
+html.qrivora-dark [class~="hover:bg-slate-50"]:hover, html.dark [class~="hover:bg-slate-50"]:hover { background-color: var(--qr-surface-muted) !important; }
 html.qrivora-dark .shadow-sm, html.dark .shadow-sm,
 html.qrivora-dark .shadow-md, html.dark .shadow-md { box-shadow: var(--qr-shadow) !important; }
 html.qrivora-dark .shadow-xl, html.dark .shadow-xl,
