@@ -2,10 +2,12 @@ const groups = [
   {
     title: "Learn",
     links: [
+      { href: "/create-qr", label: "QR code generator" },
+      { href: "/upi-qr-code-generator", label: "UPI QR code" },
       { href: "/business-social-qr-code", label: "For businesses" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/qr-code-guide", label: "QR code guide" },
-      { href: "/faq", label: "FAQs" },
+      { href: "/help", label: "Help center" },
     ],
   },
   {
