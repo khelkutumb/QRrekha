@@ -185,9 +185,9 @@ if (!source.includes("HostedProfileCreator")) {
           row.style.setProperty("text-align", "left", "important");
           const graphicWrap = graphic.parentElement;
           if (graphicWrap && graphicWrap !== row) {
-            graphicWrap.style.setProperty("width", "48px", "important");
-            graphicWrap.style.setProperty("height", "48px", "important");
-            graphicWrap.style.setProperty("flex", "0 0 48px", "important");
+            graphicWrap.style.setProperty("width", "60px", "important");
+            graphicWrap.style.setProperty("height", "60px", "important");
+            graphicWrap.style.setProperty("flex", "0 0 60px", "important");
             graphicWrap.style.setProperty("margin", "0", "important");
           }
           title.style.setProperty("text-align", "left", "important");
