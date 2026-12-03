@@ -11,7 +11,7 @@ if (!source.includes("HostedProfileCreator")) {
     'import SiteFooter from "./SiteFooter";',
     'import InfoPage from "./InfoPage";',
     'import AdminDashboard from "./AdminDashboard";',
-    'import AccountMenu from "./AccountMenu";'
+    'import AccountMenu from "./AccountMenu";\n    import AccountProfileSettings from "./AccountProfileSettings";\n    import PublicAccountProfile from "./PublicAccountProfile";'
   ].join("\n") + "\n";
   const importApp = /import\s+App\s+from\s+["'][^"']+["'];?\s*/;
   if (!importApp.test(source)) throw new Error("Could not find the App import in main.tsx.");
@@ -144,7 +144,7 @@ function QrivoraRoot() {
   const path = window.location.pathname;
   if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup") || new URLSearchParams(window.location.search).has("code")) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
-  if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /></>;
+  if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /></>;\n  const accountProfileMatch = path.match(/^\\/u\\/([a-z0-9_-]+)\\/?$/);\n  if (accountProfileMatch) return <><AccountMenu /><PublicAccountProfile username={accountProfileMatch[1]} /><SiteFooter /></>;\n  if (path === "/profile-settings" || path === "/profile-settings/") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report"} /><SiteFooter /></>;
   if (path === "/admin" || path === "/admin/") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
@@ -175,7 +175,7 @@ fs.writeFileSync(
     "Disallow: /signup",
     "Disallow: /forgot-password",
     "Disallow: /reset-password",
-    "Disallow: /account",
+    "Disallow: /account",\n    "Disallow: /profile-settings",\n    "Disallow: /admin",
     "Disallow: /hosted",
     "Disallow: /edit-profile",
     "Disallow: /admin",
