@@ -483,7 +483,7 @@ if (!source.includes("HostedProfileCreator")) {
   const root = String.raw`
 function QrivoraRoot() {
   const rawPath = window.location.pathname;
-  const path = rawPath.replace(/\\/+$/, "") || "/";
+  const path = rawPath.replace(/\/+$/, "") || "/";
   const legacyRoutes = {
     "/qr-generator": "/create-qr",
     "/create-qr-code": "/create-qr",
@@ -502,9 +502,9 @@ function QrivoraRoot() {
     return null;
   }
   if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup") || new URLSearchParams(window.location.search).has("code")) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
-  const profileMatch = path.match(/^\\/p\\/([a-z0-9-]+)$/);
+  const profileMatch = path.match(/^\/p\/([a-z0-9-]+)$/);
   if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /><SiteFooter /></>;
-  const accountProfileMatch = path.match(/^\\/u\\/([a-z0-9_-]+)$/);
+  const accountProfileMatch = path.match(/^\/u\/([a-z0-9_-]+)$/);
   if (accountProfileMatch) return <><AccountMenu /><PublicAccountProfile username={accountProfileMatch[1]} /><SiteFooter /></>;
   if (path === "/profile-settings") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
