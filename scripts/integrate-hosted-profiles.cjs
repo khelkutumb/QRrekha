@@ -138,35 +138,106 @@ if (!source.includes("HostedProfileCreator")) {
   document.body.classList.add("qrivora-home");
   const normalize = (value) => (value || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
   const removeUnneededHeadings = () => {
-    const unwanted = new Set(["your links, in one place", "simple by design", "three easy steps", "your next introduction"]);
-    document.querySelectorAll("h1,h2,h3,h4,p").forEach((node) => {
+    const unwanted = new Set([
+      "your links, in one place",
+      "simple by design",
+      "three easy steps",
+      "your next introduction"
+    ]);
+    document.querySelectorAll("h1,h2,h3,h4,h5,p").forEach(node => {
       if (unwanted.has(normalize(node.textContent))) node.style.setProperty("display", "none", "important");
     });
-    document.querySelectorAll("a,button,[role=button],[role=link]").forEach((node) => {
+    document.querySelectorAll("a,button,[role=button],[role=link]").forEach(node => {
       const label = normalize(node.textContent || node.getAttribute("aria-label"));
       if (["create your qrivora", "build your profile", "make it easy to find you"].includes(label)) {
         if (node.tagName === "A") node.setAttribute("href", "/hosted");
         node.setAttribute("data-qrivora-social-cta", "true");
       }
     });
-    const findHeading = [...document.querySelectorAll("h1,h2,h3,h4")].find(node => normalize(node.textContent) === "make it easy to find you");
-    if (findHeading) {
-      const section = findHeading.closest("section") || findHeading.parentElement?.parentElement;
-      if (section) {
-        section.style.setProperty("padding-block", "1.25rem", "important");
-        section.style.setProperty("min-height", "0", "important");
-        section.querySelectorAll("article,[class*=card]").forEach(card => {
-          card.setAttribute("data-qrivora-compact-card", "true");
-          card.style.setProperty("min-height", "0", "important");
-          card.style.setProperty("height", "auto", "important");
-          card.style.setProperty("padding", "1rem", "important");
-        });
+
+    const featureHeading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.textContent) === "make it easy to find you");
+    const featureSection = featureHeading && (featureHeading.closest("section") || featureHeading.parentElement?.parentElement);
+    if (featureSection) {
+      featureSection.style.setProperty("min-height", "0", "important");
+      featureSection.style.setProperty("padding-block", "1rem", "important");
+      const cards = [...featureSection.querySelectorAll("article,[class*=card]")];
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.width < 140 || rect.height < 70) return;
+        card.classList.add("qrivora-feature-card");
+        card.setAttribute("data-qrivora-compact-card", "true");
+        card.style.setProperty("height", "auto", "important");
+        card.style.setProperty("min-height", "0", "important");
+        card.style.setProperty("padding-block", "1rem", "important");
+        const title = card.querySelector("h3,h4,h5,strong");
+        const graphic = card.querySelector("img,svg,[role=img]");
+        if (!title || !graphic || graphic.contains(title)) return;
+        const ancestors = new Set();
+        for (let node = graphic; node && node !== card; node = node.parentElement) ancestors.add(node);
+        let row = title;
+        while (row && row !== card && !ancestors.has(row)) row = row.parentElement;
+        if (row && row !== card) {
+          row.classList.add("qrivora-feature-title-row");
+          row.style.setProperty("display", "flex", "important");
+          row.style.setProperty("flex-direction", "row", "important");
+          row.style.setProperty("align-items", "center", "important");
+          row.style.setProperty("gap", ".9rem", "important");
+          row.style.setProperty("text-align", "left", "important");
+          const graphicWrap = graphic.parentElement;
+          if (graphicWrap && graphicWrap !== row) {
+            graphicWrap.style.setProperty("width", "48px", "important");
+            graphicWrap.style.setProperty("height", "48px", "important");
+            graphicWrap.style.setProperty("flex", "0 0 48px", "important");
+            graphicWrap.style.setProperty("margin", "0", "important");
+          }
+          title.style.setProperty("text-align", "left", "important");
+          title.style.setProperty("margin", "0", "important");
+        }
+      });
+      featureSection.querySelectorAll("span,small,p,div").forEach(node => {
+        if (node.children.length > 0) return;
+        const number = (node.textContent || "").trim().toLowerCase().replace(/\s+/g, "");
+        if (!/^(?:0[1-9]|[1-9]|p[1-9])$/.test(number)) return;
+        const rect = node.getBoundingClientRect();
+        if (rect.width > 0 && rect.width <= 58 && rect.height <= 58) node.style.setProperty("display", "none", "important");
+      });
+    }
+
+    const readyHeading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.textContent).includes("ready in a few moments"));
+    const readySection = readyHeading && (readyHeading.closest("section") || readyHeading.parentElement?.parentElement);
+    if (readySection) {
+      const darkCards = [...readySection.querySelectorAll("article,div")].filter(node => {
+        const rect = node.getBoundingClientRect();
+        if (rect.width < 220 || rect.height < 100) return false;
+        const classes = String(node.className || "");
+        const bg = getComputedStyle(node).backgroundColor.match(/[\d.]+/g) || [];
+        const isBlackClass = /bg-(?:black|slate-9\d\d|gray-9\d\d|zinc-9\d\d|neutral-9\d\d)/i.test(classes);
+        const isBlackColor = bg.length >= 3 && Number(bg[0]) < 58 && Number(bg[1]) < 58 && Number(bg[2]) < 58 && (bg.length < 4 || Number(bg[3]) > .05);
+        return isBlackClass || isBlackColor;
+      });
+      darkCards.sort((a,b) => {
+        const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+        return (br.width * br.height) - (ar.width * ar.height);
+      });
+      const edgeCard = darkCards[0];
+      if (edgeCard) {
+        edgeCard.classList.add("qrivora-edge-card");
+        edgeCard.setAttribute("data-qrivora-edge-card", "true");
+        for (let parent = edgeCard.parentElement; parent && parent !== readySection; parent = parent.parentElement) {
+          parent.style.setProperty("overflow", "visible", "important");
+          parent.style.setProperty("max-width", "none", "important");
+        }
       }
     }
-    document.querySelectorAll("span,small,p,div").forEach(node => {
-      if (node.children.length > 0 || !/^[1-3]$/.test((node.textContent || "").trim())) return;
+
+    const numberNodes = document.querySelectorAll("span,small,p,div");
+    numberNodes.forEach(node => {
+      if (node.closest("section") && normalize(node.closest("section").textContent).includes("make it easy to find you")) return;
+      if (node.children.length > 0) return;
+      const number = (node.textContent || "").trim().toLowerCase().replace(/\s+/g, "");
+      if (!/^(?:0[1-9]|[1-9]|p[1-9])$/.test(number)) return;
       const rect = node.getBoundingClientRect();
-      if (rect.width <= 52 && rect.height <= 52 && rect.width > 0) node.style.setProperty("display", "none", "important");
+      if (rect.width > 0 && rect.width <= 58 && rect.height <= 58) node.style.setProperty("display", "none", "important");
     });
   };
   const removeOverlappedDesktopAction = () => {
@@ -341,6 +412,8 @@ const htmlPath = "qrivora/index.html";
 if (fs.existsSync(htmlPath)) {
   let html = fs.readFileSync(htmlPath, "utf8");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrivora — Simple QR Codes & Social Profiles</title>");
+  const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">';
+  if (!html.includes("fonts.googleapis.com/css2?family=Inter")) html = html.replace(/<\\/head>/i, "    " + fontLinks + "\\n</head>");
   const headTags = [
     '<meta name="description" content="Create QR codes without an account or build one shareable Social QR profile for all your links with Qrivora.">',
     '<meta name="theme-color" content="#ffffff">',
