@@ -10,12 +10,18 @@ if (!source.includes("HostedProfileCreator")) {
   const importApp = /import\s+App\s+from\s+["'][^"']+["'];?\s*/;
   if (!importApp.test(source)) throw new Error("Could not find the App import in main.tsx.");
   source = source.replace(importApp, match => match + imports);
+
+  // Redirect only the original application mount; the wrapper itself still renders <App />.
+  const appMount = /<App\s*\/>/;
+  if (!appMount.test(source)) throw new Error("Could not find the original App mount in main.tsx.");
+  source = source.replace(appMount, "<QrivoraRoot />");
+
   const marker = /ReactDOM\.createRoot\s*\(/;
   if (!marker.test(source)) throw new Error("Could not find ReactDOM.createRoot in main.tsx.");
   const root = String.raw`
 function QrivoraRoot() {
   const path = window.location.pathname;
-  const profileMatch = path.match(/^\\/p\\/([a-z0-9-]+)\\/?$/);
+  const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
   if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
   if (path === "/hosted" || path === "/hosted/") return <HostedProfileCreator />;
   if (path === "/edit-profile" || path === "/edit-profile/") return <HostedProfileEditor />;
@@ -24,7 +30,6 @@ function QrivoraRoot() {
 
 `;
   source = source.replace(marker, root + "ReactDOM.createRoot(");
-  source = source.replace(/<App\s*\/>/, "<QrivoraRoot />");
   fs.writeFileSync(path, source);
   console.log("Integrated hosted profile routes and creator/editor entry points.");
 } else {
