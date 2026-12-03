@@ -23,7 +23,7 @@ function response(data: unknown, status = 200, origin: string | null = null) {
   if (origin && allowedOrigins.has(origin)) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    headers.set("Access-Control-Allow-Headers", "content-type");
+    headers.set("Access-Control-Allow-Headers", "content-type, authorization");
     headers.set("Access-Control-Max-Age", "86400");
   }
   return new Response(JSON.stringify(data), { status, headers });
@@ -119,12 +119,37 @@ async function replaceLinks(profileId: string, links: Array<{ platform: string; 
     if (error) throw error;
   }
 }
-async function handle(req: Request) {
+async function authenticatedUser(req: Request): Promise<string | null> {
+  const authorization = req.headers.get("authorization") || "";
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  if (!match) return null;
+  const { data, error } = await supabase.auth.getUser(match[1]);
+  if (error || !data.user) return null;
+  return data.user.id;
+}
+\nasync function handle(req: Request) {
   const origin = req.headers.get("origin");
   if (origin && !allowedOrigins.has(origin)) return response({ error: "Origin not allowed" }, 403, null);
   if (req.method === "OPTIONS") return response({ ok: true }, 200, origin);
   if (req.method === "GET") {
-    const slug = new URL(req.url).searchParams.get("slug");
+    const url = new URL(req.url);
+    if (url.searchParams.get("mine") === "1") {
+      const ownerId = await authenticatedUser(req);
+      if (!ownerId) return response({ error: "Please sign in to view your profiles." }, 401, origin);
+      const { data: profiles, error } = await supabase.from("profiles")
+        .select("id,slug,display_name,headline,bio,avatar_url,cover_url,theme,is_published,created_at,updated_at")
+        .eq("owner_id", ownerId).order("created_at", { ascending: false });
+      if (error) return response({ error: "Unable to load your profiles." }, 500, origin);
+      const ids = (profiles ?? []).map(p => p.id);
+      const { data: links, error: linksError } = ids.length
+        ? await supabase.from("profile_links").select("id,profile_id,platform,label,url,position,is_active").in("profile_id", ids).order("position", { ascending: true })
+        : { data: [], error: null };
+      if (linksError) return response({ error: "Unable to load your profile links." }, 500, origin);
+      return response({ profiles: (profiles ?? []).map(profile => ({
+        ...profile, links: (links ?? []).filter(link => link.profile_id === profile.id && link.is_active)
+      })) }, 200, origin);
+    }
+    const slug = url.searchParams.get("slug");
     if (!validSlug(slug)) return response({ error: "A valid profile slug is required" }, 400, origin);
     if (!await rateLimit(req, "read", 120, 60)) return response({ error: "Too many requests" }, 429, origin);
     const { data: profile, error } = await supabase.from("profiles")
@@ -145,7 +170,9 @@ async function handle(req: Request) {
   try { body = JSON.parse(raw); } catch { return response({ error: "Invalid JSON" }, 400, origin); }
   const action = body.action;
   if (action === "create") {
-    if (!await rateLimit(req, "create", 5, 3600)) return response({ error: "Creation limit reached. Try again later." }, 429, origin);
+    const ownerId = await authenticatedUser(req);
+    if (!ownerId) return response({ error: "Sign in is required to create a social QR." }, 401, origin);
+    if (!await rateLimit(req, "create", 12, 3600)) return response({ error: "Creation limit reached. Try again later." }, 429, origin);
     const slug = body.slug;
     const displayName = cleanText(body.displayName, 80);
     const headline = cleanText(body.headline ?? "", 120);
@@ -159,7 +186,7 @@ async function handle(req: Request) {
     }
     const editKey = newEditKey();
     const { data: profile, error } = await supabase.from("profiles").insert({
-      slug, display_name: displayName, headline, bio,
+      slug, owner_id: ownerId, display_name: displayName, headline, bio,
       avatar_url: body.avatarUrl ?? null, cover_url: body.coverUrl ?? null,
       ...(theme ? { theme } : {}),
       is_published: body.isPublished !== false,
@@ -183,14 +210,16 @@ async function handle(req: Request) {
   }
   if (action === "update" || action === "delete" || action === "rotate-key") {
     const slug = body.slug;
-    const editKey = body.editKey;
-    if (!validSlug(slug) || typeof editKey !== "string" || !/^[a-f0-9]{64}$/.test(editKey)) {
-      return response({ error: "Invalid profile credentials." }, 400, origin);
-    }
+    const editKey = typeof body.editKey === "string" ? body.editKey : "";
+    if (!validSlug(slug)) return response({ error: "Invalid profile address." }, 400, origin);
     if (!await rateLimit(req, "edit:" + slug, 30, 60)) return response({ error: "Too many requests" }, 429, origin);
-    const { data: profile, error } = await supabase.from("profiles").select("id,slug")
+    const { data: profile, error } = await supabase.from("profiles").select("id,slug,owner_id")
       .eq("slug", slug).maybeSingle();
-    if (error || !profile || !await verifyEditKey(profile.id, editKey)) {
+    if (error || !profile) return response({ error: "Profile not found." }, 404, origin);
+    if (profile.owner_id) {
+      const ownerId = await authenticatedUser(req);
+      if (!ownerId || ownerId !== profile.owner_id) return response({ error: "Sign in with the account that owns this profile." }, 403, origin);
+    } else if (!/^[a-f0-9]{64}$/.test(editKey) || !await verifyEditKey(profile.id, editKey)) {
       return response({ error: "Invalid profile credentials or editing temporarily locked." }, 403, origin);
     }
     if (action === "delete") {
