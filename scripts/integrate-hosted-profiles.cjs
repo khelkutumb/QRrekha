@@ -57,7 +57,7 @@ function QrivoraRoot() {
   if (path === "/account" || path === "/account/") return <><AccountDashboard /><SiteFooter /></>;
   if (path === "/hosted" || path === "/hosted/") return <><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile" || path === "/edit-profile/") return <><HostedProfileEditor /><SiteFooter /></>;
-  return <><App /><SiteFooter /><AccountMenu /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create your Social QR</a></>;
+  return <><App /><SiteFooter /><AccountMenu /></>;
 }
 
 `;
