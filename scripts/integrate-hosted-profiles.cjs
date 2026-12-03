@@ -83,6 +83,11 @@ if (!source.includes("HostedProfileCreator")) {
   const sitePageRouting = String.raw`
 (function () {
   const routes = new Map([
+    ["for businesses", "/business-social-qr-code"],
+    ["how it works", "/how-it-works"],
+    ["qr code guide", "/qr-code-guide"],
+    ["faqs", "/faq"],
+    ["faq", "/faq"],
     ["about", "/about"],
     ["about us", "/about"],
     ["help", "/help"],
@@ -556,6 +561,9 @@ function QrivoraRoot() {
   const rawPath = window.location.pathname;
   const path = rawPath.replace(/\/+$/, "") || "/";
   const legacyRoutes = {
+    "/create": "/create-qr",
+    "/faq": "/help",
+    "/faqs": "/help",
     "/qr-generator": "/create-qr",
     "/create-qr-code": "/create-qr",
     "/social-qr-creator": "/hosted",
@@ -579,7 +587,7 @@ function QrivoraRoot() {
   if (accountProfileMatch) return <><AccountMenu /><PublicAccountProfile username={accountProfileMatch[1]} /><SiteFooter /></>;
   if (path === "/profile-settings") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
-  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report"} /><SiteFooter /></>;
+  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/business-social-qr-code", "/how-it-works", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "business" | "how-it-works" | "qr-code-guide"} /><SiteFooter /></>;
   if (path === "/admin") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
   if (path === "/account") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
   if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
@@ -655,6 +663,9 @@ fs.writeFileSync(
 const publicSeoUrls = [
   "/",
   "/create-qr",
+  "/business-social-qr-code",
+  "/how-it-works",
+  "/qr-code-guide",
   "/about",
   "/help",
   "/contact",
