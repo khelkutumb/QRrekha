@@ -35,8 +35,8 @@ function toIcsDate(value: string) {
 }
 function validEmail(value: string) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()); }
 
-export default function StandardQrCreator() {
-  const [kind, setKind] = useState<Kind>("link");
+export default function StandardQrCreator({ initialKind = "link" }: { initialKind?: Kind }) {
+  const [kind, setKind] = useState<Kind>(initialKind);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [wifiSecurity, setWifiSecurity] = useState("WPA");
   const [hiddenNetwork, setHiddenNetwork] = useState(false);
