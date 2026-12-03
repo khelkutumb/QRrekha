@@ -1,15 +1,36 @@
 # Qrivora
 
-Qrivora combines public social profiles into one mobile-friendly landing page and QR code.
+Qrivora creates a clean, mobile-friendly social profile page and a QR code that opens it.
 
-## No-login modes
+## Product modes
 
-- **Downloadable profile:** build and export a standalone HTML profile in the browser. Host it at a public HTTPS URL, then create a QR code pointing to that URL. The code works only while the destination remains hosted.
-- **Hosted profile (optional):** use a permanent public profile URL and a private random edit key. No email, password, login or registration is required. The separate Supabase backend is optional and still needs to be provisioned before this mode can be enabled.
+- **Downloadable profile:** create a self-contained profile page in the browser and export it as HTML. Host that file at a public HTTPS URL, then create a QR code for that URL. The destination must remain hosted for the QR code to work.
+- **Hosted profile:** create a permanent Qrivora profile URL without email, password, login or registration. A cryptographically random private edit key is issued once; only its SHA-256 hash is stored by the backend.
+
+## Infrastructure
+
+- **Frontend:** React + TypeScript + Vite + Tailwind
+- **GitHub:** https://github.com/khelkutumb/Qrivora
+- **Cloudflare Pages:** https://qrivora.pages.dev
+- **Backend:** Supabase project `socialhelp` (Mumbai region), ref `wymsoqrqptqdggcjrtlg`
+- **API:** `https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api`
+- **Storage:** no R2 bucket is needed for the current profile model; images are referenced by HTTPS URL.
+
+## Hosted profile API
+
+- `GET ?slug=<slug>` — read a published public profile and its active links.
+- `POST { action: "create", ... }` — create a profile; returns its edit key once.
+- `POST { action: "update", slug, editKey, ... }` — update profile details, links, theme and publication state.
+- `POST { action: "rotate-key", slug, editKey }` — rotate the private edit key.
+- `POST { action: "delete", slug, editKey }` — delete a profile.
+
+The API validates profile slugs, limits text and link counts, accepts HTTPS URLs only, applies request rate limits, and temporarily locks edit access after repeated invalid keys. Public database roles can only read published profiles and active links. Edit-key hashes and rate-limit counters are service-role-only.
+
+The Edge Function uses the platform-provided `SUPABASE_SERVICE_ROLE_KEY`; it must never be copied into frontend environment variables or committed to Git.
 
 ## Source archive
 
-The complete React + TypeScript + Vite + Tailwind source is split into base64 chunks:
+The original React + TypeScript + Vite + Tailwind source is split into base64 chunks:
 `qrivora-source.part-00` through `qrivora-source.part-13`.
 
 Extract it and run locally:
@@ -22,13 +43,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The Cloudflare Pages project extracts the same archive with Node.js 22's built-in Base64 decoder, then runs the Vite production bundler.
+The Cloudflare Pages project extracts the same archive with Node.js 22 before running the Vite production bundler.
 
-## Dedicated infrastructure
+## Database migrations
 
-- GitHub: `khelkutumb/Qrivora`
-- Cloudflare Pages: `qrivora.pages.dev`
-- Supabase: optional, awaiting organization confirmation
-- R2 is not required for the current design; profile pictures are referenced by URL and profile data is small.
+The applied Qrivora migrations are stored under `supabase/migrations`. The hosted API source is stored under `supabase/functions/qrivora-api`.
 
-Read `qrivora/README.md` inside the archive for implementation details, database migration, security model, SEO and launch checklist.
