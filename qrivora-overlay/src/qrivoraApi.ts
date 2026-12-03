@@ -106,3 +106,13 @@ export async function unpublishReportedProfile(reportId: string) {
     body: JSON.stringify({ action: "unpublish-reported-profile", reportId }),
   }));
 }
+
+export async function deleteMyAccount() {
+  const headers = await authHeaders();
+  if (!headers.Authorization) throw new Error("Please sign in again before deleting your account.");
+  return parseResponse<{ ok: boolean }>(await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify({ action: "delete-account" }),
+  }));
+}
