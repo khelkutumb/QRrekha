@@ -20,7 +20,7 @@ export default function HostedProfile({ slug }: { slug: string }) {
   const [reportBusy, setReportBusy] = useState(false);
   const [reportMessage, setReportMessage] = useState("");
   const [reportError, setReportError] = useState("");
-  const url = window.location.href;
+  const url = `${window.location.origin}/p/${encodeURIComponent(slug)}`;
 
   useEffect(() => {
     let live = true;
