@@ -230,48 +230,126 @@ if (!source.includes("HostedProfileCreator")) {
     const section = heading.closest("section") || heading.parentElement?.parentElement;
     if (!section) return;
     section.setAttribute("data-qrivora-ready-section", "true");
-    section.style.setProperty("width", "min(1080px, calc(100% - 40px))", "important");
-    section.style.setProperty("max-width", "1080px", "important");
-    section.style.setProperty("min-height", "0", "important");
-    section.style.setProperty("height", "auto", "important");
-    section.style.setProperty("margin", "clamp(36px, 5vw, 64px) auto", "important");
-    section.style.setProperty("padding", "clamp(22px, 4vw, 40px)", "important");
-    section.style.setProperty("box-sizing", "border-box", "important");
-    section.style.setProperty("border-radius", "24px", "important");
-    section.style.setProperty("overflow", "hidden", "important");
-    heading.style.setProperty("font-size", "clamp(28px, 4vw, 42px)", "important");
-    heading.style.setProperty("line-height", "1.08", "important");
-    heading.style.setProperty("letter-spacing", "-.045em", "important");
-    heading.style.setProperty("max-width", "680px", "important");
-    heading.style.setProperty("margin-inline", "auto", "important");
-    section.querySelectorAll("p").forEach(p => {
-      if (/add your links|download a qr/i.test(p.textContent)) {
-        p.style.setProperty("max-width", "660px", "important");
-        p.style.setProperty("margin-inline", "auto", "important");
-        p.style.setProperty("line-height", "1.65", "important");
-      }
+    const styleId = "qrivora-ready-section-styles";
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement("style");
+      style.id = styleId;
+      style.textContent = `
+        [data-qrivora-ready-section] {
+          width: min(1120px, calc(100% - 48px)) !important;
+          max-width: 1120px !important;
+          min-height: 0 !important;
+          height: auto !important;
+          margin: clamp(44px, 6vw, 76px) auto !important;
+          padding: clamp(30px, 5vw, 56px) !important;
+          box-sizing: border-box !important;
+          border-radius: 28px !important;
+          overflow: visible !important;
+          text-align: center !important;
+        }
+        [data-qrivora-ready-section] h1,
+        [data-qrivora-ready-section] h2,
+        [data-qrivora-ready-section] h3,
+        [data-qrivora-ready-section] h4 {
+          max-width: 760px !important;
+          margin: 0 auto 16px !important;
+          font-size: clamp(30px, 4.2vw, 48px) !important;
+          line-height: 1.08 !important;
+          letter-spacing: -.045em !important;
+          font-weight: 780 !important;
+          text-wrap: balance !important;
+          overflow-wrap: normal !important;
+          word-break: normal !important;
+          text-align: center !important;
+        }
+        [data-qrivora-ready-section] p {
+          max-width: 650px !important;
+          margin: 0 auto 24px !important;
+          font-size: clamp(15px, 1.5vw, 17px) !important;
+          line-height: 1.7 !important;
+          text-align: center !important;
+          text-wrap: pretty !important;
+        }
+        [data-qrivora-ready-section] [data-qrivora-ready-cta] {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          min-height: 50px !important;
+          padding: 13px 25px !important;
+          margin: 0 auto 34px !important;
+          border-radius: 14px !important;
+          font-weight: 700 !important;
+          line-height: 1.2 !important;
+          text-decoration: none !important;
+          cursor: pointer !important;
+        }
+        [data-qrivora-ready-section] [data-qrivora-ready-grid] {
+          display: grid !important;
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+          gap: 18px !important;
+          align-items: stretch !important;
+          width: 100% !important;
+          margin: 10px auto 0 !important;
+          text-align: left !important;
+        }
+        [data-qrivora-ready-section] [data-qrivora-ready-card] {
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: flex-start !important;
+          align-items: flex-start !important;
+          gap: 10px !important;
+          min-width: 0 !important;
+          min-height: 156px !important;
+          height: auto !important;
+          padding: 24px !important;
+          box-sizing: border-box !important;
+          border-radius: 20px !important;
+          text-align: left !important;
+        }
+        [data-qrivora-ready-section] [data-qrivora-ready-card] h3,
+        [data-qrivora-ready-section] [data-qrivora-ready-card] h4,
+        [data-qrivora-ready-section] [data-qrivora-ready-card] strong {
+          width: 100% !important;
+          margin: 0 !important;
+          font-size: 17px !important;
+          line-height: 1.35 !important;
+          letter-spacing: -.02em !important;
+          text-align: left !important;
+        }
+        [data-qrivora-ready-section] [data-qrivora-ready-card] p {
+          margin: 0 !important;
+          font-size: 14px !important;
+          line-height: 1.6 !important;
+          text-align: left !important;
+        }
+        @media (max-width: 760px) {
+          [data-qrivora-ready-section] { width: calc(100% - 32px) !important; padding: 28px 22px !important; margin: 38px auto !important; border-radius: 22px !important; }
+          [data-qrivora-ready-section] [data-qrivora-ready-grid] { grid-template-columns: 1fr !important; gap: 12px !important; }
+          [data-qrivora-ready-section] [data-qrivora-ready-card] { min-height: 0 !important; padding: 19px 20px !important; }
+          [data-qrivora-ready-section] [data-qrivora-ready-cta] { margin-bottom: 26px !important; }
+        }
+        @media (max-width: 420px) {
+          [data-qrivora-ready-section] { width: calc(100% - 24px) !important; padding: 25px 17px !important; }
+          [data-qrivora-ready-section] h1,
+          [data-qrivora-ready-section] h2,
+          [data-qrivora-ready-section] h3:not([data-qrivora-ready-card] h3) { font-size: 30px !important; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    heading.style.setProperty("max-width", "760px", "important");
+    heading.style.setProperty("margin", "0 auto 16px", "important");
+    heading.style.setProperty("text-align", "center", "important");
+    const cards = [...section.querySelectorAll("article,[class*=card]")].filter(card => {
+      const value = normalize(card.textContent);
+      return value.includes("add your links") || value.includes("make it yours") || value.includes("download your qr");
     });
-    const cards = [...section.querySelectorAll("article,[class*=card]")].filter(card => card !== section);
-    if (cards.length >= 3 && cards.every(card => card.parentElement === cards[0].parentElement)) {
-      const grid = cards[0].parentElement;
-      grid.style.setProperty("display", "grid", "important");
-      grid.style.setProperty("grid-template-columns", "repeat(3,minmax(0,1fr))", "important");
-      grid.style.setProperty("gap", "16px", "important");
-      grid.style.setProperty("align-items", "stretch", "important");
-      cards.forEach(card => {
-        card.style.setProperty("min-width", "0", "important");
-        card.style.setProperty("min-height", "148px", "important");
-        card.style.setProperty("height", "auto", "important");
-        card.style.setProperty("padding", "20px", "important");
-        card.style.setProperty("border-radius", "18px", "important");
-        card.style.setProperty("box-sizing", "border-box", "important");
-        card.style.setProperty("text-align", "left", "important");
-      });
-      if (!section.querySelector("[data-qrivora-ready-responsive]")) {
-        const style = document.createElement("style");
-        style.setAttribute("data-qrivora-ready-responsive", "true");
-        style.textContent = "@media(max-width:760px){[data-qrivora-ready-section] article,[data-qrivora-ready-section] [class*=card]{min-height:0!important}}@media(max-width:560px){[data-qrivora-ready-section]{width:calc(100% - 28px)!important;padding:22px 16px!important;border-radius:20px!important;margin:32px auto!important}[data-qrivora-ready-section] article,[data-qrivora-ready-section] [class*=card]{padding:17px!important}}";
-        section.appendChild(style);
+    const uniqueCards = [...new Set(cards)].filter(card => !cards.some(other => other !== card && other.contains(card)));
+    if (uniqueCards.length >= 3) {
+      const grid = uniqueCards[0].parentElement;
+      if (grid && uniqueCards.every(card => card.parentElement === grid)) {
+        grid.setAttribute("data-qrivora-ready-grid", "true");
+        uniqueCards.slice(0, 3).forEach(card => card.setAttribute("data-qrivora-ready-card", "true"));
       }
     }
     section.querySelectorAll("a,button,[role=button]").forEach(control => {
@@ -279,14 +357,6 @@ if (!source.includes("HostedProfileCreator")) {
       if (control.tagName === "A") control.setAttribute("href", "/hosted");
       control.setAttribute("aria-label", "Build your profile");
       control.setAttribute("data-qrivora-ready-cta", "true");
-      control.style.setProperty("display", "inline-flex", "important");
-      control.style.setProperty("align-items", "center", "important");
-      control.style.setProperty("justify-content", "center", "important");
-      control.style.setProperty("min-height", "48px", "important");
-      control.style.setProperty("padding", "12px 22px", "important");
-      control.style.setProperty("border-radius", "14px", "important");
-      control.style.setProperty("text-decoration", "none", "important");
-      control.style.setProperty("cursor", "pointer", "important");
     });
   };
   const removeOverlappedDesktopAction = () => {
