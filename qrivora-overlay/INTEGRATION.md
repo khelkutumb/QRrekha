@@ -1,0 +1,1 @@
+Hosted profile routes are wired into the Vite entry point by `scripts/integrate-hosted-profiles.cjs` during the Cloudflare Pages build. The route matcher supports `/p/:slug`, `/hosted`, and `/edit-profile`.
