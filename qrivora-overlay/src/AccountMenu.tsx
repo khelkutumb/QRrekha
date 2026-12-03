@@ -1,14 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { qrivoraSupabase } from "./qrivoraAuth";
+import "./appearance.css";
+
+function applyTheme(dark:boolean) {
+  document.documentElement.classList.toggle("qrivora-dark", dark);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  try { localStorage.setItem("qrivora-theme", dark ? "dark" : "light"); } catch {}
+}
 
 export default function AccountMenu() {
   const [open,setOpen]=useState(false);
+  const [dark,setDark]=useState(false);
   const [signedIn,setSignedIn]=useState(false);
   const [ready,setReady]=useState(false);
   const rootRef=useRef<HTMLDivElement>(null);
 
   useEffect(()=>{
     let active=true;
+    let stored:string|null=null;
+    try { stored=localStorage.getItem("qrivora-theme") || localStorage.getItem("theme"); } catch {}
+    const initial=stored==="dark" || (!stored && window.matchMedia?.("(prefers-color-scheme: dark)").matches===true);
+    applyTheme(initial);
+    setDark(initial);
     qrivoraSupabase.auth.getSession().then(({data})=>{if(active){setSignedIn(!!data.session);setReady(true);}});
     const {data:{subscription}}=qrivoraSupabase.auth.onAuthStateChange((_event,session)=>{setSignedIn(!!session);setReady(true);});
     return ()=>{active=false;subscription.unsubscribe();};
@@ -32,15 +45,24 @@ export default function AccountMenu() {
     window.location.assign("/");
   }
 
+  function toggleTheme(){
+    const next=!dark;
+    setDark(next);
+    applyTheme(next);
+  }
+
   const itemClass="block w-full rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900";
 
-  return <div ref={rootRef} className="fixed right-4 top-4 z-[70]">
-    <button type="button" aria-label="Open main menu" aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)} className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-4 py-2.5 text-xs font-bold text-slate-800 shadow-md backdrop-blur hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
+  return <div ref={rootRef} className="fixed right-4 top-4 z-[70] flex items-center gap-2" data-qrivora-controls="true">
+    <button type="button" aria-label={dark?"Switch to light mode":"Switch to dark mode"} aria-pressed={dark} onClick={toggleTheme} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white/95 text-base text-slate-800 shadow-md backdrop-blur transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
+      <span aria-hidden="true">{dark?"☀":"☾"}</span>
+    </button>
+    <button type="button" aria-label="Open main menu" aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)} className="flex min-h-10 items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-4 py-2.5 text-xs font-bold text-slate-800 shadow-md backdrop-blur transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
       <span className="grid h-5 w-5 place-items-center rounded-full bg-slate-900 text-[10px] text-white">Q</span>
       Menu
       <span aria-hidden="true" className="text-slate-400">{open?"⌃":"⌄"}</span>
     </button>
-    {open&&<nav aria-label="Main navigation" role="menu" className="absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+    {open&&<nav aria-label="Main navigation" role="menu" className="absolute right-0 top-full mt-2 w-60 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
       <a role="menuitem" href="/" onClick={()=>setOpen(false)} className={itemClass}>Create QR <span className="float-right text-slate-400">↗</span></a>
       <a role="menuitem" href="/hosted" onClick={()=>setOpen(false)} className={itemClass}>Create Social QR <span className="float-right text-slate-400">↗</span></a>
       <div className="my-2 border-t border-slate-100"/>
