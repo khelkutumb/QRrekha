@@ -413,7 +413,13 @@ if (!source.includes("HostedProfileCreator")) {
     if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend",section);
     else main.appendChild(section);
   };
-  const run = () => { removeUnneededHeadings(); polishReadySection(); ensureThreeSteps(); removeOverlappedDesktopAction(); };
+  const removeReadySection = () => {
+    const heading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.textContent) === "ready in a few moments");
+    if (!heading) return;
+    const section = heading.closest("section") || heading.parentElement?.parentElement;
+    if (section) section.remove();
+  };
+  const run = () => { removeUnneededHeadings(); removeReadySection(); ensureThreeSteps(); removeOverlappedDesktopAction(); };
   run();
   const observer = new MutationObserver(run);
   observer.observe(document.documentElement, {childList:true,subtree:true});
