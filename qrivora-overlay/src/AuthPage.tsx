@@ -3,6 +3,18 @@ import { qrivoraSupabase } from "./qrivoraAuth";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
 
+function safeNextPath() {
+  const candidate = new URLSearchParams(window.location.search).get("next") || "";
+  if (!candidate.startsWith("/") || candidate.startsWith("//")) return "/account";
+  try {
+    const target = new URL(candidate, window.location.origin);
+    if (target.origin !== window.location.origin) return "/account";
+    return target.pathname + target.search + target.hash;
+  } catch {
+    return "/account";
+  }
+}
+
 export default function AuthPage() {
   const path = window.location.pathname;
   const [mode, setMode] = useState<Mode>(window.location.hash.includes("type=recovery") || path === "/reset-password" ? "reset" : path === "/signup" ? "signup" : path === "/forgot-password" ? "forgot" : "login");
@@ -17,8 +29,7 @@ export default function AuthPage() {
     let active = true;
     qrivoraSupabase.auth.getSession().then(({ data }) => {
       if (active && data.session && (mode === "login" || mode === "signup")) {
-        const next = new URLSearchParams(window.location.search).get("next");
-        window.location.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+        window.location.replace(safeNextPath());
       }
     });
     return () => { active = false; };
@@ -45,8 +56,7 @@ export default function AuthPage() {
       } else if (mode === "login") {
         const { error } = await qrivoraSupabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
-        const next = new URLSearchParams(window.location.search).get("next");
-        window.location.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+        window.location.replace(safeNextPath());
       } else if (mode === "forgot") {
         const { error } = await qrivoraSupabase.auth.resetPasswordForEmail(email.trim(), {
           redirectTo: window.location.origin,
