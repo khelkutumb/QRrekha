@@ -1,18 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import QRCodeStyling from "qr-code-styling";
 
-type Kind = "link" | "text" | "email" | "phone" | "sms" | "wifi" | "whatsapp" | "contact" | "location" | "event" | "upi";
+type Kind = "link" | "text" | "custom" | "email" | "phone" | "sms" | "wifi" | "whatsapp" | "telegram" | "contact" | "location" | "event" | "upi";
 type Correction = "L" | "M" | "Q" | "H";
 type DotStyle = "square" | "rounded" | "dots" | "classy" | "classy-rounded" | "extra-rounded";
 
 const modes: { id: Kind; label: string; note: string }[] = [
   { id: "link", label: "Website", note: "Open a website" },
   { id: "text", label: "Text", note: "Share a message" },
+  { id: "custom", label: "Custom data", note: "Any URL or QR payload" },
   { id: "email", label: "Email", note: "Start an email" },
   { id: "phone", label: "Call", note: "Dial a number" },
   { id: "sms", label: "SMS", note: "Send a text message" },
   { id: "wifi", label: "Wi-Fi", note: "Join a network" },
   { id: "whatsapp", label: "WhatsApp", note: "Open a chat" },
+  { id: "telegram", label: "Telegram", note: "Open a Telegram chat" },
   { id: "contact", label: "Contact", note: "Save contact details" },
   { id: "location", label: "Location", note: "Open a map location" },
   { id: "event", label: "Event", note: "Add an event" },
@@ -71,6 +73,7 @@ export default function StandardQrCreator() {
         } catch { return ""; }
       }
       case "text": return value;
+      case "custom": return value;
       case "email": return get("email").trim() ? "mailto:" + get("email").trim() + (query([["subject", get("subject")], ["body", get("body")]]) ? "?" + query([["subject", get("subject")], ["body", get("body")]]) : "") : "";
       case "phone": return phone ? "tel:" + phone.replace(/[^+0-9]/g, "") : "";
       case "sms": return phone ? "sms:" + phone.replace(/[^+0-9]/g, "") + (get("message") ? "?body=" + encodeURIComponent(get("message")) : "") : "";
@@ -78,6 +81,10 @@ export default function StandardQrCreator() {
       case "whatsapp": {
         const digits = phone.replace(/\D/g, "");
         return digits.length >= 8 ? "https://wa.me/" + digits + (get("message") ? "?text=" + encodeURIComponent(get("message")) : "") : "";
+      }
+      case "telegram": {
+        const username = get("username").trim().replace(/^@/, "");
+        return /^[a-zA-Z0-9_]{5,32}$/.test(username) ? "https://t.me/" + username : "";
       }
       case "contact": {
         const name = get("name").trim();
@@ -225,11 +232,13 @@ export default function StandardQrCreator() {
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {kind === "link" && field("value", "Website address", "https://example.com", "url")}
               {kind === "text" && <div className="sm:col-span-2">{area("value", "Text to share", "Write your message here…")}</div>}
+              {kind === "custom" && <div className="sm:col-span-2">{area("value", "Custom QR content", "Paste any URL, deep link, or text payload…")}<p className="mt-2 text-xs font-medium text-slate-500">Advanced mode: enter the exact content stored in the QR code.</p></div>}
               {kind === "email" && <>{field("email", "Email address", "hello@example.com", "email")}{field("subject", "Subject (optional)", "Hello") }<div className="sm:col-span-2">{area("body", "Message (optional)", "Write a message…")}</div></>}
               {kind === "phone" && field("phone", "Phone number", "+91 98765 43210", "tel")}
               {kind === "sms" && <>{field("phone", "Phone number", "+91 98765 43210", "tel")}<div className="sm:col-span-2">{area("message", "Pre-filled message (optional)", "Type a message…")}</div></>}
               {kind === "wifi" && <>{field("ssid", "Network name (SSID)", "Your Wi-Fi name")}<label className={labelClass}>Security<select value={wifiSecurity} onChange={event => setWifiSecurity(event.target.value)} className={inputClass}><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></label>{wifiSecurity !== "nopass" && field("password", "Wi-Fi password", "Network password", "password")}<label className="flex items-center gap-3 text-sm font-semibold text-slate-700 sm:col-span-2"><input type="checkbox" checked={hiddenNetwork} onChange={event => setHiddenNetwork(event.target.checked)} className="h-4 w-4 accent-indigo-600" /> This is a hidden network</label></>}
               {kind === "whatsapp" && <>{field("phone", "WhatsApp number", "Country code + number", "tel")}<div className="sm:col-span-2">{area("message", "Pre-filled message (optional)", "Hi! I found your QR code…")}</div></>}
+              {kind === "telegram" && field("username", "Telegram username", "@username")}
               {kind === "contact" && <>{field("name", "Full name", "Name")} {field("phone", "Phone number", "+91 98765 43210", "tel")}{field("email", "Email address", "hello@example.com", "email")}{field("organization", "Company / organisation (optional)", "Company name")}{field("website", "Website (optional)", "https://example.com", "url")}</>}
               {kind === "location" && <>{field("latitude", "Latitude", "12.9716", "number")}{field("longitude", "Longitude", "77.5946", "number")}<p className="text-xs leading-5 text-slate-500 sm:col-span-2">Enter map coordinates. You can copy them from Google Maps by long-pressing a place or checking its place details.</p></>}
               {kind === "event" && <>{field("eventTitle", "Event name", "Event title")}{field("eventLocation", "Location (optional)", "Venue or address")}{field("start", "Start date and time", "", "datetime-local")}{field("end", "End date and time", "", "datetime-local")}<div className="sm:col-span-2">{area("eventNotes", "Event details (optional)", "A short description…")}</div></>}
