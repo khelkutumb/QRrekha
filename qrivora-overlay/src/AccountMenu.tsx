@@ -33,7 +33,11 @@ export default function AccountMenu() {
       document.querySelectorAll<HTMLElement>("button, [role=button], [data-theme-toggle], [data-dark-mode-toggle]").forEach((el)=>{
         if(el.closest("[data-qrivora-controls='true']")) return;
         const label=((el.getAttribute("aria-label")||"")+" "+(el.getAttribute("title")||"")+" "+(el.getAttribute("data-testid")||"")).toLowerCase();
-        if(/dark.?mode|light.?mode|theme.?toggle|toggle.?theme|dark.?toggle/.test(label)){
+        const buttonText=(el.textContent||"").trim().toLowerCase();
+        const isLegacyThemeControl=el.hasAttribute("data-theme-toggle") || el.hasAttribute("data-dark-mode-toggle") ||
+          /dark.?mode|light.?mode|theme.?toggle|toggle.?theme|dark.?toggle/.test(label) ||
+          /^(dark mode|light mode|toggle theme|switch theme|dark|light)$/.test(buttonText);
+        if(isLegacyThemeControl){
           el.style.setProperty("display","none","important");
           el.setAttribute("aria-hidden","true");
         }
