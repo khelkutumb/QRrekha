@@ -64,3 +64,66 @@ function QrivoraRoot() {
 } else {
   console.log("Hosted profile routes already integrated.");
 }
+
+
+// Keep static trust, support and search-discovery resources available after each Pages build.
+const publicDir = "qrivora/public";
+fs.mkdirSync(publicDir, { recursive: true });
+fs.writeFileSync(
+  `${publicDir}/robots.txt`,
+  [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /login",
+    "Disallow: /signup",
+    "Disallow: /forgot-password",
+    "Disallow: /reset-password",
+    "Disallow: /account",
+    "Disallow: /hosted",
+    "Disallow: /edit-profile",
+    "Disallow: /admin",
+    "Sitemap: https://qrivora.pages.dev/sitemap.xml",
+    "",
+  ].join("\\n")
+);
+fs.writeFileSync(
+  `${publicDir}/sitemap.xml`,
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://qrivora.pages.dev/</loc></url>
+  <url><loc>https://qrivora.pages.dev/about</loc></url>
+  <url><loc>https://qrivora.pages.dev/help</loc></url>
+  <url><loc>https://qrivora.pages.dev/report</loc></url>
+  <url><loc>https://qrivora.pages.dev/privacy</loc></url>
+  <url><loc>https://qrivora.pages.dev/terms</loc></url>
+</urlset>
+`
+);
+
+const htmlPath = "qrivora/index.html";
+if (fs.existsSync(htmlPath)) {
+  let html = fs.readFileSync(htmlPath, "utf8");
+  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>Qrivora — Simple QR Codes & Social Profiles</title>");
+  const headTags = [
+    '<meta name="description" content="Create QR codes without an account or build one shareable Social QR profile for all your links with Qrivora.">',
+    '<meta name="theme-color" content="#ffffff">',
+    '<meta property="og:title" content="Qrivora — Simple QR Codes & Social Profiles">',
+    '<meta property="og:description" content="Create QR codes or share one clean page for all your social links.">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:url" content="https://qrivora.pages.dev/">',
+    '<meta property="og:site_name" content="Qrivora">',
+    '<meta name="twitter:card" content="summary">',
+    '<link rel="canonical" href="https://qrivora.pages.dev/">',
+  ];
+  for (const tag of headTags) {
+    const keyMatch = tag.match(/(?:name|property|rel)="([^"]+)"/);
+    const key = keyMatch && keyMatch[1];
+    if (!key) continue;
+    const escaped = key.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
+    const attr = tag.startsWith("<link") ? "rel" : tag.includes("property=") ? "property" : "name";
+    const pattern = new RegExp(`<[^>]+\\\\b${attr}=["']${escaped}["'][^>]*>`, "i");
+    if (pattern.test(html)) html = html.replace(pattern, tag);
+    else html = html.replace(/<head[^>]*>/i, match => `${match}\\n    ${tag}`);
+  }
+  fs.writeFileSync(htmlPath, html);
+}
