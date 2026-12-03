@@ -7,6 +7,8 @@ export default function HostedProfileEditor() {
   const [displayName,setDisplayName] = useState("");
   const [headline,setHeadline] = useState("");
   const [bio,setBio] = useState("");
+  const [avatarUrl,setAvatarUrl] = useState<string|null>(null);
+  const [uploadingAvatar,setUploadingAvatar] = useState(false);
   const [links,setLinks] = useState<Array<{label:string;url:string}>>([]);
   const [isPublished,setIsPublished] = useState(true);
   const [loading,setLoading] = useState(true);
@@ -28,6 +30,7 @@ export default function HostedProfileEditor() {
         setDisplayName(profile.display_name);
         setHeadline(profile.headline || "");
         setBio(profile.bio || "");
+        setAvatarUrl(profile.avatar_url || null);
         setLinks(profile.links.map(link => ({ label: link.label, url: link.url })));
         setIsPublished(profile.is_published);
       } catch (e) { if (active) setError(e instanceof Error ? e.message : "Unable to load profile."); }
@@ -37,13 +40,33 @@ export default function HostedProfileEditor() {
     return () => { active = false; };
   }, [slug]);
 
+  async function uploadAvatar(file?: File) {
+    if (!file) return;
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      setError("Choose a JPG, PNG or WebP image under 5 MB."); return;
+    }
+    setUploadingAvatar(true); setError(""); setMessage("");
+    try {
+      const { data: { user } } = await qrivoraSupabase.auth.getUser();
+      if (!user) throw new Error("Please sign in again.");
+      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = user.id + "/social-" + crypto.randomUUID() + "." + ext;
+      const { error } = await qrivoraSupabase.storage.from("qrivora-avatars").upload(path,file,{contentType:file.type,upsert:false});
+      if (error) throw error;
+      const { data } = qrivoraSupabase.storage.from("qrivora-avatars").getPublicUrl(path);
+      setAvatarUrl(data.publicUrl);
+      setMessage("Photo uploaded. Save changes to update your public Social QR.");
+    } catch(e) { setError(e instanceof Error ? e.message : "Unable to upload profile photo."); }
+    finally { setUploadingAvatar(false); }
+  }
+
   async function save(event: React.FormEvent) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
       const lines = links.filter(x=>x.url.trim()).map(x=>`${x.label.trim()} | ${x.url.trim()}`).join("\n");
       const parsedLinks = parseLinkLines(lines);
       if (!parsedLinks.length) throw new Error("Add at least one social link before saving.");
-      await updateHostedProfile({ slug, displayName, headline, bio, isPublished, links: parsedLinks });
+      await updateHostedProfile({ slug, displayName, headline, bio, avatarUrl, isPublished, links: parsedLinks });
       setMessage("Your profile has been updated.");
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to save changes."); }
     finally { setBusy(false); }
@@ -66,7 +89,11 @@ export default function HostedProfileEditor() {
         <h1 className="mt-2 text-3xl font-bold tracking-tight">Edit your profile</h1>
         <p className="mt-2 break-all text-sm text-slate-500">qrivora.pages.dev/p/{slug}</p>
         {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        <form onSubmit={save} className="mt-7 space-y-4">
+        <form onSubmit={save} className="mt-7 space-y-4">\n          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 p-4">
+            <div className="grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-slate-100 text-xl font-bold text-slate-400">{avatarUrl ? <img src={avatarUrl} alt="Social QR profile" className="h-full w-full object-cover"/> : displayName.slice(0,2).toUpperCase()}</div>
+            <div><p className="text-sm font-bold">Profile photo</p><p className="mt-1 text-xs text-slate-500">JPG, PNG or WebP · up to 5 MB</p><label className="mt-2 inline-flex cursor-pointer rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold">{uploadingAvatar?"Uploading…":"Upload photo"}<input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" disabled={uploadingAvatar} onChange={e=>void uploadAvatar(e.target.files?.[0])}/></label>{avatarUrl&&<button type="button" onClick={()=>setAvatarUrl(null)} className="ml-3 text-xs font-semibold text-rose-600">Remove</button>}</div>
+          </div>
+
           <label className="block text-sm font-semibold">Display name
             <input required maxLength={80} value={displayName} onChange={e=>setDisplayName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none focus:border-slate-900"/>
           </label>
@@ -93,7 +120,7 @@ export default function HostedProfileEditor() {
             </div>
           </div>
           {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
-          <button disabled={busy} className="w-full rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50">{busy?"Saving…":"Save changes"}</button>
+          <button disabled={busy || uploadingAvatar} className="w-full rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50">{busy?"Saving…":"Save changes"}</button>
           <button type="button" onClick={remove} disabled={busy} className="w-full rounded-xl border border-red-200 px-5 py-3 text-sm font-semibold text-red-700 disabled:opacity-50">Delete profile</button>
         </form>
       </div>
