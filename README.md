@@ -22,7 +22,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The Cloudflare Pages project extracts the same archive before building the Vite app.
+The Cloudflare Pages project extracts the same archive before building the Vite app using Node.js 22.
 
 ## Dedicated infrastructure
 
