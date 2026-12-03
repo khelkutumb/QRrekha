@@ -427,12 +427,12 @@ if (!source.includes("HostedProfileCreator")) {
   const removeFooterItems = () => {
     document.querySelectorAll("footer, [class*=footer], [id*=footer]").forEach((footer) => {
       footer.querySelectorAll("a, button, [role=link]").forEach((item) => {
-        const label = (item.innerText || item.textContent || item.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim().toLowerCase();
+        const label = (item.innerText || item.textContent || item.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
         if (!["qr generator", "social qr"].includes(label)) return;
         (item.closest("li") || item).remove();
       });
       footer.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,strong").forEach((item) => {
-        const label = (item.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+        const label = (item.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
         if (label === "create" || label === "for businesses") item.remove();
       });
     });
