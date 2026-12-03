@@ -43,7 +43,32 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
 `;
-  source = source.replace(marker, redirectLegacyQrFlow + "\nReactDOM.createRoot(");
+  const desktopHeaderCleanup = String.raw`
+(function () {
+  const labels = new Set(["create a qr", "qr generator", "how it works", "faq"]);
+  const cleanHeader = () => {
+    const desktop = window.matchMedia("(min-width: 768px)").matches;
+    document.querySelectorAll("header a, header button, header [role=link], nav a, nav button, nav [role=link]").forEach((el) => {
+      if (el.closest("[data-qrivora-controls='true']")) return;
+      const label = (el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+      if (!labels.has(label)) return;
+      const target = el.closest("li") || el;
+      if (desktop) {
+        target.style.setProperty("display", "none", "important");
+        target.setAttribute("data-qrivora-desktop-hidden", "true");
+      } else if (target.getAttribute("data-qrivora-desktop-hidden") === "true") {
+        target.style.removeProperty("display");
+        target.removeAttribute("data-qrivora-desktop-hidden");
+      }
+    });
+  };
+  cleanHeader();
+  window.addEventListener("resize", cleanHeader, { passive: true });
+  const observer = new MutationObserver(cleanHeader);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+`;
+  source = source.replace(marker, desktopHeaderCleanup + redirectLegacyQrFlow + "\\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
