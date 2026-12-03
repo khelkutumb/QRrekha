@@ -130,6 +130,3 @@ export async function fetchAdminOverview():Promise<AdminOverview>{
  const response=await fetch(`${API_URL}?admin=overview`,{headers});
  return parseResponse<AdminOverview>(response);
 }
-
-export type AdminOverview = {users:Array<{id:string;email?:string;created_at:string;last_sign_in_at?:string|null;email_confirmed_at?:string|null;banned_until?:string|null}>;profiles:Array<{id:string;slug:string;display_name:string;owner_id:string|null;is_published:boolean;created_at:string}>;accountProfiles:Array<{user_id:string;username:string;full_name:string;avatar_url:string|null}>;stats:{totalUsers:number;totalSocialProfiles:number;publishedProfiles:number;totalReports:number;openReports:number};userListLimited:boolean};
-export async function fetchAdminOverview():Promise<AdminOverview>{const headers=await authHeaders();if(!headers.Authorization)throw new Error("Sign in with the Qrivora owner account.");const response=await fetch(`${API_URL}?admin=overview`,{headers});return parseResponse<AdminOverview>(response);}
