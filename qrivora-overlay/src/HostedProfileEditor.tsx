@@ -46,18 +46,18 @@ export default function HostedProfileEditor() {
     catch(e) { setError(e instanceof Error ? e.message : "Unable to delete profile."); }
     finally { setBusy(false); }
   }
-  return <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:py-16"><div className="mx-auto max-w-2xl">
+  return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-14"><div className="mx-auto max-w-2xl">
     <a href="/" className="text-sm font-semibold text-slate-500">← Back to Qrivora</a>
-    <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+    <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:mt-6 sm:p-10">
       <h1 className="text-3xl font-bold tracking-tight">Edit hosted profile</h1>
-      <p className="mt-2 text-slate-600">Use your profile slug and private edit key. The key stays in this page's memory only.</p>
-      <div className="mt-7 grid gap-4 sm:grid-cols-2">
+      <p className="mt-2 text-slate-600">Enter your profile slug and private edit key. Your key stays in this page only.</p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <label className="text-sm font-semibold">Profile slug<input value={slug} onChange={e=>setSlug(e.target.value.toLowerCase())} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal"/></label>
         <label className="text-sm font-semibold">Private edit key<input type="password" value={editKey} onChange={e=>setEditKey(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal" placeholder="64-character key"/></label>
       </div>
       <button onClick={load} disabled={busy || !slug} className="mt-4 rounded-xl border border-slate-300 px-5 py-3 font-semibold disabled:opacity-50">{busy ? "Loading…" : "Load profile"}</button>
       {newKey && <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4"><p className="text-xs font-bold uppercase tracking-wide text-amber-900">New edit key — save it now</p><p className="mt-2 break-all font-mono text-xs text-amber-950">{newKey}</p><button type="button" onClick={()=>navigator.clipboard?.writeText(newKey)} className="mt-3 rounded-lg border border-amber-400 px-3 py-2 text-sm font-semibold text-amber-950">Copy new key</button></div>}
-      {loaded && <form onSubmit={save} className="mt-8 space-y-5">
+      {loaded && <form onSubmit={save} className="mt-7 space-y-4">
         <label className="block text-sm font-semibold">Display name<input value={displayName} maxLength={80} onChange={e=>setDisplayName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal"/></label>
         <label className="block text-sm font-semibold">Headline<input value={headline} maxLength={120} onChange={e=>setHeadline(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal"/></label>
         <label className="block text-sm font-semibold">About<textarea rows={4} maxLength={1000} value={bio} onChange={e=>setBio(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal"/></label>
