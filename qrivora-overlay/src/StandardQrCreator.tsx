@@ -42,7 +42,7 @@ export default function StandardQrCreator() {
   const [hiddenNetwork, setHiddenNetwork] = useState(false);
   const [size, setSize] = useState(384);
   const [level, setLevel] = useState<Correction>("H");
-  const [foreground, setForeground] = useState("#17152f");
+  const [foreground, setForeground] = useState("#000000");
   const [background, setBackground] = useState("#ffffff");
   const [transparent, setTransparent] = useState(false);
   const [dotStyle, setDotStyle] = useState<DotStyle>("rounded");
@@ -51,7 +51,7 @@ export default function StandardQrCreator() {
   const [cornerColor, setCornerColor] = useState("#17152f");
   const [cornerDotColor, setCornerDotColor] = useState("#17152f");
   const [gradient, setGradient] = useState(false);
-  const [gradientEnd, setGradientEnd] = useState("#7765e8");
+  const [gradientEnd, setGradientEnd] = useState("#000000");
   const [margin, setMargin] = useState(12);
   const [logo, setLogo] = useState("");
   const [logoScale, setLogoScale] = useState(0.22);
