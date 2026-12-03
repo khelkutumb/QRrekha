@@ -10,12 +10,12 @@ Qrivora brings multiple social profiles onto one shareable landing page and crea
 
 ## Source package
 
-The complete React + TypeScript + Vite + Tailwind source is included in [qrivora-project.zip](./qrivora-project.zip). Extract it to work with the normal source tree. The Pages build unpacks the source bundle before running the Vite build.
+The complete React + TypeScript + Vite + Tailwind source is included in [qrivora-source.tar.gz](./qrivora-source.tar.gz). Extract it to work with the normal source tree. The Pages build extracts this source bundle before running the Vite build.
 
 ## Local development
 
 ```bash
-unzip qrivora-project.zip
+tar -xzf qrivora-source.tar.gz
 cd qrivora
 npm install
 cp .env.example .env.local
