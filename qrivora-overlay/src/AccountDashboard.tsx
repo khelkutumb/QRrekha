@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { deleteHostedProfile, fetchMyProfiles, type OwnedProfile } from "./qrivoraApi";
+import { deleteHostedProfile, deleteMyAccount, fetchMyProfiles, type OwnedProfile } from "./qrivoraApi";
 import { qrivoraSupabase } from "./qrivoraAuth";
 
 export default function AccountDashboard() {
@@ -8,6 +8,9 @@ export default function AccountDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busySlug, setBusySlug] = useState("");
+  const [showDeleteAccount, setShowDeleteAccount] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
 
   async function load() {
     setLoading(true); setError("");
@@ -36,6 +39,21 @@ export default function AccountDashboard() {
   async function signOut() {
     await qrivoraSupabase.auth.signOut();
     window.location.replace("/");
+  }
+
+  async function removeAccount(event: React.FormEvent) {
+    event.preventDefault();
+    setDeletingAccount(true); setError("");
+    try {
+      const { error: reauthError } = await qrivoraSupabase.auth.signInWithPassword({ email, password: deletePassword });
+      if (reauthError) throw new Error("The password could not be verified. Please try again.");
+      await deleteMyAccount();
+      await qrivoraSupabase.auth.signOut({ scope: "local" });
+      window.location.replace("/");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to delete your account.");
+      setDeletingAccount(false);
+    }
   }
 
   return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
@@ -79,6 +97,20 @@ export default function AccountDashboard() {
           </div>
         </article>)}
       </div>}
+      <section className="mt-10 rounded-2xl border border-red-200 bg-white p-5">
+        <h2 className="text-sm font-bold text-red-700">Delete account</h2>
+        <p className="mt-1 text-xs leading-5 text-slate-600">Permanently delete your Qrivora account and all Social QR profiles owned by it. Abuse reports already submitted may be retained for safety and legal purposes.</p>
+        {!showDeleteAccount ? <button onClick={() => setShowDeleteAccount(true)} className="mt-3 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700">Continue to account deletion</button>
+        : <form onSubmit={removeAccount} className="mt-4 space-y-3">
+          <label className="block text-xs font-semibold text-slate-700">Confirm your current password
+            <input type="password" required autoComplete="current-password" value={deletePassword} onChange={e=>setDeletePassword(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-3 text-sm font-normal" />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <button disabled={deletingAccount} className="rounded-lg bg-red-700 px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{deletingAccount ? "Deleting account…" : "Permanently delete account"}</button>
+            <button type="button" disabled={deletingAccount} onClick={() => {setShowDeleteAccount(false);setDeletePassword("");}} className="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold">Cancel</button>
+          </div>
+        </form>}
+      </section>
     </div>
   </main>;
 }
