@@ -5,7 +5,7 @@ type Mode = "login" | "signup" | "forgot" | "reset";
 
 export default function AuthPage() {
   const path = window.location.pathname;
-  const [mode, setMode] = useState<Mode>(path === "/signup" ? "signup" : path === "/forgot-password" ? "forgot" : path === "/reset-password" ? "reset" : "login");
+  const [mode, setMode] = useState<Mode>(window.location.hash.includes("type=recovery") || path === "/reset-password" ? "reset" : path === "/signup" ? "signup" : path === "/forgot-password" ? "forgot" : "login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -34,7 +34,7 @@ export default function AuthPage() {
         const { data, error } = await qrivoraSupabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: `${window.location.origin}/account` },
+          options: { emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
         if (data.session) {
@@ -49,7 +49,7 @@ export default function AuthPage() {
         window.location.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
       } else if (mode === "forgot") {
         const { error } = await qrivoraSupabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: window.location.origin,
         });
         if (error) throw error;
         setMessage("If an account exists for that email, a password reset link is on its way.");
