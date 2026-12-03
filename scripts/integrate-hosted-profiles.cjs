@@ -9,7 +9,8 @@ if (!source.includes("HostedProfileCreator")) {
     'import AuthPage from "./AuthPage";',
     'import AccountDashboard from "./AccountDashboard";',
     'import SiteFooter from "./SiteFooter";',
-    'import InfoPage from "./InfoPage";'
+    'import InfoPage from "./InfoPage";',
+    'import AdminDashboard from "./AdminDashboard";'
   ].join("\n") + "\n";
   const importApp = /import\s+App\s+from\s+["'][^"']+["'];?\s*/;
   if (!importApp.test(source)) throw new Error("Could not find the App import in main.tsx.");
@@ -51,6 +52,7 @@ function QrivoraRoot() {
   if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AuthPage /><SiteFooter /></>;
   if (["/about", "/help", "/privacy", "/terms", "/report"].includes(path)) return <><InfoPage page={path.slice(1) as "about" | "help" | "privacy" | "terms" | "report"} /><SiteFooter /></>;
+  if (path === "/admin" || path === "/admin/") return <><AdminDashboard /><SiteFooter /></>;
   if (path === "/account" || path === "/account/") return <><AccountDashboard /><SiteFooter /></>;
   if (path === "/hosted" || path === "/hosted/") return <><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile" || path === "/edit-profile/") return <><HostedProfileEditor /><SiteFooter /></>;
