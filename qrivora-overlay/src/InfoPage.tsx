@@ -40,15 +40,24 @@ function PageShell({ page, children }: { page: Page; children: React.ReactNode }
     }
     canonical.href = canonicalUrl;
   }, [meta]);
-  return <main className="min-h-[70vh] bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
+  return <main className="qrivora-info-page min-h-[70vh] px-4 py-8 sm:py-12" style={{ background: "var(--qr-bg, #f7f8fc)", color: "var(--qr-text, #172033)" }}>
+    <style>{`
+      .qrivora-info-page .qrivora-info-card { background: var(--qr-surface, #fff) !important; border-color: var(--qr-border, #e3e8f0) !important; }
+      .qrivora-info-page .text-slate-900 { color: var(--qr-text, #172033) !important; }
+      .qrivora-info-page .text-slate-700, .qrivora-info-page .text-slate-600 { color: var(--qr-text-secondary, #46536a) !important; }
+      .qrivora-info-page .text-slate-500, .qrivora-info-page .text-slate-400 { color: var(--qr-muted, #718096) !important; }
+      .qrivora-info-page .bg-slate-50 { background: var(--qr-surface-muted, #f1f4f9) !important; }
+      .qrivora-info-page .border-slate-200, .qrivora-info-page .border-slate-100 { border-color: var(--qr-border, #e3e8f0) !important; }
+      .qrivora-info-page input, .qrivora-info-page select, .qrivora-info-page textarea { background: var(--qr-surface, #fff); color: var(--qr-text, #172033); border-color: var(--qr-border, #e3e8f0); }
+    `}</style>
     <div className="mx-auto max-w-3xl">
       <a href="/" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← Back to Qrivora</a>
-      <header className="mt-6 rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-9">
+      <header className="qrivora-info-card mt-6 rounded-3xl border px-6 py-8 shadow-sm sm:px-9">
         <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">QRIVORA</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{meta.title}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{meta.description}</p>
       </header>
-      <section className="mt-5 rounded-3xl border border-slate-200 bg-white px-6 py-7 shadow-sm sm:px-9 sm:py-9">
+      <section className="qrivora-info-card mt-5 rounded-3xl border px-6 py-7 shadow-sm sm:px-9 sm:py-9">
         {children}
       </section>
     </div>
