@@ -13,6 +13,7 @@ export default function AccountMenu() {
   const [open,setOpen]=useState(false);
   const [dark,setDark]=useState(false);
   const [signedIn,setSignedIn]=useState(false);
+  const [isOwnerAdmin,setIsOwnerAdmin]=useState(false);
   const [ready,setReady]=useState(false);
   const rootRef=useRef<HTMLDivElement>(null);
 
@@ -23,8 +24,8 @@ export default function AccountMenu() {
     const initial=stored==="dark" || (!stored && window.matchMedia?.("(prefers-color-scheme: dark)").matches===true);
     applyTheme(initial);
     setDark(initial);
-    qrivoraSupabase.auth.getSession().then(({data})=>{if(active){setSignedIn(!!data.session);setReady(true);}});
-    const {data:{subscription}}=qrivoraSupabase.auth.onAuthStateChange((_event,session)=>{setSignedIn(!!session);setReady(true);});
+    qrivoraSupabase.auth.getSession().then(({data})=>{if(active){setSignedIn(!!data.session);setIsOwnerAdmin(data.session?.user.email?.toLowerCase()==="khelkutumb@gmail.com");setReady(true);}});
+    const {data:{subscription}}=qrivoraSupabase.auth.onAuthStateChange((_event,session)=>{setSignedIn(!!session);setIsOwnerAdmin(session?.user.email?.toLowerCase()==="khelkutumb@gmail.com");setReady(true);});
     return ()=>{active=false;subscription.unsubscribe();};
   },[]);
 
@@ -88,7 +89,7 @@ export default function AccountMenu() {
       <a role="menuitem" href="/" onClick={()=>setOpen(false)} className={itemClass}>Create QR <span className="float-right text-slate-400">↗</span></a>
       <a role="menuitem" href="/hosted" onClick={()=>setOpen(false)} className={itemClass}>Create Social QR <span className="float-right text-slate-400">↗</span></a>
       <div className="my-2 border-t border-slate-100"/>
-      {!ready?<p className="px-3 py-2 text-xs text-slate-500">Checking account…</p>:signedIn?<><a role="menuitem" href="/account" onClick={()=>setOpen(false)} className={itemClass}>My Social QRs</a><button role="menuitem" onClick={()=>void signOut()} className={itemClass+" text-slate-500"}>Log out</button></>:<><a role="menuitem" href="/login" onClick={()=>setOpen(false)} className={itemClass+" bg-slate-900 text-white hover:bg-slate-700 hover:text-white"}>Login</a><p className="px-3 pb-2 pt-2 text-[11px] leading-4 text-slate-400">Create an account from the login page to manage Social QR profiles. Normal QR creation never needs an account.</p></>}
+      {!ready?<p className="px-3 py-2 text-xs text-slate-500">Checking account…</p>:signedIn?<><a role="menuitem" href="/account" onClick={()=>setOpen(false)} className={itemClass}>My Social QRs</a><a role="menuitem" href="/profile-settings" onClick={()=>setOpen(false)} className={itemClass}>My account profile</a>{isOwnerAdmin&&<a role="menuitem" href="/admin" onClick={()=>setOpen(false)} className={itemClass+" text-indigo-700"}>Admin dashboard ↗</a>}<button role="menuitem" onClick={()=>void signOut()} className={itemClass+" text-slate-500"}>Log out</button></>:<><a role="menuitem" href="/login" onClick={()=>setOpen(false)} className={itemClass+" bg-slate-900 text-white hover:bg-slate-700 hover:text-white"}>Login</a><p className="px-3 pb-2 pt-2 text-[11px] leading-4 text-slate-400">Create an account from the login page to manage Social QR profiles. Normal QR creation never needs an account.</p></>}
     </nav>}
   </div>;
 }
