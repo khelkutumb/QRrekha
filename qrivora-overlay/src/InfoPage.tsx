@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { submitProfileReport } from "./qrivoraApi";
 
-type Page = "about" | "help" | "privacy" | "terms" | "report";
+type Page = "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report";
 
 const pageMeta: Record<Page, { title: string; description: string }> = {
   about: { title: "About Qrivora", description: "Create useful QR codes and share one page for all your social links." },
   help: { title: "Help center", description: "Help with QR codes, Social QR profiles, accounts and profile links." },
+  contact: { title: "Contact Qrivora", description: "Get in touch with the Qrivora team for general questions, support and other enquiries." },
   privacy: { title: "Privacy", description: "Understand what information Qrivora stores for Social QR accounts and public profiles." },
   terms: { title: "Terms of use", description: "Rules for using Qrivora QR codes and public Social QR profiles." },
+  disclaimer: { title: "Disclaimer", description: "Important information about QR codes, public profiles and third-party websites." },
   report: { title: "Report a profile", description: "Report a public Qrivora profile that appears abusive, misleading or unsafe." },
 };
 
@@ -135,6 +137,19 @@ export default function InfoPage({ page }: { page: Page }) {
     <p className="mt-7 border-t border-slate-100 pt-5 text-sm text-slate-600">Still stuck? For a public-profile safety concern, use <a href="/report" className="font-semibold text-slate-900 underline underline-offset-4">Report a profile</a>.</p>
   </PageShell>;
 
+  if (page === "contact") return <PageShell page={page}>
+    <div className="space-y-6 text-sm leading-7 text-slate-700">
+      <p>We welcome questions, feedback and support requests about Qrivora.</p>
+      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Email support</p>
+        <a href="mailto:khelkutumb@gmail.com?subject=Qrivora%20enquiry" className="mt-2 inline-flex break-all text-lg font-bold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-current">khelkutumb@gmail.com</a>
+        <p className="mt-2 text-sm text-slate-600">For account or profile issues, include the public profile URL where relevant. Never send your password or sign-in verification code.</p>
+      </div>
+      <div><h2 className="text-base font-bold text-slate-900">Reporting unsafe profiles</h2><p className="mt-1">For spam, impersonation, abusive content or suspicious links, use the dedicated <a href="/report" className="font-semibold underline underline-offset-4">Report a profile</a> page.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Account help</h2><p className="mt-1">Visit the <a href="/help" className="font-semibold underline underline-offset-4">Help Center</a> for answers about account access and Social QR profiles.</p></div>
+    </div>
+  </PageShell>;
+
   if (page === "privacy") return <PageShell page={page}>
     <div className="space-y-5 text-sm leading-7 text-slate-700">
       <p className="text-xs text-slate-400">Last updated: December 3, 2026</p>
@@ -146,6 +161,18 @@ export default function InfoPage({ page }: { page: Page }) {
       <div><h2 className="text-base font-bold text-slate-900">Retention</h2><p className="mt-1">Account and profile information is kept while needed to provide the service. Safety reports and related moderation records may be retained after a profile or account is deleted when reasonably necessary to investigate abuse, protect users, resolve disputes or meet legal obligations. Report references to deleted profiles are detached from the deleted profile record.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Sign-in session</h2><p className="mt-1">Qrivora uses browser storage for your authentication session so you can remain signed in between visits. You can sign out to clear the local session on your device.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Security</h2><p className="mt-1">Qrivora uses server-side account checks and database access controls to protect account-managed profiles. No internet service can promise absolute security, so avoid submitting sensitive information.</p></div>
+    </div>
+  </PageShell>;
+
+  if (page === "disclaimer") return <PageShell page={page}>
+    <div className="space-y-5 text-sm leading-7 text-slate-700">
+      <p className="text-xs text-slate-400">Last updated: December 3, 2026</p>
+      <div><h2 className="text-base font-bold text-slate-900">QR codes and destinations</h2><p className="mt-1">Qrivora provides tools to generate QR codes and publish Social QR profiles. We do not control what happens after someone scans a code or follows a link. Always check the destination and verify that it belongs to the person or organisation you expect.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">User-submitted content</h2><p className="mt-1">Names, descriptions and external links on public Social QR profiles are submitted by profile owners. Their appearance on Qrivora does not mean Qrivora has reviewed, verified, endorsed or guaranteed that content, person, business or destination.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Third-party services</h2><p className="mt-1">External websites and platforms linked from a QR code or profile are operated independently. Their availability, security, content and privacy practices are their own responsibility.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Availability and accuracy</h2><p className="mt-1">We work to keep Qrivora available and functioning correctly, but cannot guarantee uninterrupted service, error-free QR scanning on every device, or the continued availability and accuracy of external destinations.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Use your judgement</h2><p className="mt-1">A QR code is a convenient way to open information, not proof that the information is safe or authentic. Do not enter passwords, payment details or sensitive information on a destination unless you have independently verified it.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Contact and reporting</h2><p className="mt-1">If you find a profile that appears abusive, misleading or unsafe, <a href="/report" className="font-semibold underline underline-offset-4">report it here</a>. For other enquiries, visit <a href="/contact" className="font-semibold underline underline-offset-4">Contact Qrivora</a>.</p></div>
     </div>
   </PageShell>;
 
