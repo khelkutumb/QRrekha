@@ -84,14 +84,25 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   const routes = new Map([
     ["about", "/about"],
+    ["about us", "/about"],
+    ["help", "/help"],
+    ["help center", "/help"],
+    ["support", "/help"],
+    ["support center", "/help"],
     ["contact", "/contact"],
+    ["contact us", "/contact"],
     ["privacy", "/privacy"],
+    ["privacy policy", "/privacy"],
     ["terms", "/terms"],
-    ["disclaimer", "/disclaimer"]
+    ["terms of service", "/terms"],
+    ["disclaimer", "/disclaimer"],
+    ["report", "/report"],
+    ["report a profile", "/report"],
+    ["report profile", "/report"]
   ]);
   const routeFor = (el) => {
     if (!el || el.closest("[data-qrivora-controls='true']")) return null;
-    const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim().toLowerCase();
     return routes.get(label) || null;
   };
   const normalize = () => {
