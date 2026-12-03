@@ -1,223 +1,235 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { createHostedProfile, parseLinkLines } from "./qrivoraApi";
+import { qrivoraSupabase } from "./qrivoraAuth";
 
 type SocialLink = { id: number; label: string; url: string };
+const platforms = ["Instagram", "YouTube", "Facebook", "WhatsApp", "LinkedIn", "X", "Snapchat", "Website"];
 
 function makeSlug(value: string) {
-  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30).replace(/-+$/g, "");
 }
-
-function normaliseUrl(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed) return "";
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+function cleanUrl(value: string) {
+  const input = value.trim();
+  if (!input) return "";
+  const url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+  if (url.protocol !== "https:" || !url.hostname.includes(".")) throw new Error("Enter a valid public HTTPS link.");
+  return url.href;
 }
 
 export default function HostedProfileCreator() {
+  const [ready, setReady] = useState(false);
+  const [step, setStep] = useState(1);
   const [displayName, setDisplayName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
-  const [headline, setHeadline] = useState("");
   const [bio, setBio] = useState("");
-  const [links, setLinks] = useState<SocialLink[]>([{ id: 1, label: "Instagram", url: "" }]);
-  const [nextLinkId, setNextLinkId] = useState(2);
+  const [links, setLinks] = useState<SocialLink[]>([]);
+  const [nextId, setNextId] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{ slug: string; editKey: string } | null>(null);
-  const [copied, setCopied] = useState("");
-  const profileUrl = result ? `${window.location.origin}/p/${result.slug}` : `${window.location.origin}/p/${slug || "your-name"}`;
+  const [result, setResult] = useState<{ slug: string } | null>(null);
+  const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    let active = true;
+    qrivoraSupabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      if (!data.user) {
+        const next = encodeURIComponent("/hosted");
+        window.location.replace(`/login?next=${next}`);
+      } else setReady(true);
+    }).catch(() => window.location.replace("/login?next=%2Fhosted"));
+    return () => { active = false; };
+  }, []);
+
+  const profileUrl = result ? `${window.location.origin}/p/${result.slug}` : `${window.location.origin}/p/${slug || "your-name"}`;
+  const filledLinks = useMemo(() => links.filter(link => link.url.trim()), [links]);
+
+  function addLink(label: string) {
+    if (links.length >= 12) return;
+    setLinks(current => [...current, { id: nextId, label, url: "" }]);
+    setNextId(id => id + 1);
+  }
   function updateLink(id: number, field: "label" | "url", value: string) {
     setLinks(current => current.map(link => link.id === id ? { ...link, [field]: value } : link));
   }
+  function removeLink(id: number) { setLinks(current => current.filter(link => link.id !== id)); }
 
-  function addLink() {
-    if (links.length >= 12) return;
-    setLinks(current => [...current, { id: nextLinkId, label: "", url: "" }]);
-    setNextLinkId(value => value + 1);
+  function continueToLinks() {
+    setError("");
+    if (!displayName.trim()) return setError("Add your name to continue.");
+    if (!/^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/.test(slug)) return setError("Your profile link needs 3–30 letters, numbers or hyphens.");
+    setStep(2);
   }
-
-  function removeLink(id: number) {
-    setLinks(current => current.filter(link => link.id !== id));
-  }
-
-  async function copyValue(value: string, kind: string) {
+  function continueToPreview() {
+    setError("");
+    if (!filledLinks.length) return setError("Add at least one social link.");
     try {
-      await navigator.clipboard.writeText(value);
-      setCopied(kind);
-    } catch {
-      setError("Copy was blocked by your browser. Select and copy the text instead.");
-    }
+      for (const link of filledLinks) {
+        if (!link.label.trim()) throw new Error("Add a name for each social link.");
+        cleanUrl(link.url);
+      }
+      setStep(3);
+    } catch (e) { setError(e instanceof Error ? e.message : "Check your links."); }
   }
 
-  function downloadEditKey() {
-    if (!result) return;
-    const file = new Blob([
-      `Qrivora private edit key\nProfile: ${profileUrl}\n\n${result.editKey}\n\nKeep this key private. Anyone with it can edit or delete your profile. Qrivora cannot recover it.\n`
-    ], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(file);
+  async function publish() {
+    setBusy(true); setError("");
+    try {
+      const lines = filledLinks.map(link => `${link.label.trim()} | ${cleanUrl(link.url)}`).join("\n");
+      const created = await createHostedProfile({
+        slug: slug.trim().toLowerCase(),
+        displayName: displayName.trim(),
+        bio: bio.trim(),
+        links: parseLinkLines(lines),
+      });
+      setResult({ slug: created.profile.slug });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not publish your Social QR. Try again.");
+    } finally { setBusy(false); }
+  }
+
+  async function copyLink() {
+    try { await navigator.clipboard.writeText(profileUrl); setCopied(true); }
+    catch { setError("Copy is unavailable in this browser. You can select the profile link to copy it."); }
+  }
+  function downloadQr() {
+    const svg = document.getElementById("qrivora-published-qr");
+    if (!svg) return;
+    const source = new XMLSerializer().serializeToString(svg);
+    const url = URL.createObjectURL(new Blob([source], { type: "image/svg+xml;charset=utf-8" }));
     const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `qrivora-${result.slug}-edit-key.txt`;
-    anchor.click();
+    anchor.href = url; anchor.download = `qrivora-${result?.slug || "social-qr"}.svg`; anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function downloadQr() {
-    const svg = document.getElementById("qrivora-created-qr");
-    if (!svg) return;
-    const source = new XMLSerializer().serializeToString(svg);
-    const file = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(file);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `qrivora-${result?.slug || "social-profile"}-qr.svg`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-  }
+  if (!ready) return <main className="grid min-h-screen place-items-center bg-slate-50 text-sm text-slate-500">Opening your Social QR creator…</main>;
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
-    setBusy(true);
-    setError("");
-    try {
-      const cleanSlug = slug.trim().toLowerCase();
-      const filledLinks = links.filter(link => link.label.trim() || link.url.trim());
-      if (!displayName.trim()) throw new Error("Enter your name to continue.");
-      if (!/^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/.test(cleanSlug)) {
-        throw new Error("Your profile name must be 3–30 characters, using letters, numbers or hyphens.");
-      }
-      if (!filledLinks.length) throw new Error("Add at least one social link to create your profile.");
-      const linkLines = filledLinks.map(link => {
-        if (!link.label.trim() || !link.url.trim()) throw new Error("Complete both the platform name and URL for each link, or remove the empty row.");
-        return `${link.label.trim()} | ${normaliseUrl(link.url)}`;
-      }).join("\n");
-      const parsedLinks = parseLinkLines(linkLines);
-      const created = await createHostedProfile({
-        slug: cleanSlug,
-        displayName: displayName.trim(),
-        headline: headline.trim(),
-        bio: bio.trim(),
-        links: parsedLinks
-      });
-      setResult({ slug: created.profile.slug, editKey: created.editKey });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to create your profile. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return <main className="min-h-screen bg-slate-50 px-4 py-7 text-slate-900 sm:py-12">
-    <div className="mx-auto max-w-3xl">
-      <a href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-slate-900">← Back to Qrivora</a>
-      <div className="mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm sm:mt-7">
-        <div className="border-b border-slate-100 px-5 py-6 sm:px-9 sm:py-8">
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">Your links. One profile. One QR.</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Create your social page</h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">Bring your social accounts together in one shareable page. Anyone who scans your QR can open all your links.</p>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-500">
-            <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500"/>Free to create</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500"/>No account needed</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500"/>Share one QR</span>
-          </div>
-        </div>
-
-        {!result ? <form onSubmit={submit} className="space-y-7 px-5 py-6 sm:px-9 sm:py-8">
-          <section>
-            <div className="mb-4">
-              <h2 className="text-lg font-bold tracking-tight">1. Your profile</h2>
-              <p className="mt-1 text-sm text-slate-500">Choose the name people will see when they scan your QR.</p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm font-semibold">Display name
-                <input required maxLength={80} value={displayName} onChange={event => {
-                  const value = event.target.value;
-                  setDisplayName(value);
-                  if (!slugEdited) setSlug(makeSlug(value));
-                }} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10" placeholder="e.g. Rohit Sharma"/>
-              </label>
-              <label className="block text-sm font-semibold">Your profile address
-                <input required minLength={3} maxLength={30} pattern="[a-z0-9][a-z0-9-]*[a-z0-9]" value={slug} onChange={event => {
-                  setSlugEdited(true);
-                  setSlug(event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").replace(/--+/g, "-").slice(0, 30));
-                }} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10" placeholder="rohit-sharma"/>
-                <span className="mt-2 block break-all text-xs font-normal text-slate-500">{window.location.host}/p/{slug || "your-name"}</span>
-              </label>
-            </div>
-            <label className="mt-4 block text-sm font-semibold">Short headline <span className="font-normal text-slate-400">(optional)</span>
-              <input maxLength={120} value={headline} onChange={event => setHeadline(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10" placeholder="Creator · Student · Entrepreneur"/>
-            </label>
-            <label className="mt-4 block text-sm font-semibold">About you <span className="font-normal text-slate-400">(optional)</span>
-              <textarea maxLength={1000} rows={3} value={bio} onChange={event => setBio(event.target.value)} className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10" placeholder="A short introduction…"/>
-            </label>
-          </section>
-
-          <div className="border-t border-slate-100"/>
-          <section>
-            <div className="mb-4 flex items-end justify-between gap-3">
-              <div>
-                <h2 className="text-lg font-bold tracking-tight">2. Add your links</h2>
-                <p className="mt-1 text-sm text-slate-500">Add the social profiles and websites you want people to find.</p>
+  return <main className="min-h-screen bg-slate-50 px-4 py-7 text-slate-900 sm:py-10">
+    <div className="mx-auto max-w-5xl">
+      <div className="flex items-center justify-between gap-3">
+        <a href="/account" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← My account</a>
+        <span className="text-xs font-semibold text-slate-400">SOCIAL QR</span>
+      </div>
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,.8fr)]">
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          {!result ? <>
+            <div className="border-b border-slate-100 px-5 py-6 sm:px-8">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">ONE PROFILE. ALL YOUR LINKS.</p>
+              <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Create your Social QR</h1>
+              <p className="mt-2 text-sm text-slate-600">A single link and QR code for all the places people can find you.</p>
+              <div className="mt-6 flex items-center gap-2">
+                {[{n:1,label:"Your name"},{n:2,label:"Your links"},{n:3,label:"Publish"}].map(item => <div key={item.n} className="flex min-w-0 flex-1 items-center gap-2">
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold ${step >= item.n ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-500"}`}>{step > item.n ? "✓" : item.n}</span>
+                  <span className={`hidden truncate text-xs font-semibold sm:block ${step >= item.n ? "text-slate-900" : "text-slate-400"}`}>{item.label}</span>
+                  {item.n < 3 && <span className="h-px flex-1 bg-slate-200"/>}
+                </div>)}
               </div>
-              <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{links.length}/12</span>
             </div>
-            <div className="space-y-3">
-              {links.map((link, index) => <div key={link.id} className="rounded-2xl border border-slate-200 p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500">Link {index + 1}</span>
-                  {links.length > 1 && <button type="button" onClick={() => removeLink(link.id)} className="text-xs font-semibold text-slate-500 transition hover:text-red-600">Remove</button>}
+            <div className="px-5 py-6 sm:px-8 sm:py-8">
+              {step === 1 && <div className="space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold">Let’s set up your page</h2>
+                  <p className="mt-1 text-sm text-slate-500">Start with the name people will recognise.</p>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)]">
-                  <label className="block text-sm font-medium">Platform name
-                    <input value={link.label} onChange={event => updateLink(link.id, "label", event.target.value)} maxLength={60} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-slate-900" placeholder="Instagram"/>
-                  </label>
-                  <label className="block text-sm font-medium">Profile or website URL
-                    <input value={link.url} onChange={event => updateLink(link.id, "url", event.target.value)} type="text" inputMode="url" className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-slate-900" placeholder="https://instagram.com/yourname"/>
-                  </label>
-                </div>
-              </div>)}
-            </div>
-            <button type="button" onClick={addLink} disabled={links.length >= 12} className="mt-3 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">+ Add another link</button>
-            <p className="mt-2 text-xs text-slate-500">Use a full public profile URL. Up to 12 links.</p>
-          </section>
+                <label className="block text-sm font-semibold">Your name
+                  <input autoFocus required maxLength={80} value={displayName} onChange={e=>{setDisplayName(e.target.value);if(!slugEdited)setSlug(makeSlug(e.target.value));}} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3.5 text-base font-normal outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10" placeholder="e.g. Rohit Sharma"/>
+                </label>
+                <label className="block text-sm font-semibold">Your profile link
+                  <div className="mt-2 flex items-center overflow-hidden rounded-xl border border-slate-300 focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10">
+                    <span className="whitespace-nowrap bg-slate-50 px-3 py-3.5 text-xs text-slate-500">qrivora.pages.dev/p/</span>
+                    <input required value={slug} onChange={e=>{setSlugEdited(true);setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,"").replace(/--+/g,"-").slice(0,30));}} className="min-w-0 flex-1 px-3 py-3.5 text-sm font-semibold outline-none" placeholder="rohit-sharma"/>
+                  </div>
+                  <span className="mt-2 block text-xs font-normal text-slate-500">We’ll suggest this from your name. You can change it.</span>
+                </label>
+                <label className="block text-sm font-semibold">A little about you <span className="font-normal text-slate-400">· optional</span>
+                  <textarea rows={2} maxLength={300} value={bio} onChange={e=>setBio(e.target.value)} className="mt-2 w-full resize-y rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal outline-none focus:border-slate-900" placeholder="Creator, student, business owner…"/>
+                </label>
+                <button onClick={continueToLinks} className="w-full rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-700">Continue to links <span aria-hidden="true">→</span></button>
+              </div>}
 
-          {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
-          <div className="border-t border-slate-100 pt-5">
-            <button type="submit" disabled={busy} className="w-full rounded-xl bg-slate-900 px-5 py-4 text-base font-semibold text-white shadow-sm transition hover:bg-slate-700 disabled:cursor-wait disabled:opacity-60">{busy ? "Creating your profile…" : "Create my social QR"}</button>
-            <p className="mt-3 text-center text-xs leading-5 text-slate-500">Your profile page and QR code will be created together. No login required.</p>
-          </div>
-        </form> : <div className="px-5 py-7 sm:px-9 sm:py-9">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-            <p className="text-sm font-bold text-emerald-800">Profile created</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-emerald-950">Your social QR is ready.</h2>
-            <p className="mt-2 text-sm leading-6 text-emerald-900">Your page is live. Save your private edit key before leaving this screen.</p>
-          </div>
-          <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:items-center">
-            <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="rounded-xl bg-white p-2"><QRCodeSVG id="qrivora-created-qr" value={profileUrl} size={220} level="H" marginSize={2}/></div>
-              <p className="mt-3 text-sm font-semibold">Scan to open your page</p>
-              <button type="button" onClick={downloadQr} className="mt-3 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold transition hover:bg-slate-50">Download QR code (SVG)</button>
+              {step === 2 && <div className="space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold">Where can people find you?</h2>
+                  <p className="mt-1 text-sm text-slate-500">Choose your platforms, then paste your profile links.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {platforms.map(platform => <button key={platform} type="button" onClick={()=>addLink(platform)} disabled={links.length>=12} className="rounded-full border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:bg-slate-50 disabled:opacity-40">+ {platform}</button>)}
+                </div>
+                {links.length > 0 && <div className="space-y-3">
+                  {links.map((link,index)=><div key={link.id} className="rounded-2xl border border-slate-200 p-3.5">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-sm font-semibold">{link.label || `Social link ${index+1}`}</span>
+                      <button type="button" onClick={()=>removeLink(link.id)} className="text-xs font-semibold text-slate-400 hover:text-red-600">Remove</button>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-[.75fr_1.25fr]">
+                      <input aria-label="Platform name" value={link.label} onChange={e=>updateLink(link.id,"label",e.target.value)} maxLength={60} className="min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-slate-900" placeholder="Platform"/>
+                      <input aria-label={`${link.label || "Social"} URL`} value={link.url} onChange={e=>updateLink(link.id,"url",e.target.value)} inputMode="url" className="min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-slate-900" placeholder="Paste your profile URL"/>
+                    </div>
+                  </div>)}
+                </div>}
+                <div className="flex gap-3">
+                  <button onClick={()=>{setError("");setStep(1);}} className="rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-semibold">Back</button>
+                  <button onClick={continueToPreview} className="flex-1 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-700">Preview my page <span aria-hidden="true">→</span></button>
+                </div>
+              </div>}
+
+              {step === 3 && <div className="space-y-5">
+                <div>
+                  <h2 className="text-xl font-bold">Ready to go live?</h2>
+                  <p className="mt-1 text-sm text-slate-500">Check your page preview, then publish your Social QR.</p>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Your public link</p>
+                  <p className="mt-1 break-all text-sm font-semibold">{profileUrl}</p>
+                  <p className="mt-3 text-xs text-slate-500">{filledLinks.length} social links · Managed from your Qrivora account</p>
+                </div>
+                <div className="flex gap-3">
+                  <button onClick={()=>{setError("");setStep(2);}} className="rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-semibold">Back</button>
+                  <button onClick={publish} disabled={busy} className="flex-1 rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-700 disabled:opacity-50">{busy ? "Publishing…" : "Publish my Social QR"}</button>
+                </div>
+              </div>}
+              {error && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
             </div>
-            <div className="space-y-4">
-              <div>
-                <label className="text-sm font-semibold">Your public profile link</label>
-                <div className="mt-2 break-all rounded-xl bg-slate-100 px-3 py-3 text-sm">{profileUrl}</div>
-                <button type="button" onClick={() => copyValue(profileUrl, "link")} className="mt-2 text-sm font-semibold underline underline-offset-4">{copied === "link" ? "Copied" : copied === "copy-failed" ? "Copy unavailable — select the link above" : "Copy profile link"}</button>
+          </> : <div className="px-5 py-7 sm:px-8 sm:py-9">
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+              <p className="text-sm font-bold text-emerald-800">Your page is live</p>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-emerald-950">Your Social QR is ready.</h2>
+              <p className="mt-2 text-sm text-emerald-900">Share your profile link or download the QR code.</p>
+            </div>
+            <div className="mt-6 grid gap-5 sm:grid-cols-[auto_1fr] sm:items-center">
+              <div className="mx-auto rounded-2xl border border-slate-200 bg-white p-4">
+                <QRCodeSVG id="qrivora-published-qr" value={profileUrl} size={190} level="H" marginSize={2}/>
               </div>
-              <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
-                <p className="text-sm font-bold text-amber-950">Private edit key</p>
-                <p className="mt-1 text-xs leading-5 text-amber-900">This key is shown once. Anyone with it can edit or delete your profile. Keep it private.</p>
-                <div className="mt-3 max-h-20 overflow-auto break-all rounded-lg bg-white/70 p-3 font-mono text-xs text-amber-950">{result.editKey}</div>
-                <button type="button" onClick={() => copyValue(result.editKey, "key")} className="mt-3 w-full rounded-lg border border-amber-400 px-3 py-2.5 text-sm font-semibold text-amber-950">{copied === "key" ? "Copied" : copied === "copy-failed" ? "Copy unavailable — select the key above" : "Copy edit key"}</button>
-                <button type="button" onClick={downloadEditKey} className="mt-2 w-full rounded-lg bg-amber-900 px-3 py-2.5 text-sm font-semibold text-white">Save edit key as a file</button>
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Public profile link</p>
+                <p className="mt-2 break-all rounded-xl bg-slate-100 p-3 text-sm font-semibold">{profileUrl}</p>
+                <button onClick={copyLink} className="mt-2 text-sm font-semibold underline underline-offset-4">{copied ? "Copied" : "Copy link"}</button>
+                <button onClick={downloadQr} className="mt-4 block w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-700">Download QR code</button>
+                <a href={profileUrl} target="_blank" rel="noreferrer" className="mt-3 block text-center text-sm font-semibold text-slate-600 underline underline-offset-4">View public page</a>
               </div>
-              <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-slate-900 px-5 py-3.5 text-center text-sm font-semibold text-white transition hover:bg-slate-700">Open my public page ↗</a>
-              <a href={`/edit-profile?slug=${encodeURIComponent(result.slug)}`} className="block text-center text-sm font-semibold text-slate-600 underline underline-offset-4">Edit profile</a>
+            </div>
+            <a href="/account" className="mt-7 block rounded-xl border border-slate-300 px-4 py-3 text-center text-sm font-semibold">Go to my account</a>
+          </div>}
+        </section>
+
+        {!result && <aside className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold">Live preview</h2>
+            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">PUBLIC PAGE</span>
+          </div>
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-slate-200 text-xl font-bold text-slate-500">{displayName.trim().slice(0,1).toUpperCase() || "Y"}</div>
+            <h3 className="mt-3 text-center text-xl font-bold">{displayName.trim() || "Your name"}</h3>
+            {bio && <p className="mt-1 text-center text-xs leading-5 text-slate-500">{bio}</p>}
+            <div className="mt-4 space-y-2">
+              {(filledLinks.length ? filledLinks : [{id:0,label:"Your social link",url:""}]).map(link=><div key={link.id} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-center text-xs font-semibold text-slate-600">{link.label || "Social link"} <span className="opacity-40">↗</span></div>)}
             </div>
           </div>
-        </div>}
+          <p className="mt-3 break-all text-center text-xs text-slate-400">{profileUrl}</p>
+          <p className="mt-4 text-xs leading-5 text-slate-500">Your page stays connected to your account. You can update your links whenever you need.</p>
+        </aside>}
       </div>
     </div>
   </main>;
