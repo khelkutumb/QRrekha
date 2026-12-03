@@ -372,13 +372,13 @@ if (!source.includes("HostedProfileCreator")) {
     const section = document.createElement("section");
     section.setAttribute("data-qrivora-three-steps", "true");
     section.setAttribute("aria-labelledby", "qrivora-steps-title");
-    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(48px,7vw,88px) auto;padding:0;color:var(--qr-text, inherit);box-sizing:border-box;";
+    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(32px,5vw,56px) auto;padding:0;color:var(--qr-text, inherit);box-sizing:border-box;";
     const heading = document.createElement("h2");
     heading.id = "qrivora-steps-title";
     heading.textContent = "How it works";
     heading.style.cssText = "margin:0 0 28px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:var(--qr-text, inherit)!important;";
     const grid = document.createElement("div");
-    grid.style.cssText = "display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important;width:100%!important;";
+    grid.style.cssText = "display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;width:100%!important;";
     const steps = [
       { number:"01", title:"Add your links", description:"Choose the profiles you want to share", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72'/><path d='M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72'/></svg>" },
       { number:"02", title:"Make it yours", description:"Add your name and a short introduction", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M5 21v-2a7 7 0 0 1 14 0v2'/></svg>" },
@@ -386,17 +386,14 @@ if (!source.includes("HostedProfileCreator")) {
     ];
     steps.forEach(step => {
       const card = document.createElement("article");
-      card.style.cssText = "position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-width:0!important;min-height:220px!important;width:100%!important;box-sizing:border-box!important;padding:26px!important;border:1px solid var(--qr-border, #e3e8f0)!important;border-radius:20px!important;background:var(--qr-surface, #fff)!important;box-shadow:var(--qr-shadow, 0 8px 28px rgba(0,0,0,.045))!important;text-align:left!important;";
+      card.style.cssText = "position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-width:0!important;min-height:170px!important;width:100%!important;box-sizing:border-box!important;padding:22px!important;border:1px solid var(--qr-border, #e3e8f0)!important;border-radius:20px!important;background:var(--qr-surface, #fff)!important;box-shadow:var(--qr-shadow, 0 8px 28px rgba(0,0,0,.045))!important;text-align:left!important;";
       const top = document.createElement("div");
-      top.style.cssText = "width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;";
+      top.style.cssText = "width:100%;display:flex;align-items:center;justify-content:flex-start;margin-bottom:18px;";
       const icon = document.createElement("div");
       icon.innerHTML = step.icon;
       icon.style.cssText = "width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:var(--qr-accent-soft, #eeedff)!important;color:var(--qr-accent, #5145cd)!important;";
       icon.firstElementChild.style.cssText = "width:25px;height:25px;";
-      const number = document.createElement("span");
-      number.textContent = step.number;
-      number.style.cssText = "font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--qr-muted, #718096)!important;";
-      top.append(icon,number);
+      top.append(icon);
       const title = document.createElement("h3");
       title.textContent = step.title;
       title.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0 0 10px!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.025em!important;color:var(--qr-text, #172033)!important;text-align:left!important;white-space:normal!important;";
@@ -407,7 +404,7 @@ if (!source.includes("HostedProfileCreator")) {
       grid.appendChild(card);
     });
     const responsive = document.createElement("style");
-    responsive.textContent = "@media(max-width:900px){[data-qrivora-three-steps]>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:620px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:14px!important}[data-qrivora-three-steps] article{min-height:0!important;padding:22px!important}[data-qrivora-three-steps] article>div:first-child{margin-bottom:18px!important}}";
+    responsive.textContent = "@media(max-width:900px){[data-qrivora-three-steps]>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:620px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:14px!important}[data-qrivora-three-steps] article{min-height:0!important;padding:18px!important}[data-qrivora-three-steps] article>div:first-child{margin-bottom:14px!important}}";
     section.append(heading,grid,responsive);
     const hero = main.querySelector(":scope > section");
     if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend",section);
@@ -449,7 +446,7 @@ if (!source.includes("HostedProfileCreator")) {
 `;
   const desktopHeaderCleanup = String.raw`
 (function () {
-  const labels = new Set(["create a qr", "qr generator", "how it works", "faq"]);
+  const labels = new Set(["create a qr", "qr generator"]);
   const selector = "a, button, [role=link], [role=button]";
   const cleanHeader = () => {
     const desktop = window.matchMedia("(min-width: 768px)").matches;
@@ -497,6 +494,31 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
+  const brandNavigationCleanup = String.raw`
+(function () {
+  if (window.__qrivoraBrandNavigationCleanup) return;
+  window.__qrivoraBrandNavigationCleanup = true;
+  const normalize = value => (value || "").replace(/\\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
+  const clean = () => {
+    document.querySelectorAll("header, [role='banner'], footer, [class*=footer], [id*=footer]").forEach(region => {
+      region.querySelectorAll("h1,h2,h3,h4,h5,h6,p,small,span").forEach(node => {
+        const label = normalize(node.textContent);
+        if (label === "one simple page for all your links" || (label === "qrivora" && !node.querySelector("img,svg"))) {
+          node.style.setProperty("display", "none", "important");
+        }
+      });
+      const walker = document.createTreeWalker(region, NodeFilter.SHOW_TEXT);
+      const remove = [];
+      while (walker.nextNode()) {
+        if (normalize(walker.currentNode.nodeValue) === "qrivora") remove.push(walker.currentNode);
+      }
+      remove.forEach(node => node.remove());
+    });
+  };
+  clean();
+  new MutationObserver(clean).observe(document.documentElement, {childList:true,subtree:true});
+})();
+`;
   const logoRefresh = String.raw`
 (function () {
   if (window.__qrivoraLogoRefresh) return;
@@ -519,7 +541,7 @@ if (!source.includes("HostedProfileCreator")) {
 })();
 `;
   const homepagePolishCode = homepagePolish.split("\\`").join("`");
-  source = source.replace(marker, homepagePolishCode + footerCleanup + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + logoRefresh + "\nReactDOM.createRoot(");
+  source = source.replace(marker, homepagePolishCode + footerCleanup + desktopHeaderCleanup + brandNavigationCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + logoRefresh + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
