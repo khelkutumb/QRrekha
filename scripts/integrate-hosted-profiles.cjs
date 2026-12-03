@@ -113,7 +113,7 @@ fs.writeFileSync(
     "/reset-password",
     "  Cache-Control: no-store",
     "",
-  ].join("\\n")
+  ].join("\n")
 );
 
 fs.writeFileSync(
