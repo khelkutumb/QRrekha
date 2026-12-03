@@ -513,10 +513,9 @@ if (!source.includes("HostedProfileCreator")) {
   window.__qrivoraBrandNavigationCleanup = true;
   const normalize = value => (value || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
   const clean = () => {
-    document.querySelectorAll("header, [role='banner'], footer, [class*=footer], [id*=footer]").forEach(region => {
+    document.querySelectorAll("header, [role='banner']").forEach(region => {
       region.querySelectorAll("h1,h2,h3,h4,h5,h6,p,small,span").forEach(node => {
-        const label = normalize(node.textContent);
-        if (label === "one simple page for all your links" || (label === "qrivora" && !node.querySelector("img,svg"))) {
+        if (normalize(node.textContent) === "qrivora" && !node.querySelector("img,svg")) {
           node.style.setProperty("display", "none", "important");
         }
       });
@@ -526,6 +525,13 @@ if (!source.includes("HostedProfileCreator")) {
         if (normalize(walker.currentNode.nodeValue) === "qrivora") remove.push(walker.currentNode);
       }
       remove.forEach(node => node.remove());
+    });
+    document.querySelectorAll("header, [role='banner'], footer, [class*=footer], [id*=footer]").forEach(region => {
+      region.querySelectorAll("h1,h2,h3,h4,h5,h6,p,small,span").forEach(node => {
+        if (normalize(node.textContent) === "one simple page for all your links") {
+          node.style.setProperty("display", "none", "important");
+        }
+      });
     });
   };
   clean();
