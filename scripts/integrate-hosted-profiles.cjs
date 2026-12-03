@@ -369,6 +369,7 @@ function QrivoraRoot() {
 // Keep static trust, support and search-discovery resources available after each Pages build.
 const publicDir = "qrivora/public";
 fs.mkdirSync(publicDir, { recursive: true });
+fs.copyFileSync("qrivora-overlay/public/qrivora-logo.svg", publicDir + "/qrivora-logo.svg");
 fs.writeFileSync(
   publicDir + "/robots.txt",
   [
@@ -446,6 +447,8 @@ if (fs.existsSync(htmlPath)) {
     '<meta property="og:type" content="website">',
     '<meta property="og:url" content="https://qrivora.pages.dev/">',
     '<meta property="og:site_name" content="Qrivora">',
+    '<link rel="icon" type="image/svg+xml" href="/qrivora-logo.svg">',
+    '<meta property="og:image" content="https://qrivora.pages.dev/qrivora-logo.svg">',
     '<meta name="twitter:card" content="summary">',
     '<link rel="canonical" href="https://qrivora.pages.dev/">',
   ];
