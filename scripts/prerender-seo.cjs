@@ -17,7 +17,7 @@ const pages = [
       { heading: "Create QR codes for everyday uses", paragraphs: ["Use the standard QR generator for a website, text, contact card, Wi-Fi network, email, phone call, WhatsApp chat, Telegram account, map location, event, UPI payment or social account. Customize the design and download the finished code."] },
       { heading: "Choose the option that fits", paragraphs: ["A standard QR code is useful when you want to open one destination or share one piece of information. A hosted Social QR profile is useful when you want several social links on one public page. Standard QR creation does not require an account; creating and managing a hosted profile does."] }
     ],
-    links: [["Create a QR code", "/create-qr"], ["Build a social profile", "/how-it-works"], ["QR code guide", "/qr-code-guide"], ["QR codes for businesses", "/business-social-qr-code"]]
+    links: [["Create a QR code", "/create-qr"], ["UPI QR code", "/upi-qr-code-generator"], ["Build a social profile", "/how-it-works"], ["QR code guide", "/qr-code-guide"], ["QR codes for businesses", "/business-social-qr-code"]]
   },
   {
     path: "/create-qr",
@@ -30,7 +30,20 @@ const pages = [
       { heading: "Customize the design", paragraphs: ["Adjust the QR pattern, corner styles, foreground and background colors, gradient, margin and optional logo. Keep enough contrast between the code and its background. Decorative choices should never make the QR pattern difficult to recognize."] },
       { heading: "Download and test before sharing", paragraphs: ["Download the final QR image and scan that exact file with a phone. Check that the destination or information is correct, then test it at the size and distance where people will use it. A QR code stores the information you entered; it cannot repair a destination link that later changes or stops working."] }
     ],
-    links: [["QR code guide", "/qr-code-guide"], ["Business QR code ideas", "/business-social-qr-code"], ["Social QR profiles", "/how-it-works"]]
+    links: [["UPI QR code", "/upi-qr-code-generator"], ["QR code guide", "/qr-code-guide"], ["Business QR code ideas", "/business-social-qr-code"], ["Social QR profiles", "/how-it-works"]]
+  },
+  {
+    path: "/upi-qr-code-generator",
+    title: "UPI QR Code Generator | Free Payment QR | Qrivora",
+    description: "Create a UPI payment QR code with a UPI ID, payee name and optional amount. Download and test it with Qrivora before sharing.",
+    heading: "Free UPI QR code generator",
+    intro: "Create a UPI QR code to share a payment address with compatible UPI apps. Enter the UPI ID and optional payee details, then scan-test the code before displaying it.",
+    sections: [
+      { heading: "What a UPI QR code contains", paragraphs: ["A UPI QR code can encode a payment address, payee name, optional amount and payment note. When someone scans it with a compatible UPI app, the app can use those details to prepare a payment. The QR code itself does not transfer money or confirm that a payment has succeeded."] },
+      { heading: "Create and check your UPI payment QR", paragraphs: ["Enter the UPI ID carefully and add the payee name or amount only when appropriate. Download the QR image, scan it with a compatible payment app and check the displayed recipient and amount before sharing or printing it.", "If you are collecting payments for a business, test the final printed size and keep the code somewhere customers can scan it without obstruction."] },
+      { heading: "Use payment QR codes safely", paragraphs: ["Never enter or share your UPI PIN to receive money. Verify the recipient details in your payment app before approving a transaction. Qrivora creates the QR image but does not process payments, hold funds or verify that a UPI ID belongs to a particular person or business."] }
+    ],
+    links: [["Create another QR type", "/create-qr"], ["QR code guide", "/qr-code-guide"], ["Business QR code ideas", "/business-social-qr-code"]]
   },
   {
     path: "/business-social-qr-code",
