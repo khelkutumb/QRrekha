@@ -30,6 +30,7 @@ export default function HostedProfileCreator() {
   const [displayName, setDisplayName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
+  const [headline, setHeadline] = useState("");
   const [bio, setBio] = useState("");
   const [links, setLinks] = useState<SocialLink[]>([]);
   const [nextId, setNextId] = useState(1);
@@ -88,6 +89,7 @@ export default function HostedProfileCreator() {
       const created = await createHostedProfile({
         slug: slug.trim().toLowerCase(),
         displayName: displayName.trim(),
+        headline: headline.trim(),
         bio: bio.trim(),
         links: parseLinkLines(lines),
       });
@@ -149,6 +151,9 @@ export default function HostedProfileCreator() {
                     <input required value={slug} onChange={e=>{setSlugEdited(true);setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,"").replace(/--+/g,"-").slice(0,30));}} className="min-w-0 flex-1 px-3 py-3.5 text-sm font-semibold outline-none" placeholder="rohit-sharma"/>
                   </div>
                   <span className="mt-2 block text-xs font-normal text-slate-500">We’ll suggest this from your name. You can change it.</span>
+                </label>
+                <label className="block text-sm font-semibold">Short headline <span className="font-normal text-slate-400">· optional</span>
+                  <input maxLength={120} value={headline} onChange={e=>setHeadline(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal outline-none focus:border-slate-900" placeholder="Designer · Creator · Student"/>
                 </label>
                 <label className="block text-sm font-semibold">A little about you <span className="font-normal text-slate-400">· optional</span>
                   <textarea rows={2} maxLength={300} value={bio} onChange={e=>setBio(e.target.value)} className="mt-2 w-full resize-y rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal outline-none focus:border-slate-900" placeholder="Creator, student, business owner…"/>
@@ -229,7 +234,8 @@ export default function HostedProfileCreator() {
           <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
             <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-slate-200 text-xl font-bold text-slate-500">{displayName.trim().slice(0,1).toUpperCase() || "Y"}</div>
             <h3 className="mt-3 text-center text-xl font-bold">{displayName.trim() || "Your name"}</h3>
-            {bio && <p className="mt-1 text-center text-xs leading-5 text-slate-500">{bio}</p>}
+            {headline && <p className="mt-1 text-center text-xs font-medium text-slate-500">{headline}</p>}
+            {bio && <p className="mt-2 text-center text-xs leading-5 text-slate-500">{bio}</p>}
             <div className="mt-4 space-y-2">
               {(filledLinks.length ? filledLinks : [{id:0,label:"Your social link",url:""}]).map(link=><div key={link.id} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-center text-xs font-semibold text-slate-600">{link.label || "Social link"} <span className="opacity-40">↗</span></div>)}
             </div>
