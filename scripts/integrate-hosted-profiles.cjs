@@ -87,6 +87,36 @@ fs.writeFileSync(
   ].join("\n")
 );
 fs.writeFileSync(
+  publicDir + "/_headers",
+  [
+    "/*",
+    "  X-Content-Type-Options: nosniff",
+    "  X-Frame-Options: DENY",
+    "  Referrer-Policy: strict-origin-when-cross-origin",
+    "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+    "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
+    "",
+    "/account",
+    "  Cache-Control: no-store",
+    "/account/*",
+    "  Cache-Control: no-store",
+    "/hosted",
+    "  Cache-Control: no-store",
+    "/edit-profile",
+    "  Cache-Control: no-store",
+    "/login",
+    "  Cache-Control: no-store",
+    "/signup",
+    "  Cache-Control: no-store",
+    "/forgot-password",
+    "  Cache-Control: no-store",
+    "/reset-password",
+    "  Cache-Control: no-store",
+    "",
+  ].join("\\n")
+);
+
+fs.writeFileSync(
   publicDir + "/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
