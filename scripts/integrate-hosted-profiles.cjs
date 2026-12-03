@@ -144,7 +144,10 @@ function QrivoraRoot() {
   const path = window.location.pathname;
   if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup") || new URLSearchParams(window.location.search).has("code")) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
-  if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /></>;\n  const accountProfileMatch = path.match(/^\\/u\\/([a-z0-9_-]+)\\/?$/);\n  if (accountProfileMatch) return <><AccountMenu /><PublicAccountProfile username={accountProfileMatch[1]} /><SiteFooter /></>;\n  if (path === "/profile-settings" || path === "/profile-settings/") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
+  if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /></>;
+  const accountProfileMatch = path.match(/^\/u\/([a-z0-9_-]+)\/?$/);
+  if (accountProfileMatch) return <><AccountMenu /><PublicAccountProfile username={accountProfileMatch[1]} /><SiteFooter /></>;
+  if (path === "/profile-settings" || path === "/profile-settings/") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report"} /><SiteFooter /></>;
   if (path === "/admin" || path === "/admin/") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
