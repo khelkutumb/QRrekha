@@ -53,7 +53,7 @@ if (!source.includes("HostedProfileCreator")) {
     if (!el || el.closest("[data-qrivora-controls='true']")) return false;
     const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
-    const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label) || ["create your qrivora", "build your profile", "make it easy to find you"].includes(label.replace(/[^a-z0-9 ]/g, "").trim());
+    const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label) || ["create your qrivora", "build your profile", "make it easy to find you"].some(phrase => label.includes(phrase));
     const createAction = /create|make|build|generate|start/.test(label);
     const legacyCreatorPath = /\/(create-social-qr|social-qr-creator|social-profile-creator)(\/|$)/.test(href);
     return (socialProfile && createAction) || legacyCreatorPath;
@@ -213,6 +213,27 @@ if (!source.includes("HostedProfileCreator")) {
         target.removeAttribute("data-qrivora-desktop-hidden");
       }
     });
+    if (desktop) {
+      const controls = document.querySelector("[data-qrivora-controls='true']");
+      if (controls) {
+        const box = controls.getBoundingClientRect();
+        document.querySelectorAll(selector).forEach((el) => {
+          if (el.closest("[data-qrivora-controls='true']") || el.hasAttribute("data-qrivora-overlap-hidden")) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0 || rect.width > 300 || rect.height > 80 || rect.top < -10 || rect.top > 120) return;
+          if (rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top) {
+            const target = el.closest("li") || el;
+            target.style.setProperty("display", "none", "important");
+            target.setAttribute("data-qrivora-overlap-hidden", "true");
+          }
+        });
+      }
+    } else {
+      document.querySelectorAll("[data-qrivora-overlap-hidden='true']").forEach((el) => {
+        el.style.removeProperty("display");
+        el.removeAttribute("data-qrivora-overlap-hidden");
+      });
+    }
   };
   cleanHeader();
   window.addEventListener("resize", cleanHeader, { passive: true });
