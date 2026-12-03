@@ -458,7 +458,7 @@ fs.writeFileSync(
     "Disallow: /admin",
     "Sitemap: https://qrivora.pages.dev/sitemap.xml",
     "",
-  ].join("\n")
+  ].join("\\n")
 );
 fs.writeFileSync(
   publicDir + "/_headers",
@@ -492,27 +492,33 @@ fs.writeFileSync(
   ].join("\n")
 );
 
+const publicSeoUrls = [
+  "/",
+  "/create-qr",
+  "/about",
+  "/help",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/disclaimer",
+  "/report",
+];
 fs.writeFileSync(
   publicDir + "/sitemap.xml",
-  '<?xml version="1.0" encoding="UTF-8"?>\n' +
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  '  <url><loc>https://qrivora.pages.dev/</loc></url>\n' +
-  '  <url><loc>https://qrivora.pages.dev/about</loc></url>\n' +
-  '  <url><loc>https://qrivora.pages.dev/help</loc></url>\n' +
-  '  <url><loc>https://qrivora.pages.dev/report</loc></url>\n' +
-  '  <url><loc>https://qrivora.pages.dev/privacy</loc></url>\n' +
-  '  <url><loc>https://qrivora.pages.dev/terms</loc></url>\n' +
-  '</urlset>\n'
+  '<?xml version="1.0" encoding="UTF-8"?>\\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
+  publicSeoUrls.map((route) => '  <url><loc>https://qrivora.pages.dev' + route + '</loc></url>').join('\\n') +
+  '\\n</urlset>\\n'
 );
 
 const htmlPath = "qrivora/index.html";
 if (fs.existsSync(htmlPath)) {
   let html = fs.readFileSync(htmlPath, "utf8");
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrivora — Simple QR Codes & Social Profiles</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Free QR Code Generator & Social QR Profiles | Qrivora</title>");
   const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
   if (!html.includes("family=Plus+Jakarta+Sans")) html = html.replace("</head>", "    " + fontLinks + "\n</head>");
   const headTags = [
-    '<meta name="description" content="Create QR codes without an account or build one shareable Social QR profile for all your links with Qrivora.">',
+    '<meta name="description" content="Create free QR codes online without signing up, or build a shareable Social QR profile that brings all your links together with Qrivora.">',
     '<meta name="theme-color" content="#ffffff">',
     '<meta property="og:title" content="Qrivora — Simple QR Codes & Social Profiles">',
     '<meta property="og:description" content="Create QR codes or share one clean page for all your social links.">',
