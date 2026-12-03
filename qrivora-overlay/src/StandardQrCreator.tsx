@@ -1,47 +1,315 @@
-import { useMemo, useState } from "react";
-import { QRCodeSVG } from "qrcode.react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import QRCodeStyling from "qr-code-styling";
 
-type Kind = "link" | "text" | "email" | "phone" | "wifi";
+type Kind = "link" | "text" | "email" | "phone" | "sms" | "wifi" | "whatsapp" | "contact" | "location" | "event" | "upi";
+type Correction = "L" | "M" | "Q" | "H";
+type DotStyle = "square" | "rounded" | "dots" | "classy" | "classy-rounded" | "extra-rounded";
+
+const modes: { id: Kind; label: string; note: string }[] = [
+  { id: "link", label: "Website", note: "Open a website" },
+  { id: "text", label: "Text", note: "Share a message" },
+  { id: "email", label: "Email", note: "Start an email" },
+  { id: "phone", label: "Call", note: "Dial a number" },
+  { id: "sms", label: "SMS", note: "Send a text message" },
+  { id: "wifi", label: "Wi-Fi", note: "Join a network" },
+  { id: "whatsapp", label: "WhatsApp", note: "Open a chat" },
+  { id: "contact", label: "Contact", note: "Save contact details" },
+  { id: "location", label: "Location", note: "Open a map location" },
+  { id: "event", label: "Event", note: "Add an event" },
+  { id: "upi", label: "UPI payment", note: "Receive a UPI payment" },
+];
+
+const inputClass = "mt-2 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-[15px] font-medium text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10";
+const labelClass = "block min-w-0 text-sm font-bold text-slate-800";
+
+function wifiEscape(value: string) { return value.replace(/([\\;,":])/g, "\\$1"); }
+function vcardEscape(value: string) { return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+function icsEscape(value: string) { return value.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+function toIcsDate(value: string) {
+  if (!value) return "";
+  return value.replace(/[-:]/g, "").replace(/\.\d{3}$/, "");
+}
+function validEmail(value: string) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()); }
+
 export default function StandardQrCreator() {
-  const [kind,setKind]=useState<Kind>("link");
-  const [value,setValue]=useState("");
-  const [emailSubject,setEmailSubject]=useState("");
-  const [wifiPassword,setWifiPassword]=useState("");
-  const [wifiSecurity,setWifiSecurity]=useState("WPA");
-  const [size,setSize]=useState(256);
-  const [level,setLevel]=useState<"L"|"M"|"Q"|"H">("M");
-  const [error,setError]=useState("");
-  const [copied,setCopied]=useState(false);
-  const encoded=useMemo(()=>{
-    const v=value.trim();
-    if(!v)return "";
-    if(kind==="link"){
-      try{const url=new URL(/^[a-z][a-z0-9+.-]*:/i.test(v)?v:"https://"+v);if(!["http:","https:"].includes(url.protocol))return "";return url.href;}catch{return "";}
+  const [kind, setKind] = useState<Kind>("link");
+  const [fields, setFields] = useState<Record<string, string>>({});
+  const [wifiSecurity, setWifiSecurity] = useState("WPA");
+  const [hiddenNetwork, setHiddenNetwork] = useState(false);
+  const [size, setSize] = useState(384);
+  const [level, setLevel] = useState<Correction>("H");
+  const [foreground, setForeground] = useState("#17152f");
+  const [background, setBackground] = useState("#ffffff");
+  const [transparent, setTransparent] = useState(false);
+  const [dotStyle, setDotStyle] = useState<DotStyle>("rounded");
+  const [cornerStyle, setCornerStyle] = useState("extra-rounded");
+  const [cornerDotStyle, setCornerDotStyle] = useState("dot");
+  const [cornerColor, setCornerColor] = useState("#17152f");
+  const [gradient, setGradient] = useState(false);
+  const [gradientEnd, setGradientEnd] = useState("#7765e8");
+  const [margin, setMargin] = useState(12);
+  const [logo, setLogo] = useState("");
+  const [logoScale, setLogoScale] = useState(0.22);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const outputRef = useRef<HTMLDivElement | null>(null);
+  const qrRef = useRef<any>(null);
+
+  const get = (key: string) => fields[key] || "";
+  const set = (key: string, value: string) => setFields(previous => ({ ...previous, [key]: value }));
+
+  const encoded = useMemo(() => {
+    const value = get("value").trim();
+    const phone = get("phone").trim();
+    const query = (items: [string, string][]) => items.filter(item => item[1]).map(item => encodeURIComponent(item[0]) + "=" + encodeURIComponent(item[1])).join("&");
+    switch (kind) {
+      case "link": {
+        if (!value) return "";
+        try {
+          const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(value) ? value : "https://" + value);
+          return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+        } catch { return ""; }
+      }
+      case "text": return value;
+      case "email": return get("email").trim() ? "mailto:" + get("email").trim() + (query([["subject", get("subject")], ["body", get("body")]]) ? "?" + query([["subject", get("subject")], ["body", get("body")]]) : "") : "";
+      case "phone": return phone ? "tel:" + phone.replace(/[^+0-9]/g, "") : "";
+      case "sms": return phone ? "sms:" + phone.replace(/[^+0-9]/g, "") + (get("message") ? "?body=" + encodeURIComponent(get("message")) : "") : "";
+      case "wifi": return get("ssid").trim() ? "WIFI:T:" + wifiSecurity + ";S:" + wifiEscape(get("ssid").trim()) + ";" + (wifiSecurity === "nopass" ? "" : "P:" + wifiEscape(get("password")) + ";") + (hiddenNetwork ? "H:true;" : "") + ";" : "";
+      case "whatsapp": {
+        const digits = phone.replace(/\D/g, "");
+        return digits.length >= 8 ? "https://wa.me/" + digits + (get("message") ? "?text=" + encodeURIComponent(get("message")) : "") : "";
+      }
+      case "contact": {
+        const name = get("name").trim();
+        if (!name) return "";
+        return ["BEGIN:VCARD", "VERSION:3.0", "FN:" + vcardEscape(name), get("organization") ? "ORG:" + vcardEscape(get("organization")) : "", phone ? "TEL;TYPE=CELL:" + vcardEscape(phone) : "", get("email") ? "EMAIL:" + vcardEscape(get("email")) : "", get("website") ? "URL:" + vcardEscape(get("website")) : "", "END:VCARD"].filter(Boolean).join("\n");
+      }
+      case "location": {
+        const lat = Number(get("latitude"));
+        const lng = Number(get("longitude"));
+        return get("latitude").trim() && get("longitude").trim() && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? "https://maps.google.com/?q=" + lat + "," + lng : "";
+      }
+      case "event": {
+        const start = toIcsDate(get("start"));
+        const end = toIcsDate(get("end"));
+        if (!get("eventTitle").trim() || !start || !end) return "";
+        return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Qrivora//QR Event//EN", "BEGIN:VEVENT", "SUMMARY:" + icsEscape(get("eventTitle")), "DTSTART:" + start, "DTEND:" + end, get("eventLocation") ? "LOCATION:" + icsEscape(get("eventLocation")) : "", get("eventNotes") ? "DESCRIPTION:" + icsEscape(get("eventNotes")) : "", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
+      }
+      case "upi": {
+        const upi = get("upiId").trim();
+        if (!upi) return "";
+        return "upi://pay?" + query([["pa", upi], ["pn", get("payeeName").trim()], ["am", get("amount").trim()], ["cu", "INR"], ["tn", get("paymentNote").trim()]]);
+      }
+      default: return "";
     }
-    if(kind==="email")return "mailto:"+v+(emailSubject.trim()?"?subject="+encodeURIComponent(emailSubject.trim()):"");
-    if(kind==="phone")return "tel:"+v.replace(/[^+0-9]/g,"");
-    if(kind==="wifi"){const escapeWifi=(part:string)=>part.replace(/([\\;,:"])/g,"\\$1");return "WIFI:T:"+wifiSecurity+";S:"+escapeWifi(v)+";"+(wifiSecurity==="nopass"?"":"P:"+escapeWifi(wifiPassword)+";")+";";}
-    return v;
-  },[kind,value,emailSubject,wifiPassword,wifiSecurity]);
-  const valid=!!encoded && (kind!=="link" || /^https?:\/\//.test(encoded)) && (kind!=="email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) && (kind!=="phone" || value.replace(/\D/g,"").length>=5) && (kind!=="wifi" || wifiSecurity==="nopass" || wifiPassword.trim().length>0);
-  function downloadSvg(){const svg=document.getElementById("qrivora-standard-qr");if(!svg)return;const xml=new XMLSerializer().serializeToString(svg);const url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="qrivora-qr.svg";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1500);}
-  async function downloadPng(){const svg=document.getElementById("qrivora-standard-qr");if(!svg)return;try{const xml=new XMLSerializer().serializeToString(svg);const blob=new Blob([xml],{type:"image/svg+xml;charset=utf-8"});const url=URL.createObjectURL(blob);const image=new Image();image.onload=()=>{const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=1024;const ctx=canvas.getContext("2d");if(ctx){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,1024,1024);ctx.drawImage(image,0,0,1024,1024);canvas.toBlob(png=>{if(png){const pngUrl=URL.createObjectURL(png);const a=document.createElement("a");a.href=pngUrl;a.download="qrivora-qr.png";a.click();window.setTimeout(()=>URL.revokeObjectURL(pngUrl),1500);}URL.revokeObjectURL(url);},"image/png");}};image.onerror=()=>{URL.revokeObjectURL(url);setError("PNG export failed. Please download the SVG instead.");};image.src=url;}catch{setError("Unable to export this QR code.");}}
-  async function copy(){try{await navigator.clipboard.writeText(encoded);setCopied(true);setTimeout(()=>setCopied(false),1800);}catch{setError("Copy is unavailable in this browser. You can download the QR code instead.");}}
-  const modes:[Kind,string][]=[["link","Website link"],["text","Text"],["email","Email"],["phone","Phone"],["wifi","Wi-Fi"]];
-  const labels:Record<Kind,string>={link:"Website address",text:"Text to encode",email:"Email address",phone:"Phone number",wifi:"Network name (SSID)"};
-  return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12"><div className="mx-auto max-w-5xl">
-    <a href="/" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← Back to Qrivora</a>
-    <header className="mt-7 max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.16em] text-indigo-600">FREE QR GENERATOR</p><h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Create a QR code</h1><p className="mt-3 text-sm leading-6 text-slate-600">Make a QR code for a link, text, email, phone number or Wi-Fi network. No account needed.</p></header>
-    <div className="mt-7 grid gap-5 lg:grid-cols-[1fr_340px]">
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-        <div className="flex flex-wrap gap-2">{modes.map(([id,label])=><button type="button" key={id} onClick={()=>{setKind(id);setValue("");setError("");}} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${kind===id?"border-indigo-600 bg-indigo-600 text-white":"border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}>{label}</button>)}</div>
-        <label className="mt-6 block text-sm font-semibold">{labels[kind]}<textarea rows={kind==="text"?5:2} value={value} onChange={e=>{setValue(e.target.value);setError("");}} placeholder={kind==="link"?"https://example.com":kind==="text"?"Type anything you want to share":kind==="email"?"name@example.com":kind==="phone"?"+91 98765 43210":"My Wi-Fi"} className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"/></label>
-        {kind==="email"&&<label className="mt-4 block text-sm font-semibold">Email subject <span className="font-normal text-slate-400">· optional</span><input value={emailSubject} onChange={e=>setEmailSubject(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal"/></label>}
-        {kind==="wifi"&&<><label className="mt-4 block text-sm font-semibold">Security<select value={wifiSecurity} onChange={e=>setWifiSecurity(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-normal"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></label>{wifiSecurity!=="nopass"&&<label className="mt-4 block text-sm font-semibold">Password<input type="password" autoComplete="new-password" value={wifiPassword} onChange={e=>setWifiPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal"/></label>}</>}
-        <div className="mt-6 grid gap-4 sm:grid-cols-2"><label className="block text-sm font-semibold">QR size<select value={size} onChange={e=>setSize(Number(e.target.value))} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-normal"><option value={192}>Small · 192 px</option><option value={256}>Medium · 256 px</option><option value={384}>Large · 384 px</option><option value={512}>Extra large · 512 px</option></select></label><label className="block text-sm font-semibold">Error correction<select value={level} onChange={e=>setLevel(e.target.value as typeof level)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-normal"><option value="L">Low</option><option value="M">Medium</option><option value="Q">High</option><option value="H">Highest</option></select></label></div>
-        {error&&<p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-      </section>
-      <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-sm sm:p-6"><h2 className="text-base font-bold">Your QR code</h2><p className="mt-1 text-xs text-slate-500">Preview updates as you type</p><div className="mx-auto mt-5 grid min-h-[280px] w-full max-w-[280px] place-items-center rounded-2xl bg-slate-50 p-4">{valid?<div className="w-full"><QRCodeSVG id="qrivora-standard-qr" value={encoded} size={size} level={level} includeMargin/></div>:<div className="px-5 text-sm text-slate-400">Enter valid content to generate your QR code</div>}</div>{valid&&<><p className="mt-4 break-all text-left text-xs text-slate-500">{encoded}</p><div className="mt-4 grid grid-cols-2 gap-2"><button onClick={()=>void copy()} className="rounded-xl border border-slate-300 px-3 py-3 text-sm font-semibold">{copied?"Copied ✓":"Copy content"}</button><button onClick={downloadSvg} className="rounded-xl bg-slate-950 px-3 py-3 text-sm font-semibold text-white">Download SVG</button></div><button onClick={()=>void downloadPng()} className="mt-2 w-full rounded-xl bg-indigo-600 px-3 py-3 text-sm font-semibold text-white">Download PNG</button></>}</aside>
-    </div>
-  </div></main>;
+  }, [kind, fields, wifiSecurity, hiddenNetwork]);
+
+  const valid = useMemo(() => {
+    if (!encoded) return false;
+    if (kind === "email") return validEmail(get("email"));
+    if (kind === "wifi") return wifiSecurity === "nopass" || get("password").length > 0;
+    if (kind === "phone" || kind === "sms" || kind === "whatsapp") return get("phone").replace(/\D/g, "").length >= (kind === "whatsapp" ? 8 : 5);
+    if (kind === "location") return !!encoded;
+    if (kind === "event") {
+      const start = Date.parse(get("start"));
+      const end = Date.parse(get("end"));
+      return Number.isFinite(start) && Number.isFinite(end) && end > start;
+    }
+    if (kind === "upi") return /^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+$/.test(get("upiId").trim()) && (!get("amount") || Number(get("amount")) > 0);
+    return true;
+  }, [encoded, kind, fields, wifiSecurity]);
+
+  useEffect(() => {
+    if (!outputRef.current) return;
+    outputRef.current.innerHTML = "";
+    qrRef.current = null;
+    if (!valid) return;
+    try {
+      const dotsOptions: any = { color: foreground, type: dotStyle };
+      if (gradient) dotsOptions.gradient = { type: "linear", rotation: 0, colorStops: [{ offset: 0, color: foreground }, { offset: 1, color: gradientEnd }] };
+      const qr = new QRCodeStyling({
+        width: size,
+        height: size,
+        type: "svg",
+        shape: "square",
+        data: encoded,
+        margin,
+        qrOptions: { errorCorrectionLevel: level },
+        dotsOptions,
+        cornersSquareOptions: { color: cornerColor || foreground, type: cornerStyle },
+        cornersDotOptions: { color: cornerColor || foreground, type: cornerDotStyle },
+        backgroundOptions: { color: transparent ? "transparent" : background },
+        image: logo || undefined,
+        imageOptions: { hideBackgroundDots: true, imageSize: logoScale, margin: 7, crossOrigin: "anonymous", saveAsBlob: true },
+      });
+      qr.append(outputRef.current);
+      qrRef.current = qr;
+      setError("");
+    } catch {
+      setError("This content is too long or cannot be encoded. Shorten it and try again.");
+    }
+  }, [valid, encoded, size, level, foreground, background, transparent, dotStyle, cornerStyle, cornerDotStyle, cornerColor, gradient, gradientEnd, margin, logo, logoScale]);
+
+  function handleLogo(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) {
+      setError("Choose an image smaller than 2 MB.");
+      event.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setLogo(reader.result);
+        setLevel("H");
+        setError("");
+      }
+    };
+    reader.onerror = () => setError("The logo could not be read. Try another image.");
+    reader.readAsDataURL(file);
+  }
+
+  async function copyContent() {
+    try {
+      await navigator.clipboard.writeText(encoded);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch { setError("Copy is unavailable in this browser. Use a download option instead."); }
+  }
+
+  async function download(extension: "svg" | "png" | "jpeg") {
+    if (!qrRef.current || !valid) return;
+    try { await qrRef.current.download({ name: "qrivora-qr", extension }); }
+    catch { setError("The download failed. Please try SVG format."); }
+  }
+
+  const field = (name: string, label: string, placeholder = "", type = "text") => (
+    <label className={labelClass}>
+      {label}
+      <input type={type} value={get(name)} onChange={event => set(name, event.target.value)} placeholder={placeholder} className={inputClass} />
+    </label>
+  );
+  const area = (name: string, label: string, placeholder = "") => (
+    <label className={labelClass}>
+      {label}
+      <textarea rows={3} value={get(name)} onChange={event => set(name, event.target.value)} placeholder={placeholder} className={inputClass + " resize-y"} />
+    </label>
+  );
+
+  return (
+    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
+      <div className="mx-auto max-w-6xl">
+        <a href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-indigo-600">← Back to Qrivora</a>
+        <header className="mt-7 max-w-3xl">
+          <p className="text-sm font-extrabold uppercase tracking-[.14em] text-indigo-600">Free QR studio</p>
+          <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Create your QR code</h1>
+          <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">Create a QR for almost anything, personalise its look, add your logo and download a print-ready file. No account needed.</p>
+        </header>
+
+        <div className="mt-8 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_370px]">
+          <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-xl font-extrabold tracking-tight">What should your QR open?</h2>
+              <span className="shrink-0 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">11 QR types</span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {modes.map(mode => (
+                <button key={mode.id} type="button" onClick={() => { setKind(mode.id); setError(""); }} className={"min-w-0 rounded-2xl border p-3 text-left transition " + (kind === mode.id ? "border-indigo-600 bg-indigo-50 shadow-sm" : "border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50")}>
+                  <span className={"block text-sm font-extrabold " + (kind === mode.id ? "text-indigo-800" : "text-slate-800")}>{mode.label}</span>
+                  <span className="mt-1 block text-xs leading-5 text-slate-500">{mode.note}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              {kind === "link" && field("value", "Website address", "https://example.com", "url")}
+              {kind === "text" && <div className="sm:col-span-2">{area("value", "Text to share", "Write your message here…")}</div>}
+              {kind === "email" && <>{field("email", "Email address", "hello@example.com", "email")}{field("subject", "Subject (optional)", "Hello") }<div className="sm:col-span-2">{area("body", "Message (optional)", "Write a message…")}</div></>}
+              {kind === "phone" && field("phone", "Phone number", "+91 98765 43210", "tel")}
+              {kind === "sms" && <>{field("phone", "Phone number", "+91 98765 43210", "tel")}<div className="sm:col-span-2">{area("message", "Pre-filled message (optional)", "Type a message…")}</div></>}
+              {kind === "wifi" && <>{field("ssid", "Network name (SSID)", "Your Wi-Fi name")}<label className={labelClass}>Security<select value={wifiSecurity} onChange={event => setWifiSecurity(event.target.value)} className={inputClass}><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></label>{wifiSecurity !== "nopass" && field("password", "Wi-Fi password", "Network password", "password")}<label className="flex items-center gap-3 text-sm font-semibold text-slate-700 sm:col-span-2"><input type="checkbox" checked={hiddenNetwork} onChange={event => setHiddenNetwork(event.target.checked)} className="h-4 w-4 accent-indigo-600" /> This is a hidden network</label></>}
+              {kind === "whatsapp" && <>{field("phone", "WhatsApp number", "Country code + number", "tel")}<div className="sm:col-span-2">{area("message", "Pre-filled message (optional)", "Hi! I found your QR code…")}</div></>}
+              {kind === "contact" && <>{field("name", "Full name", "Name")} {field("phone", "Phone number", "+91 98765 43210", "tel")}{field("email", "Email address", "hello@example.com", "email")}{field("organization", "Company / organisation (optional)", "Company name")}{field("website", "Website (optional)", "https://example.com", "url")}</>}
+              {kind === "location" && <>{field("latitude", "Latitude", "12.9716", "number")}{field("longitude", "Longitude", "77.5946", "number")}<p className="text-xs leading-5 text-slate-500 sm:col-span-2">Enter map coordinates. You can copy them from Google Maps by long-pressing a place or checking its place details.</p></>}
+              {kind === "event" && <>{field("eventTitle", "Event name", "Event title")}{field("eventLocation", "Location (optional)", "Venue or address")}{field("start", "Start date and time", "", "datetime-local")}{field("end", "End date and time", "", "datetime-local")}<div className="sm:col-span-2">{area("eventNotes", "Event details (optional)", "A short description…")}</div></>}
+              {kind === "upi" && <>{field("upiId", "UPI ID", "name@bank", "text")}{field("payeeName", "Payee name (optional)", "Your name or business")}{field("amount", "Amount in ₹ (optional)", "0.00", "number")}<div className="sm:col-span-2">{field("paymentNote", "Payment note (optional)", "Payment for…")}</div><p className="text-xs leading-5 text-slate-500 sm:col-span-2">The QR opens a UPI app with your details. Your customer confirms the payment inside their app.</p></>}
+            </div>
+
+            <div className="mt-8 border-t border-slate-200 pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-xl font-extrabold tracking-tight">Make it yours</h2>
+                <span className="text-xs font-semibold text-slate-500">Custom design · no account</span>
+              </div>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <label className={labelClass}>QR colour
+                  <div className="mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2"><input aria-label="QR foreground colour" type="color" value={foreground} onChange={event => setForeground(event.target.value)} className="h-10 w-12 cursor-pointer border-0 bg-transparent p-0" /><input value={foreground} onChange={event => setForeground(event.target.value)} className="min-w-0 flex-1 border-0 bg-transparent px-2 text-sm font-semibold uppercase outline-none" /></div>
+                </label>
+                <label className={labelClass}>Background colour
+                  <div className="mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2"><input aria-label="QR background colour" type="color" value={background} onChange={event => setBackground(event.target.value)} className="h-10 w-12 cursor-pointer border-0 bg-transparent p-0" /><input value={background} onChange={event => setBackground(event.target.value)} className="min-w-0 flex-1 border-0 bg-transparent px-2 text-sm font-semibold uppercase outline-none" /></div>
+                </label>
+                <label className={labelClass}>QR pattern
+                  <select value={dotStyle} onChange={event => setDotStyle(event.target.value as DotStyle)} className={inputClass}><option value="square">Square</option><option value="rounded">Rounded</option><option value="dots">Dots</option><option value="classy">Classy</option><option value="classy-rounded">Classy rounded</option><option value="extra-rounded">Extra rounded</option></select>
+                </label>
+                <label className={labelClass}>Corner frame
+                  <select value={cornerStyle} onChange={event => setCornerStyle(event.target.value)} className={inputClass}><option value="square">Square</option><option value="rounded">Rounded</option><option value="extra-rounded">Extra rounded</option><option value="dot">Dot</option></select>
+                </label>
+                <label className={labelClass}>Corner centre
+                  <select value={cornerDotStyle} onChange={event => setCornerDotStyle(event.target.value)} className={inputClass}><option value="dot">Dot</option><option value="square">Square</option></select>
+                </label>
+                <label className={labelClass}>Corner colour
+                  <div className="mt-2 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2"><input aria-label="Corner colour" type="color" value={cornerColor} onChange={event => setCornerColor(event.target.value)} className="h-10 w-12 cursor-pointer border-0 bg-transparent p-0" /><input value={cornerColor} onChange={event => setCornerColor(event.target.value)} className="min-w-0 flex-1 border-0 bg-transparent px-2 text-sm font-semibold uppercase outline-none" /></div>
+                </label>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["#17152f", "#5145cd", "#087f5b", "#1769aa", "#b94768", "#111111"].map(color => <button key={color} type="button" title={"Use " + color} onClick={() => { setForeground(color); setCornerColor(color); }} className="h-8 w-8 rounded-full border-2 border-white shadow ring-1 ring-slate-300" style={{ backgroundColor: color }} />)}
+                <button type="button" onClick={() => setGradient(value => !value)} className={"rounded-full border px-3 py-1.5 text-xs font-bold " + (gradient ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600")}> {gradient ? "Gradient on" : "Add gradient"} </button>
+                {gradient && <input aria-label="Gradient end colour" type="color" value={gradientEnd} onChange={event => setGradientEnd(event.target.value)} className="h-9 w-12 rounded-lg border border-slate-200 bg-white p-1" />}
+              </div>
+
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <label className={labelClass}>Resolution <span className="font-semibold text-slate-500">{size} px</span>
+                  <input type="range" min="192" max="768" step="32" value={size} onChange={event => setSize(Number(event.target.value))} className="mt-4 w-full accent-indigo-600" />
+                </label>
+                <label className={labelClass}>Quiet zone <span className="font-semibold text-slate-500">{margin} px</span>
+                  <input type="range" min="0" max="32" step="2" value={margin} onChange={event => setMargin(Number(event.target.value))} className="mt-4 w-full accent-indigo-600" />
+                </label>
+                <label className={labelClass}>Error correction
+                  <select value={level} onChange={event => setLevel(event.target.value as Correction)} className={inputClass}><option value="L">Low · smallest code</option><option value="M">Medium · balanced</option><option value="Q">High · extra protection</option><option value="H">Highest · best with a logo</option></select>
+                </label>
+                <label className="flex items-center gap-3 self-end pb-3 text-sm font-bold text-slate-700"><input type="checkbox" checked={transparent} onChange={event => setTransparent(event.target.checked)} className="h-4 w-4 accent-indigo-600" /> Transparent background</label>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-dashed border-slate-300 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div><p className="text-sm font-extrabold text-slate-800">Add your logo</p><p className="mt-1 text-xs text-slate-500">A centred image with a clear border. Use a simple logo for best scanning.</p></div>
+                  {logo && <button type="button" onClick={() => setLogo("")} className="text-sm font-bold text-rose-600">Remove logo</button>}
+                </div>
+                <input type="file" accept="image/*" onChange={handleLogo} className="mt-3 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:font-bold file:text-indigo-700" />
+                {logo && <label className={"mt-4 " + labelClass}>Logo size <span className="font-semibold text-slate-500">{Math.round(logoScale * 100)}%</span><input type="range" min="0.14" max="0.30" step="0.02" value={logoScale} onChange={event => setLogoScale(Number(event.target.value))} className="mt-3 w-full accent-indigo-600" /></label>}
+              </div>
+              {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700">{error}</p>}
+            </div>
+          </section>
+
+          <aside className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-sm sm:sticky sm:top-6 sm:p-6">
+            <div className="text-left"><p className="text-xs font-extrabold uppercase tracking-[.12em] text-indigo-600">Live preview</p><h2 className="mt-1 text-xl font-extrabold tracking-tight">Your QR code</h2><p className="mt-1 text-sm leading-6 text-slate-500">Updates automatically as you customise it.</p></div>
+            <div className="mx-auto mt-5 grid min-h-[300px] w-full place-items-center overflow-hidden rounded-2xl border border-slate-100 p-3" style={{ backgroundColor: transparent ? "#f4f4f5" : background }}>
+              {valid ? <div ref={outputRef} className="mx-auto flex w-full max-w-[300px] items-center justify-center [&>svg]:h-auto [&>svg]:w-full" /> : <div className="px-5 py-12 text-sm font-semibold leading-6 text-slate-400">Enter the required details to generate your QR code.</div>}
+            </div>
+            <p className="mt-4 break-all rounded-xl bg-slate-50 p-3 text-left text-xs leading-5 text-slate-500">{valid ? encoded : "Your encoded content will appear here."}</p>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button type="button" disabled={!valid} onClick={() => void copyContent()} className="rounded-xl border border-slate-300 px-3 py-3 text-sm font-extrabold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40">{copied ? "Copied ✓" : "Copy content"}</button>
+              <button type="button" disabled={!valid} onClick={() => void download("svg")} className="rounded-xl bg-slate-950 px-3 py-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-40">Download SVG</button>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <button type="button" disabled={!valid} onClick={() => void download("png")} className="rounded-xl bg-indigo-600 px-3 py-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-40">Download PNG</button>
+              <button type="button" disabled={!valid} onClick={() => void download("jpeg")} className="rounded-xl border border-slate-300 px-3 py-3 text-sm font-extrabold text-slate-700 disabled:cursor-not-allowed disabled:opacity-40">Download JPEG</button>
+            </div>
+            <p className="mt-4 text-xs leading-5 text-slate-500">Test your QR with more than one phone before printing or sharing. Very dense codes and large logos may be harder to scan.</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+  );
 }
