@@ -207,7 +207,7 @@ export default function HostedProfileCreator() {
 
           <section className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_8px_30px_rgba(15,23,42,.04)]">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7">
-              <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-indigo-600">02 · Your destinations</p><h2 className="mt-1 text-lg font-bold tracking-tight">Add your links</h2><p className="mt-1 text-xs text-slate-500">Choose platforms, then paste your profile links.</p></div>
+              <div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-indigo-600">02 · Your destinations</p><h2 className="mt-1 whitespace-nowrap break-normal text-lg font-bold tracking-tight [overflow-wrap:normal]">Add your links</h2><p className="mt-1 break-normal text-xs text-slate-500 [overflow-wrap:normal]">Choose the profiles you want to share.</p></div>
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-50 text-sm font-bold text-indigo-700">B</span>
             </div>
             <div className="p-5 sm:p-7">
