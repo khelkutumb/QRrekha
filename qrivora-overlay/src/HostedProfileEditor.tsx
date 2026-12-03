@@ -8,6 +8,7 @@ export default function HostedProfileEditor() {
   const [headline,setHeadline] = useState("");
   const [bio,setBio] = useState("");
   const [links,setLinks] = useState<Array<{label:string;url:string}>>([]);
+  const [isPublished,setIsPublished] = useState(true);
   const [loading,setLoading] = useState(true);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
@@ -20,7 +21,6 @@ export default function HostedProfileEditor() {
         const { data } = await qrivoraSupabase.auth.getUser();
         if (!data.user) { window.location.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
         if (!slug) throw new Error("No profile was selected.");
-        if (!slug) throw new Error("No profile was selected.");
         const profiles = await fetchMyProfiles();
         const profile = profiles.find(item => item.slug === slug);
         if (!profile) throw new Error("This profile was not found in your account.");
@@ -29,6 +29,7 @@ export default function HostedProfileEditor() {
         setHeadline(profile.headline || "");
         setBio(profile.bio || "");
         setLinks(profile.links.map(link => ({ label: link.label, url: link.url })));
+        setIsPublished(profile.is_published);
       } catch (e) { if (active) setError(e instanceof Error ? e.message : "Unable to load profile."); }
       finally { if (active) setLoading(false); }
     }
@@ -40,7 +41,9 @@ export default function HostedProfileEditor() {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
       const lines = links.filter(x=>x.url.trim()).map(x=>`${x.label.trim()} | ${x.url.trim()}`).join("\n");
-      await updateHostedProfile({ slug, displayName, headline, bio, links: parseLinkLines(lines) });
+      const parsedLinks = parseLinkLines(lines);
+      if (!parsedLinks.length) throw new Error("Add at least one social link before saving.");
+      await updateHostedProfile({ slug, displayName, headline, bio, isPublished, links: parsedLinks });
       setMessage("Your profile has been updated.");
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to save changes."); }
     finally { setBusy(false); }
@@ -71,6 +74,10 @@ export default function HostedProfileEditor() {
           </label>
           <label className="block text-sm font-semibold">About you <span className="font-normal text-slate-400">· optional</span>
             <textarea rows={3} maxLength={1000} value={bio} onChange={e=>setBio(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal outline-none focus:border-slate-900"/>
+          </label>
+          <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 text-sm">
+            <input type="checkbox" checked={isPublished} onChange={e=>setIsPublished(e.target.checked)} className="mt-0.5 h-4 w-4 accent-slate-900"/>
+            <span><span className="block font-semibold text-slate-900">Publish this profile</span><span className="mt-1 block text-xs leading-5 text-slate-500">When turned off, visitors can no longer open the public profile. You can publish it again later.</span></span>
           </label>
           <div>
             <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold">Social links</h2><button type="button" onClick={()=>setLinks(current=>[...current,{label:"",url:""}])} disabled={links.length>=12} className="text-xs font-semibold underline underline-offset-4 disabled:opacity-40">+ Add link</button></div>
