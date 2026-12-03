@@ -1,32 +1,34 @@
 # Qrivora
 
-Qrivora combines a person's social profiles into one public landing page and creates one QR code that opens that page.
+Qrivora combines public social profiles into one mobile-friendly landing page and QR code.
 
-## Product behaviour
+## No-login modes
 
-- The downloadable profile builder runs in the browser with no account or login.
-- The standalone HTML file must be hosted at a public HTTPS URL before its QR code can be relied on by other people.
-- Hosted profiles are optional. When the Qrivora Supabase service is provisioned, they use a public URL and a private random edit key instead of passwords or registration.
-- QR images are generated in the browser as PNG or SVG.
+- **Downloadable profile:** build and export a standalone HTML profile in the browser. Host it at a public HTTPS URL, then create a QR code pointing to that URL. The code works only while the destination remains hosted.
+- **Hosted profile (optional):** use a permanent public profile URL and a private random edit key. No email, password, login or registration is required. The separate Supabase backend is optional and still needs to be provisioned before this mode can be enabled.
 
-## Stack
+## Source archive
 
-React, TypeScript, Vite, Tailwind CSS, Cloudflare Pages, and Supabase Postgres/Edge Functions for optional hosted profiles.
+The complete React + TypeScript + Vite + Tailwind source is split into base64 chunks:
+`qrivora-source.part-00` through `qrivora-source.part-13`.
 
-## Import the source package
-
-The project source archive is supplied with the project handoff. Extract its contents so `package.json`, `index.html`, `src/`, `public/` and `supabase/` are at the repository root. Cloudflare Pages is configured to run:
+Extract it and run locally:
 
 ```bash
-npm install --no-audit --no-fund
-npm run build
+cat qrivora-source.part-* | base64 -d | tar -xz
+cd qrivora
+npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-## Infrastructure
+The Cloudflare Pages project extracts the same archive before building the Vite app.
 
+## Dedicated infrastructure
+
+- GitHub: `khelkutumb/Qrivora`
 - Cloudflare Pages: `qrivora.pages.dev`
-- Dedicated repository: `khelkutumb/Qrivora`
-- Supabase: separate Qrivora project pending organization selection
-- R2 is intentionally not provisioned because profile data is small and avatars are external image URLs.
+- Supabase: optional, awaiting organization confirmation
+- R2 is not required for the current design; profile pictures are referenced by URL and profile data is small.
 
-See the source package's `README.md` for development, database migration, security, SEO and pre-launch instructions.
+Read `qrivora/README.md` inside the archive for implementation details, database migration, security model, SEO and launch checklist.
