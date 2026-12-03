@@ -145,13 +145,14 @@ function isQrivoraAdmin(user: { app_metadata?: Record<string, unknown> } | null)
   return user?.app_metadata?.qrivora_role === "admin";
 }
 function hasRecentAuthentication(req: Request, maxAgeSeconds = 300) {
-  const match = (req.headers.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const match = (req.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return false;
   try {
     const payloadPart = match[1].split(".")[1];
     if (!payloadPart) return false;
     const normalized = payloadPart.replace(/-/g, "+").replace(/_/g, "/");
-    const payload = JSON.parse(atob(normalized));
+    const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
+    const payload = JSON.parse(atob(padded));
     const issuedAt = Number(payload.iat);
     const age = Date.now() / 1000 - issuedAt;
     return Number.isFinite(issuedAt) && age >= 0 && age <= maxAgeSeconds;
