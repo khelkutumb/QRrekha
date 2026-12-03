@@ -5,6 +5,7 @@ if (!source.includes("HostedProfileCreator")) {
   const imports = [
     'import HostedProfile from "./HostedProfile";',
     'import HostedProfileCreator from "./HostedProfileCreator";',
+    'import StandardQrCreator from "./StandardQrCreator";',
     'import HostedProfileEditor from "./HostedProfileEditor";',
     'import AuthPage from "./AuthPage";',
     'import AccountDashboard from "./AccountDashboard";',
@@ -211,6 +212,7 @@ function QrivoraRoot() {
   if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report"} /><SiteFooter /></>;
   if (path === "/admin" || path === "/admin/") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
   if (path === "/account" || path === "/account/") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
+  if (path === "/create-qr" || path === "/create-qr/") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
   if (path === "/hosted" || path === "/hosted/") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile" || path === "/edit-profile/") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
   return <><App /><AccountMenu /></>;
