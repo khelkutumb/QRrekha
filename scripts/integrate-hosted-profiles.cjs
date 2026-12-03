@@ -113,12 +113,12 @@ function QrivoraRoot() {
   const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
   if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
-  if (["/about", "/help", "/privacy", "/terms", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "privacy" | "terms" | "report"} /><SiteFooter /></>;
+  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report"} /><SiteFooter /></>;
   if (path === "/admin" || path === "/admin/") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
   if (path === "/account" || path === "/account/") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
   if (path === "/hosted" || path === "/hosted/") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile" || path === "/edit-profile/") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
-  return <><App /><SiteFooter /><AccountMenu /></>;
+  return <><App /><AccountMenu /></>;
 }
 
 `;
