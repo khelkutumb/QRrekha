@@ -25,7 +25,7 @@ function QrivoraRoot() {
   if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
   if (path === "/hosted" || path === "/hosted/") return <HostedProfileCreator />;
   if (path === "/edit-profile" || path === "/edit-profile/") return <HostedProfileEditor />;
-  return <><App /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create hosted profile</a></>;
+  return <><App /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create your social QR</a></>;
 }
 
 `;
