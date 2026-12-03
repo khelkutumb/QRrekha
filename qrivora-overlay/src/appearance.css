@@ -717,3 +717,56 @@ button, a[role="button"], [role="button"] { font-weight:600; }
  .qrivora-feature-title-row h3,.qrivora-feature-title-row h4 { font-size:1.35rem !important; }
  .qrivora-feature-card p { font-size:1rem !important; }
 }
+
+
+/* Mobile-first layout corrections — keep desktop layout unchanged. */
+@media (max-width: 767px) {
+  html, body, #root { width: 100%; max-width: 100%; overflow-x: clip !important; }
+  body { font-size: 15px !important; line-height: 1.55 !important; }
+  main { width: 100% !important; max-width: 100% !important; padding-left: 16px !important; padding-right: 16px !important; }
+  main > div { min-width: 0 !important; max-width: 100% !important; }
+  main h1 { font-size: clamp(1.8rem, 8vw, 2.45rem) !important; line-height: 1.12 !important; }
+  main h2 { font-size: clamp(1.15rem, 5vw, 1.5rem) !important; line-height: 1.2 !important; }
+  main h3 { font-size: 1.05rem !important; }
+  main p { overflow-wrap: anywhere; }
+  main section, main article, main aside, main form { min-width: 0 !important; max-width: 100% !important; }
+  main [class*="grid-cols-"] { grid-template-columns: minmax(0, 1fr) !important; }
+  main [class*="gap-"] { column-gap: .75rem !important; row-gap: .75rem !important; }
+  main [class*="px-"]:not(input):not(textarea) { max-width: 100%; }
+  main [class*="rounded-"][class*="border"] { border-radius: 16px !important; }
+  main section { margin-block: 12px !important; }
+  main section > [class*="p-"], main article { padding: 14px !important; }
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  main textarea, main select {
+    width: 100%; min-width: 0; min-height: 46px; font-size: 16px !important;
+  }
+  main textarea { min-height: 104px; }
+  main button, main a[class*="rounded"] { min-height: 42px; }
+  main button { touch-action: manipulation; }
+  main img, main canvas, main video { max-width: 100%; height: auto; }
+  main pre, main code, main a { overflow-wrap: anywhere; }
+  main table { width: 100%; }
+  main aside { position: static !important; top: auto !important; }
+  main [class*="sticky"] { position: static !important; top: auto !important; }
+  main [class*="min-h-screen"] { min-height: auto !important; }
+  main [class*="w-screen"], main [class*="w-[100vw]"] { width: 100% !important; }
+  main [class*="max-w-"] { max-width: 100% !important; }
+  main [class*="overflow-x-auto"] { max-width: 100%; }
+  main .fixed.inset-x-0.bottom-0 { padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
+  main .fixed.inset-x-0.bottom-0 button { min-height: 48px; }
+  .qrivora-home main { padding-top: 8px !important; padding-bottom: 20px !important; }
+  .qrivora-home main > section { margin-block: 12px !important; }
+  .qrivora-home main h1 { font-size: clamp(2rem, 9vw, 2.8rem) !important; }
+  .qrivora-home [data-qrivora-three-steps] { width: 100% !important; margin: 18px auto !important; padding: 16px !important; }
+  .qrivora-home [data-qrivora-three-steps] > div { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  .qrivora-home [data-qrivora-three-steps] article { padding: 14px !important; }
+  .qrivora-footer { padding-left: 16px !important; padding-right: 16px !important; }
+}
+@media (max-width: 380px) {
+  main { padding-left: 12px !important; padding-right: 12px !important; }
+  main section > [class*="p-"], main article { padding: 12px !important; }
+  main h1 { font-size: 1.85rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
