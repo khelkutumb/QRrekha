@@ -140,6 +140,7 @@ if (!source.includes("HostedProfileCreator")) {
   const removeUnneededHeadings = () => {
     const unwanted = new Set([
       "your links, in one place",
+      "make it easy to find you",
       "simple by design",
       "three easy steps",
       "your next introduction"
@@ -224,6 +225,8 @@ if (!source.includes("HostedProfileCreator")) {
       const edgeCard = darkCards[0];
       if (edgeCard) {
         edgeCard.classList.add("qrivora-edge-card");
+        edgeCard.style.setProperty("width", "100%", "important");
+        edgeCard.style.setProperty("max-width", "none", "important");
         edgeCard.setAttribute("data-qrivora-edge-card", "true");
         for (let parent = edgeCard.parentElement; parent && parent !== readySection; parent = parent.parentElement) {
           parent.style.setProperty("overflow", "visible", "important");
