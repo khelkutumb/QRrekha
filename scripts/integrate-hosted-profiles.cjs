@@ -512,7 +512,8 @@ if (!source.includes("HostedProfileCreator")) {
   window.addEventListener("pageshow", refreshLogo);
 })();
 `;
-  source = source.replace(marker, homepagePolish + footerCleanup + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + logoRefresh + "\nReactDOM.createRoot(");
+  const homepagePolishCode = homepagePolish.split("\\`").join("`");
+  source = source.replace(marker, homepagePolishCode + footerCleanup + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + logoRefresh + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
