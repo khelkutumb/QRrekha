@@ -108,6 +108,65 @@ if (!source.includes("HostedProfileCreator")) {
   new MutationObserver(normalize).observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
+  const homepagePolish = String.raw`
+(function () {
+  if (window.location.pathname !== "/" && window.location.pathname !== "") return;
+  document.body.classList.add("qrivora-home");
+  const normalize = (value) => (value || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
+  const removeUnneededHeadings = () => {
+    const unwanted = new Set(["your links, in one place", "simple by design", "three easy steps", "your next introduction"]);
+    document.querySelectorAll("h1,h2,h3,h4,p").forEach((node) => {
+      if (unwanted.has(normalize(node.textContent))) node.style.setProperty("display", "none", "important");
+    });
+    document.querySelectorAll("a,button,[role=button],[role=link]").forEach((node) => {
+      const label = normalize(node.textContent || node.getAttribute("aria-label"));
+      if (["create your qrivora", "build your profile", "make it easy to find you"].includes(label)) {
+        if (node.tagName === "A") node.setAttribute("href", "/hosted");
+        node.setAttribute("data-qrivora-social-cta", "true");
+      }
+    });
+    const findHeading = [...document.querySelectorAll("h1,h2,h3,h4")].find(node => normalize(node.textContent) === "make it easy to find you");
+    if (findHeading) {
+      const section = findHeading.closest("section") || findHeading.parentElement?.parentElement;
+      if (section) {
+        section.style.setProperty("padding-block", "1.25rem", "important");
+        section.style.setProperty("min-height", "0", "important");
+        section.querySelectorAll("article,[class*=card]").forEach(card => {
+          card.setAttribute("data-qrivora-compact-card", "true");
+          card.style.setProperty("min-height", "0", "important");
+          card.style.setProperty("height", "auto", "important");
+          card.style.setProperty("padding", "1rem", "important");
+        });
+      }
+    }
+    document.querySelectorAll("span,small,p,div").forEach(node => {
+      if (node.children.length > 0 || !/^[1-3]$/.test((node.textContent || "").trim())) return;
+      const rect = node.getBoundingClientRect();
+      if (rect.width <= 52 && rect.height <= 52 && rect.width > 0) node.style.setProperty("display", "none", "important");
+    });
+  };
+  const removeOverlappedDesktopAction = () => {
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
+    const controls = document.querySelector("[data-qrivora-controls='true']");
+    if (!controls) return;
+    const box = controls.getBoundingClientRect();
+    document.querySelectorAll("a,button,[role=button],[role=link]").forEach(node => {
+      if (node.closest("[data-qrivora-controls='true']") || node.hasAttribute("data-qrivora-overlap-hidden")) return;
+      const r = node.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0 || r.width > 280 || r.height > 76 || r.top > 110) return;
+      const overlaps = r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top;
+      if (!overlaps) return;
+      node.setAttribute("data-qrivora-overlap-hidden", "true");
+      node.style.setProperty("display", "none", "important");
+    });
+  };
+  const run = () => { removeUnneededHeadings(); removeOverlappedDesktopAction(); };
+  run();
+  const observer = new MutationObserver(run);
+  observer.observe(document.documentElement, {childList:true,subtree:true});
+  window.addEventListener("resize", removeOverlappedDesktopAction, {passive:true});
+})();
+`;
   const desktopHeaderCleanup = String.raw`
 (function () {
   const labels = new Set(["create a qr", "qr generator", "how it works", "faq"]);
@@ -137,7 +196,7 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
-  source = source.replace(marker, desktopHeaderCleanup + sitePageRouting + socialCreatorRouting + redirectLegacyQrFlow + "\nReactDOM.createRoot(");
+  source = source.replace(marker, homepagePolish + desktopHeaderCleanup + sitePageRouting + socialCreatorRouting + redirectLegacyQrFlow + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
