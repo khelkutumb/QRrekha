@@ -420,6 +420,27 @@ if (!source.includes("HostedProfileCreator")) {
   window.addEventListener("resize", removeOverlappedDesktopAction, {passive:true});
 })();
 `;
+  const footerCleanup = String.raw`
+(function () {
+  if (window.__qrivoraFooterCleanup) return;
+  window.__qrivoraFooterCleanup = true;
+  const removeFooterItems = () => {
+    document.querySelectorAll("footer, [class*=footer], [id*=footer]").forEach((footer) => {
+      footer.querySelectorAll("a, button, [role=link]").forEach((item) => {
+        const label = (item.innerText || item.textContent || item.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim().toLowerCase();
+        if (!["qr generator", "social qr"].includes(label)) return;
+        (item.closest("li") || item).remove();
+      });
+      footer.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,strong").forEach((item) => {
+        const label = (item.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+        if (label === "create" || label === "for businesses") item.remove();
+      });
+    });
+  };
+  removeFooterItems();
+  new MutationObserver(removeFooterItems).observe(document.documentElement, {childList:true,subtree:true});
+})();
+`;
   const desktopHeaderCleanup = String.raw`
 (function () {
   const labels = new Set(["create a qr", "qr generator", "how it works", "faq"]);
@@ -491,7 +512,7 @@ if (!source.includes("HostedProfileCreator")) {
   window.addEventListener("pageshow", refreshLogo);
 })();
 \`;
-  source = source.replace(marker, homepagePolish + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + "\nReactDOM.createRoot(");
+  source = source.replace(marker, homepagePolish + footerCleanup + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
