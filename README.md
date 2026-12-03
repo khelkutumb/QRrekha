@@ -1,34 +1,32 @@
 # Qrivora
 
-Qrivora brings multiple social profiles onto one shareable landing page and creates one QR code that opens that page.
+Qrivora combines a person's social profiles into one public landing page and creates one QR code that opens that page.
 
-## No-login product flow
+## Product behaviour
 
-- Downloadable profile mode runs in the browser. Export the standalone HTML page, host it at a public HTTPS URL, then generate a QR for that URL.
-- Optional hosted profile mode uses a public profile URL and a private edit key. No email, password, registration or Supabase Auth account is required.
-- QR output is generated in the browser in PNG and SVG formats.
+- The downloadable profile builder runs in the browser with no account or login.
+- The standalone HTML file must be hosted at a public HTTPS URL before its QR code can be relied on by other people.
+- Hosted profiles are optional. When the Qrivora Supabase service is provisioned, they use a public URL and a private random edit key instead of passwords or registration.
+- QR images are generated in the browser as PNG or SVG.
 
-## Source package
+## Stack
 
-The complete React + TypeScript + Vite + Tailwind source is included in [qrivora-source.tar.gz](./qrivora-source.tar.gz). Extract it to work with the normal source tree. The Pages build extracts this source bundle before running the Vite build.
+React, TypeScript, Vite, Tailwind CSS, Cloudflare Pages, and Supabase Postgres/Edge Functions for optional hosted profiles.
 
-## Local development
+## Import the source package
+
+The project source archive is supplied with the project handoff. Extract its contents so `package.json`, `index.html`, `src/`, `public/` and `supabase/` are at the repository root. Cloudflare Pages is configured to run:
 
 ```bash
-tar -xzf qrivora-source.tar.gz
-cd qrivora
-npm install
-cp .env.example .env.local
-npm run dev
+npm install --no-audit --no-fund
+npm run build
 ```
-
-Set `VITE_PROFILE_API_URL` after the separate Qrivora Supabase project and `profile-api` function are ready. The browser-only downloadable and QR generator tools work without that backend.
 
 ## Infrastructure
 
-- Cloudflare Pages project: `qrivora`
-- GitHub repository: `khelkutumb/Qrivora`
-- Supabase is optional for downloadable mode and is used only for persistent hosted profiles.
-- No R2 bucket is needed for the current feature set.
+- Cloudflare Pages: `qrivora.pages.dev`
+- Dedicated repository: `khelkutumb/Qrivora`
+- Supabase: separate Qrivora project pending organization selection
+- R2 is intentionally not provisioned because profile data is small and avatars are external image URLs.
 
-See `qrivora/README.md` in the source bundle for the database migration, security model, SEO and pre-launch checklist.
+See the source package's `README.md` for development, database migration, security, SEO and pre-launch instructions.
