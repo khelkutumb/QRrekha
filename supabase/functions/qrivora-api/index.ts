@@ -205,7 +205,6 @@ async function handle(req: Request) {
       (body.coverUrl !== undefined && body.coverUrl !== null && !validHttps(body.coverUrl))) {
       return response({ error: "Please check the profile details and links." }, 400, origin);
     }
-    const editKey = newEditKey();
     const { data: profile, error } = await supabase.from("profiles").insert({
       slug, owner_id: ownerId, display_name: displayName, headline, bio,
       avatar_url: body.avatarUrl ?? null, cover_url: body.coverUrl ?? null,
@@ -216,18 +215,11 @@ async function handle(req: Request) {
       if (error.code === "23505") return response({ error: "That profile URL is already taken." }, 409, origin);
       return response({ error: "Unable to create profile." }, 500, origin);
     }
-    const { error: keyError } = await supabase.from("profile_edit_keys").insert({
-      profile_id: profile.id, key_hash: await sha256(editKey),
-    });
-    if (keyError) {
-      await supabase.from("profiles").delete().eq("id", profile.id);
-      return response({ error: "Unable to secure profile." }, 500, origin);
-    }
     try { await replaceLinks(profile.id, links); } catch {
       await supabase.from("profiles").delete().eq("id", profile.id);
       return response({ error: "Unable to save profile links." }, 500, origin);
     }
-    return response({ profile, links, editKey, warning: "Save this edit key securely. It is shown only once." }, 201, origin);
+    return response({ profile, links }, 201, origin);
   }
   if (action === "update" || action === "delete" || action === "rotate-key") {
     const slug = body.slug;
