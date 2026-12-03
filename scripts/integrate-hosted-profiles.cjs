@@ -8,6 +8,8 @@ if (!source.includes("HostedProfileCreator")) {
     'import HostedProfileEditor from "./HostedProfileEditor";',
     'import AuthPage from "./AuthPage";',
     'import AccountDashboard from "./AccountDashboard";'
+    'import SiteFooter from "./SiteFooter";',
+    'import InfoPage from "./InfoPage";'
   ].join("\n") + "\n";
   const importApp = /import\s+App\s+from\s+["'][^"']+["'];?\s*/;
   if (!importApp.test(source)) throw new Error("Could not find the App import in main.tsx.");
@@ -48,10 +50,11 @@ function QrivoraRoot() {
   const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
   if (profileMatch) return <HostedProfile slug={profileMatch[1]} />;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <AuthPage />;
+  if (["/about", "/help", "/privacy", "/terms", "/report"].includes(path)) return <><InfoPage page={path.slice(1) as "about" | "help" | "privacy" | "terms" | "report"} /><SiteFooter /></>;
   if (path === "/account" || path === "/account/") return <AccountDashboard />;
   if (path === "/hosted" || path === "/hosted/") return <HostedProfileCreator />;
   if (path === "/edit-profile" || path === "/edit-profile/") return <HostedProfileEditor />;
-  return <><App /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create your social QR</a></>;
+  return <><App /><SiteFooter /><a href="/hosted" className="fixed bottom-5 right-5 z-50 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-slate-700">Create your social QR</a></>;
 }
 
 `;
