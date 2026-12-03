@@ -1,4 +1,6 @@
-import { getAccessToken } from "./qrivoraAuth";\n\nconst API_URL = import.meta.env.VITE_QRIVORA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
+import { getAccessToken } from "./qrivoraAuth";
+
+const API_URL = import.meta.env.VITE_QRIVORA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
 
 export type ProfileLink = { id?: string; platform: string; label: string; url: string; position?: number };
 export type PublicProfile = {
@@ -20,7 +22,8 @@ export async function fetchMyProfiles(): Promise<OwnedProfile[]> {
   const response = await fetch(`${API_URL}?mine=1`, { headers });
   return (await parseResponse<{ profiles: OwnedProfile[] }>(response)).profiles;
 }
-\nasync function parseResponse<T>(response: Response): Promise<T> {
+
+async function parseResponse<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error || "The request could not be completed.");
   return body as T;
