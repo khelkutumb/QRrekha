@@ -46,13 +46,17 @@ if (!source.includes("HostedProfileCreator")) {
   const desktopHeaderCleanup = String.raw`
 (function () {
   const labels = new Set(["create a qr", "qr generator", "how it works", "faq"]);
+  const selector = "a, button, [role=link], [role=button]";
   const cleanHeader = () => {
     const desktop = window.matchMedia("(min-width: 768px)").matches;
-    document.querySelectorAll("header a, header button, header [role=link], nav a, nav button, nav [role=link]").forEach((el) => {
+    document.querySelectorAll(selector).forEach((el) => {
       if (el.closest("[data-qrivora-controls='true']")) return;
-      const label = (el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
-      if (!labels.has(label)) return;
+      const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
       const target = el.closest("li") || el;
+      if (!labels.has(label) || target.closest("[data-qrivora-controls='true']")) return;
+      const rect = target.getBoundingClientRect();
+      const isHeaderItem = !!target.closest("header, nav, [role=navigation], [class*=header], [class*=navbar]") || (rect.top >= -10 && rect.top < 180);
+      if (!isHeaderItem) return;
       if (desktop) {
         target.style.setProperty("display", "none", "important");
         target.setAttribute("data-qrivora-desktop-hidden", "true");
