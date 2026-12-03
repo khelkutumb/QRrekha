@@ -376,7 +376,15 @@ if (!source.includes("HostedProfileCreator")) {
     const heading = document.createElement("h2");
     heading.id = "qrivora-steps-title";
     heading.textContent = "How it works";
-    heading.style.cssText = "margin:0 0 28px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:var(--qr-text, inherit)!important;";
+    heading.style.cssText = "margin:0 0 12px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:var(--qr-text, inherit)!important;";
+    const intro = document.createElement("p");
+    intro.textContent = "Add your links, shape your page, and download a QR that takes people exactly where you want.";
+    intro.style.cssText = "max-width:680px;margin:0 auto 20px;text-align:center;font-size:15px;line-height:1.7;color:var(--qr-text-secondary, #46536a)!important;";
+    const cta = document.createElement("a");
+    cta.href = "/hosted";
+    cta.textContent = "Build your profile";
+    cta.setAttribute("aria-label", "Build your profile");
+    cta.style.cssText = "display:flex;width:max-content;max-width:100%;min-height:48px;align-items:center;justify-content:center;margin:0 auto 28px;padding:12px 24px;border-radius:14px;background:var(--qr-accent, #5145cd);color:#fff!important;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;box-sizing:border-box;";
     const grid = document.createElement("div");
     grid.style.cssText = "display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;width:100%!important;";
     const steps = [
@@ -405,7 +413,7 @@ if (!source.includes("HostedProfileCreator")) {
     });
     const responsive = document.createElement("style");
     responsive.textContent = "@media(max-width:900px){[data-qrivora-three-steps]>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:620px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:14px!important}[data-qrivora-three-steps] article{min-height:0!important;padding:18px!important}[data-qrivora-three-steps] article>div:first-child{margin-bottom:14px!important}}";
-    section.append(heading,grid,responsive);
+    section.append(heading,intro,cta,grid,responsive);
     const hero = main.querySelector(":scope > section");
     if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend",section);
     else main.appendChild(section);
