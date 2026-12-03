@@ -102,7 +102,7 @@ if (!source.includes("HostedProfileCreator")) {
   ]);
   const routeFor = (el) => {
     if (!el || el.closest("[data-qrivora-controls='true']")) return null;
-    const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim().toLowerCase();
+        const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
     return routes.get(label) || null;
   };
   const normalize = () => {
