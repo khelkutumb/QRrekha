@@ -218,7 +218,7 @@ export default function StandardQrCreator() {
           <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-extrabold tracking-tight">What should your QR open?</h2>
-              <span className="shrink-0 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">11 QR types</span>
+              <span className="shrink-0 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">{modes.length} QR types</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {modes.map(mode => (
