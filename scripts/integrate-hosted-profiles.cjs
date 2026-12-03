@@ -576,7 +576,7 @@ function QrivoraRoot() {
     const description = "Create a free QR code for a website or supported destination. Customize your design, download the code and scan-test it before sharing.";
     const canonicalUrl = window.location.origin + "/create-qr";
     document.title = title;
-    const setMeta = (attribute, key, value) => {
+    const setMeta = (attribute: "name" | "property", key: string, value: string) => {
       let tag = document.querySelector('meta[' + attribute + '="' + key + '"]');
       if (!tag) {
         tag = document.createElement("meta");
@@ -591,14 +591,14 @@ function QrivoraRoot() {
     setMeta("property", "og:url", canonicalUrl);
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
-    let canonical = document.querySelector('link[rel="canonical"]');
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-    let structuredData = document.getElementById("qrivora-create-qr-structured-data");
+    let structuredData = document.getElementById("qrivora-create-qr-structured-data") as HTMLScriptElement | null;
     if (!structuredData) {
       structuredData = document.createElement("script");
       structuredData.id = "qrivora-create-qr-structured-data";
