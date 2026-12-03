@@ -75,6 +75,39 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
+  const sitePageRouting = String.raw`
+(function () {
+  const routes = new Map([
+    ["about", "/about"],
+    ["contact", "/contact"],
+    ["privacy", "/privacy"],
+    ["terms", "/terms"],
+    ["disclaimer", "/disclaimer"]
+  ]);
+  const routeFor = (el) => {
+    if (!el || el.closest("[data-qrivora-controls='true']")) return null;
+    const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim().toLowerCase();
+    return routes.get(label) || null;
+  };
+  const normalize = () => {
+    document.querySelectorAll("a[href]").forEach((link) => {
+      const route = routeFor(link);
+      if (route) link.setAttribute("href", route);
+    });
+  };
+  document.addEventListener("click", (event) => {
+    const origin = event.target instanceof Element ? event.target : null;
+    const control = origin && origin.closest("a, button, [role=link], [role=button]");
+    const route = routeFor(control);
+    if (!route) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(route);
+  }, true);
+  normalize();
+  new MutationObserver(normalize).observe(document.documentElement, { childList: true, subtree: true });
+})();
+`;
   const desktopHeaderCleanup = String.raw`
 (function () {
   const labels = new Set(["create a qr", "qr generator", "how it works", "faq"]);
@@ -104,7 +137,7 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
-  source = source.replace(marker, desktopHeaderCleanup + socialCreatorRouting + redirectLegacyQrFlow + "\nReactDOM.createRoot(");
+  source = source.replace(marker, desktopHeaderCleanup + sitePageRouting + socialCreatorRouting + redirectLegacyQrFlow + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
