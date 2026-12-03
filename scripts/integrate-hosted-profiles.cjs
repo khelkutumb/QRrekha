@@ -51,7 +51,7 @@ if (!source.includes("HostedProfileCreator")) {
   const canonicalPath = "/hosted";
   const isSocialCreator = (el) => {
     if (!el || el.closest("[data-qrivora-controls='true']")) return false;
-    const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
     const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label) || ["create your qrivora", "build your profile", "make it easy to find you"].includes(label.replace(/[^a-z0-9 ]/g, "").trim());
     const createAction = /create|make|build|generate|start/.test(label);
