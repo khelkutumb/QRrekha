@@ -21,7 +21,7 @@ export default function AccountMenu() {
     let active=true;
     let stored:string|null=null;
     try { stored=localStorage.getItem("qrivora-theme") || localStorage.getItem("theme"); } catch {}
-    const initial=stored==="dark" || (!stored && window.matchMedia?.("(prefers-color-scheme: dark)").matches===true);
+    const initial=stored==="dark";
     applyTheme(initial);
     setDark(initial);
     qrivoraSupabase.auth.getSession().then(({data})=>{if(active){setSignedIn(!!data.session);setIsOwnerAdmin(data.session?.user.email?.toLowerCase()==="khelkutumb@gmail.com");setReady(true);}});
