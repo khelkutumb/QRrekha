@@ -194,6 +194,8 @@ if (!source.includes("HostedProfileCreator")) {
           title.style.setProperty("margin", "0", "important");
         }
       });
+      if (featureHeading) featureHeading.style.setProperty("display", "none", "important");
+      featureSection.style.setProperty("overflow", "visible", "important");
       featureSection.querySelectorAll("span,small,p,div").forEach(node => {
         if (node.children.length > 0) return;
         const number = (node.textContent || "").trim().toLowerCase().replace(/\s+/g, "");
@@ -412,8 +414,8 @@ const htmlPath = "qrivora/index.html";
 if (fs.existsSync(htmlPath)) {
   let html = fs.readFileSync(htmlPath, "utf8");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrivora — Simple QR Codes & Social Profiles</title>");
-  const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">';
-  if (!html.includes("fonts.googleapis.com/css2?family=Inter")) html = html.replace(/<\\/head>/i, "    " + fontLinks + "\\n</head>");
+  const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
+  if (!html.includes("family=Plus+Jakarta+Sans")) html = html.replace(/<\\/head>/i, "    " + fontLinks + "\\n</head>");
   const headTags = [
     '<meta name="description" content="Create QR codes without an account or build one shareable Social QR profile for all your links with Qrivora.">',
     '<meta name="theme-color" content="#ffffff">',
