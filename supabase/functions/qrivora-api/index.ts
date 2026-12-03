@@ -170,6 +170,26 @@ async function handle(req: Request) {
   let body: Record<string, unknown>;
   try { body = JSON.parse(raw); } catch { return response({ error: "Invalid JSON" }, 400, origin); }
   const action = body.action;
+  if (action === "report") {
+    if (!await rateLimit(req, "report", 5, 3600)) {
+      return response({ error: "Report limit reached. Please try again later." }, 429, origin);
+    }
+    const slug = body.slug;
+    const reason = body.reason;
+    const details = cleanText(body.details ?? "", 2000);
+    const allowedReasons = ["spam", "abuse", "impersonation", "malicious-link", "other"];
+    if (!validSlug(slug) || typeof reason !== "string" || !allowedReasons.includes(reason) || details === null) {
+      return response({ error: "Please check the report details." }, 400, origin);
+    }
+    const { data: profile, error: profileError } = await supabase.from("profiles")
+      .select("id").eq("slug", slug).eq("is_published", true).maybeSingle();
+    if (profileError || !profile) return response({ error: "Profile not found." }, 404, origin);
+    const { error: reportError } = await supabase.from("profile_reports").insert({
+      profile_id: profile.id, profile_slug: slug, reason, details,
+    });
+    if (reportError) return response({ error: "Unable to submit the report. Please try again." }, 500, origin);
+    return response({ ok: true }, 201, origin);
+  }
   if (action === "create") {
     const ownerId = await authenticatedUser(req);
     if (!ownerId) return response({ error: "Sign in is required to create a social QR." }, 401, origin);
