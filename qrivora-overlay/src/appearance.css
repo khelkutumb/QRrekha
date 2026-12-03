@@ -791,3 +791,176 @@ button, a[role="button"], [role="button"] { font-weight:600; }
   [data-qrivora-controls="true"] nav a,
   [data-qrivora-controls="true"] nav button { min-height: 44px !important; }
 }
+
+
+/* Qrivora brand rule: monochrome only — white canvas, black ink, no coloured accents. */
+:root {
+  color-scheme: light;
+  --qr-bg: #fff !important;
+  --qr-surface: #fff !important;
+  --qr-surface-raised: #fff !important;
+  --qr-surface-muted: #f5f5f5 !important;
+  --qr-surface-soft: #fafafa !important;
+  --qr-text: #000 !important;
+  --qr-text-secondary: #000 !important;
+  --qr-muted: #333 !important;
+  --qr-border: #d9d9d9 !important;
+  --qr-border-strong: #000 !important;
+  --qr-accent: #000 !important;
+  --qr-accent-soft: #f2f2f2 !important;
+  --qr-accent-strong: #000 !important;
+  --qr-accent-hover: #333 !important;
+  --qr-focus: #000 !important;
+  --qr-success: #000 !important;
+  --qr-danger: #000 !important;
+}
+html:not(.qrivora-dark):not(.dark),
+html:not(.qrivora-dark):not(.dark) body,
+html:not(.qrivora-dark):not(.dark) #root {
+  background: #fff !important;
+  color: #000 !important;
+}
+html.qrivora-dark, html.dark {
+  color-scheme: dark !important;
+  --qr-bg: #000 !important;
+  --qr-surface: #000 !important;
+  --qr-surface-raised: #080808 !important;
+  --qr-surface-muted: #111 !important;
+  --qr-surface-soft: #050505 !important;
+  --qr-text: #fff !important;
+  --qr-text-secondary: #fff !important;
+  --qr-muted: #ddd !important;
+  --qr-border: #444 !important;
+  --qr-border-strong: #fff !important;
+  --qr-accent: #fff !important;
+  --qr-accent-soft: #111 !important;
+  --qr-accent-strong: #fff !important;
+  --qr-accent-hover: #ddd !important;
+  --qr-focus: #fff !important;
+  --qr-success: #fff !important;
+  --qr-danger: #fff !important;
+}
+html.qrivora-dark body, html.qrivora-dark #root, html.qrivora-dark main,
+html.dark body, html.dark #root, html.dark main {
+  background: #000 !important;
+  color: #fff !important;
+}
+/* Replace every Tailwind colour family used by the app with monochrome equivalents. */
+html:not(.qrivora-dark):not(.dark) [class*="text-indigo-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-violet-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-purple-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-blue-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-sky-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-cyan-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-teal-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-emerald-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-green-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-rose-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-red-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-pink-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-amber-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-yellow-"],
+html:not(.qrivora-dark):not(.dark) [class*="text-orange-"] { color: #000 !important; }
+html.qrivora-dark [class*="text-indigo-"], html.dark [class*="text-indigo-"],
+html.qrivora-dark [class*="text-violet-"], html.dark [class*="text-violet-"],
+html.qrivora-dark [class*="text-purple-"], html.dark [class*="text-purple-"],
+html.qrivora-dark [class*="text-blue-"], html.dark [class*="text-blue-"],
+html.qrivora-dark [class*="text-sky-"], html.dark [class*="text-sky-"],
+html.qrivora-dark [class*="text-cyan-"], html.dark [class*="text-cyan-"],
+html.qrivora-dark [class*="text-teal-"], html.dark [class*="text-teal-"],
+html.qrivora-dark [class*="text-emerald-"], html.dark [class*="text-emerald-"],
+html.qrivora-dark [class*="text-green-"], html.dark [class*="text-green-"],
+html.qrivora-dark [class*="text-rose-"], html.dark [class*="text-rose-"],
+html.qrivora-dark [class*="text-red-"], html.dark [class*="text-red-"],
+html.qrivora-dark [class*="text-pink-"], html.dark [class*="text-pink-"],
+html.qrivora-dark [class*="text-amber-"], html.dark [class*="text-amber-"],
+html.qrivora-dark [class*="text-yellow-"], html.dark [class*="text-yellow-"],
+html.qrivora-dark [class*="text-orange-"], html.dark [class*="text-orange-"] { color: #fff !important; }
+
+html:not(.qrivora-dark):not(.dark) [class*="bg-indigo-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-violet-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-purple-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-blue-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-sky-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-cyan-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-teal-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-emerald-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-green-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-rose-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-red-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-pink-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-amber-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-yellow-"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-orange-"] { background-color: #f5f5f5 !important; color: #000 !important; }
+html:not(.qrivora-dark):not(.dark) [class*="bg-indigo-6"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-indigo-7"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-violet-6"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-violet-7"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-blue-6"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-emerald-6"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-green-6"],
+html:not(.qrivora-dark):not(.dark) [class*="bg-red-6"] { background-color: #000 !important; color: #fff !important; }
+html.qrivora-dark [class*="bg-indigo-"], html.dark [class*="bg-indigo-"],
+html.qrivora-dark [class*="bg-violet-"], html.dark [class*="bg-violet-"],
+html.qrivora-dark [class*="bg-purple-"], html.dark [class*="bg-purple-"],
+html.qrivora-dark [class*="bg-blue-"], html.dark [class*="bg-blue-"],
+html.qrivora-dark [class*="bg-sky-"], html.dark [class*="bg-sky-"],
+html.qrivora-dark [class*="bg-cyan-"], html.dark [class*="bg-cyan-"],
+html.qrivora-dark [class*="bg-teal-"], html.dark [class*="bg-teal-"],
+html.qrivora-dark [class*="bg-emerald-"], html.dark [class*="bg-emerald-"],
+html.qrivora-dark [class*="bg-green-"], html.dark [class*="bg-green-"],
+html.qrivora-dark [class*="bg-rose-"], html.dark [class*="bg-rose-"],
+html.qrivora-dark [class*="bg-red-"], html.dark [class*="bg-red-"],
+html.qrivora-dark [class*="bg-pink-"], html.dark [class*="bg-pink-"],
+html.qrivora-dark [class*="bg-amber-"], html.dark [class*="bg-amber-"],
+html.qrivora-dark [class*="bg-yellow-"], html.dark [class*="bg-yellow-"],
+html.qrivora-dark [class*="bg-orange-"], html.dark [class*="bg-orange-"] {
+  background-color: #111 !important; color: #fff !important;
+}
+html.qrivora-dark [class*="bg-indigo-6"], html.dark [class*="bg-indigo-6"],
+html.qrivora-dark [class*="bg-indigo-7"], html.dark [class*="bg-indigo-7"],
+html.qrivora-dark [class*="bg-violet-6"], html.dark [class*="bg-violet-6"],
+html.qrivora-dark [class*="bg-blue-6"], html.dark [class*="bg-blue-6"],
+html.qrivora-dark [class*="bg-emerald-6"], html.dark [class*="bg-emerald-6"],
+html.qrivora-dark [class*="bg-green-6"], html.dark [class*="bg-green-6"],
+html.qrivora-dark [class*="bg-red-6"], html.dark [class*="bg-red-6"] {
+  background-color: #fff !important; color: #000 !important;
+}
+html:not(.qrivora-dark):not(.dark) [class*="border-indigo-"],
+html:not(.qrivora-dark):not(.dark) [class*="border-violet-"],
+html:not(.qrivora-dark):not(.dark) [class*="border-blue-"],
+html:not(.qrivora-dark):not(.dark) [class*="border-emerald-"],
+html:not(.qrivora-dark):not(.dark) [class*="border-green-"],
+html:not(.qrivora-dark):not(.dark) [class*="border-rose-"],
+html:not(.qrivora-dark):not(.dark) [class*="border-red-"],
+html:not(.qrivora-dark):not(.dark) [class*="border-amber-"] { border-color: #000 !important; }
+html.qrivora-dark [class*="border-indigo-"], html.dark [class*="border-indigo-"],
+html.qrivora-dark [class*="border-violet-"], html.dark [class*="border-violet-"],
+html.qrivora-dark [class*="border-blue-"], html.dark [class*="border-blue-"],
+html.qrivora-dark [class*="border-emerald-"], html.dark [class*="border-emerald-"],
+html.qrivora-dark [class*="border-green-"], html.dark [class*="border-green-"],
+html.qrivora-dark [class*="border-rose-"], html.dark [class*="border-rose-"],
+html.qrivora-dark [class*="border-red-"], html.dark [class*="border-red-"],
+html.qrivora-dark [class*="border-amber-"], html.dark [class*="border-amber-"] { border-color: #fff !important; }
+
+html:not(.qrivora-dark):not(.dark) [class*="from-"],
+html:not(.qrivora-dark):not(.dark) [class*="via-"],
+html:not(.qrivora-dark):not(.dark) [class*="to-"] {
+  --tw-gradient-from: #fff !important;
+  --tw-gradient-via: #fff !important;
+  --tw-gradient-to: #fff !important;
+  background-image: none !important;
+}
+html.qrivora-dark [class*="from-"], html.dark [class*="from-"],
+html.qrivora-dark [class*="via-"], html.dark [class*="via-"],
+html.qrivora-dark [class*="to-"], html.dark [class*="to-"] {
+  --tw-gradient-from: #000 !important;
+  --tw-gradient-via: #000 !important;
+  --tw-gradient-to: #000 !important;
+  background-image: none !important;
+}
+:focus-visible { outline-color: #000 !important; }
+html.qrivora-dark :focus-visible, html.dark :focus-visible { outline-color: #fff !important; }
+input, textarea, select { accent-color: #000 !important; }
+html.qrivora-dark input, html.qrivora-dark textarea, html.qrivora-dark select,
+html.dark input, html.dark textarea, html.dark select { accent-color: #fff !important; }
