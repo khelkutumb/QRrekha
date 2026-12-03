@@ -4,6 +4,7 @@ import "./appearance.css";
 
 function applyTheme(dark:boolean) {
   document.documentElement.classList.toggle("qrivora-dark", dark);
+  document.documentElement.classList.toggle("dark", dark);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   try { localStorage.setItem("qrivora-theme", dark ? "dark" : "light"); } catch {}
 }
@@ -31,7 +32,7 @@ export default function AccountMenu() {
     const removeDuplicateThemeControls=()=>{
       document.querySelectorAll<HTMLElement>("button, [role=button], [data-theme-toggle], [data-dark-mode-toggle]").forEach((el)=>{
         if(el.closest("[data-qrivora-controls='true']")) return;
-        const label=((el.getAttribute("aria-label")||"")+" "+(el.getAttribute("title")||"")+" "+(el.getAttribute("data-testid")||"")+" "+(el.className?.toString()||"")).toLowerCase();
+        const label=((el.getAttribute("aria-label")||"")+" "+(el.getAttribute("title")||"")+" "+(el.getAttribute("data-testid")||"")).toLowerCase();
         if(/dark.?mode|light.?mode|theme.?toggle|toggle.?theme|dark.?toggle/.test(label)){
           el.style.setProperty("display","none","important");
           el.setAttribute("aria-hidden","true");
