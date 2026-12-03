@@ -28,6 +28,23 @@ export default function AccountMenu() {
   },[]);
 
   useEffect(()=>{
+    const removeDuplicateThemeControls=()=>{
+      document.querySelectorAll<HTMLElement>("button, [role=button], [data-theme-toggle], [data-dark-mode-toggle]").forEach((el)=>{
+        if(el.closest("[data-qrivora-controls='true']")) return;
+        const label=((el.getAttribute("aria-label")||"")+" "+(el.getAttribute("title")||"")+" "+(el.getAttribute("data-testid")||"")+" "+(el.className?.toString()||"")).toLowerCase();
+        if(/dark.?mode|light.?mode|theme.?toggle|toggle.?theme|dark.?toggle/.test(label)){
+          el.style.setProperty("display","none","important");
+          el.setAttribute("aria-hidden","true");
+        }
+      });
+    };
+    removeDuplicateThemeControls();
+    const observer=new MutationObserver(removeDuplicateThemeControls);
+    observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-label","title","data-testid","class"]});
+    return ()=>observer.disconnect();
+  },[]);
+
+  useEffect(()=>{
     if(!open) return;
     function handlePointer(event:PointerEvent){
       if(event.target instanceof Node && !rootRef.current?.contains(event.target)) setOpen(false);
