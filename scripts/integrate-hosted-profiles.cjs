@@ -491,7 +491,7 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
-  const logoRefresh = String.raw\`
+  const logoRefresh = String.raw`
 (function () {
   if (window.__qrivoraLogoRefresh) return;
   window.__qrivoraLogoRefresh = true;
@@ -511,8 +511,8 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
   window.addEventListener("pageshow", refreshLogo);
 })();
-\`;
-  source = source.replace(marker, homepagePolish + footerCleanup + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + "\nReactDOM.createRoot(");
+`;
+  source = source.replace(marker, homepagePolish + footerCleanup + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + logoRefresh + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
