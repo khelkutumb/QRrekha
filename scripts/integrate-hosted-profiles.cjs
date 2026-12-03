@@ -7,7 +7,7 @@ if (!source.includes("HostedProfileCreator")) {
     'import HostedProfileCreator from "./HostedProfileCreator";',
     'import HostedProfileEditor from "./HostedProfileEditor";',
     'import AuthPage from "./AuthPage";',
-    'import AccountDashboard from "./AccountDashboard";'
+    'import AccountDashboard from "./AccountDashboard";',
     'import SiteFooter from "./SiteFooter";',
     'import InfoPage from "./InfoPage";'
   ].join("\n") + "\n";
