@@ -61,7 +61,7 @@ export default function HostedProfileCreator() {
     anchor.href = url;
     anchor.download = `qrivora-${result.slug}-edit-key.txt`;
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function downloadQr() {
@@ -174,7 +174,7 @@ export default function HostedProfileCreator() {
                     <input value={link.label} onChange={event => updateLink(link.id, "label", event.target.value)} maxLength={60} className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-slate-900" placeholder="Instagram"/>
                   </label>
                   <label className="block text-sm font-medium">Profile or website URL
-                    <input value={link.url} onChange={event => updateLink(link.id, "url", event.target.value)} type="url" inputMode="url" className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-slate-900" placeholder="https://instagram.com/yourname"/>
+                    <input value={link.url} onChange={event => updateLink(link.id, "url", event.target.value)} type="text" inputMode="url" className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal outline-none focus:border-slate-900" placeholder="https://instagram.com/yourname"/>
                   </label>
                 </div>
               </div>)}
@@ -204,13 +204,13 @@ export default function HostedProfileCreator() {
               <div>
                 <label className="text-sm font-semibold">Your public profile link</label>
                 <div className="mt-2 break-all rounded-xl bg-slate-100 px-3 py-3 text-sm">{profileUrl}</div>
-                <button type="button" onClick={() => copyValue(profileUrl, "link")} className="mt-2 text-sm font-semibold underline underline-offset-4">{copied === "link" ? "Copied" : "Copy profile link"}</button>
+                <button type="button" onClick={() => copyValue(profileUrl, "link")} className="mt-2 text-sm font-semibold underline underline-offset-4">{copied === "link" ? "Copied" : copied === "copy-failed" ? "Copy unavailable — select the link above" : "Copy profile link"}</button>
               </div>
               <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
                 <p className="text-sm font-bold text-amber-950">Private edit key</p>
                 <p className="mt-1 text-xs leading-5 text-amber-900">This key is shown once. Anyone with it can edit or delete your profile. Keep it private.</p>
                 <div className="mt-3 max-h-20 overflow-auto break-all rounded-lg bg-white/70 p-3 font-mono text-xs text-amber-950">{result.editKey}</div>
-                <button type="button" onClick={() => copyValue(result.editKey, "key")} className="mt-3 w-full rounded-lg border border-amber-400 px-3 py-2.5 text-sm font-semibold text-amber-950">{copied === "key" ? "Copied" : "Copy edit key"}</button>
+                <button type="button" onClick={() => copyValue(result.editKey, "key")} className="mt-3 w-full rounded-lg border border-amber-400 px-3 py-2.5 text-sm font-semibold text-amber-950">{copied === "key" ? "Copied" : copied === "copy-failed" ? "Copy unavailable — select the key above" : "Copy edit key"}</button>
                 <button type="button" onClick={downloadEditKey} className="mt-2 w-full rounded-lg bg-amber-900 px-3 py-2.5 text-sm font-semibold text-white">Save edit key as a file</button>
               </div>
               <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-slate-900 px-5 py-3.5 text-center text-sm font-semibold text-white transition hover:bg-slate-700">Open my public page ↗</a>
