@@ -251,7 +251,7 @@ if (!source.includes("HostedProfileCreator")) {
     heading.textContent = "How it works";
     heading.style.cssText = "margin:0 0 28px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:inherit;";
     const grid = document.createElement("div");
-    grid.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;";
+    grid.style.cssText = "display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important;width:100%!important;";
     const steps = [
       { number:"01", title:"Add your links", description:"Choose the profiles you want to share", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72'/><path d='M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72'/></svg>" },
       { number:"02", title:"Make it yours", description:"Add your name and a short introduction", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M5 21v-2a7 7 0 0 1 14 0v2'/></svg>" },
@@ -259,7 +259,7 @@ if (!source.includes("HostedProfileCreator")) {
     ];
     steps.forEach(step => {
       const card = document.createElement("article");
-      card.style.cssText = "position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:218px;padding:26px;border:1px solid var(--border, #e8e8e8);border-radius:20px;background:var(--card, #fff);box-shadow:0 8px 28px rgba(0,0,0,.045);";
+      card.style.cssText = "position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-width:0!important;min-height:220px!important;width:100%!important;box-sizing:border-box!important;padding:26px!important;border:1px solid var(--border, #e8e8e8)!important;border-radius:20px!important;background:var(--card, #fff)!important;box-shadow:0 8px 28px rgba(0,0,0,.045)!important;text-align:left!important;";
       const top = document.createElement("div");
       top.style.cssText = "width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;";
       const icon = document.createElement("div");
@@ -272,15 +272,15 @@ if (!source.includes("HostedProfileCreator")) {
       top.append(icon,number);
       const title = document.createElement("h3");
       title.textContent = step.title;
-      title.style.cssText = "margin:0 0 9px;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.025em;color:var(--foreground, #171717);";
+      title.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0 0 10px!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.025em!important;color:var(--foreground, #171717)!important;text-align:left!important;white-space:normal!important;";
       const description = document.createElement("p");
       description.textContent = step.description;
-      description.style.cssText = "margin:0;font-size:14px;line-height:1.65;color:var(--muted-foreground, #6b6b6b);";
+      description.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:1.7!important;font-weight:400!important;color:var(--muted-foreground, #6b6b6b)!important;text-align:left!important;white-space:normal!important;";
       card.append(top,title,description);
       grid.appendChild(card);
     });
     const responsive = document.createElement("style");
-    responsive.textContent = "@media(max-width:760px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:12px!important}[data-qrivora-three-steps] article{min-height:0!important;padding:21px!important}[data-qrivora-three-steps] article>div:first-child{margin-bottom:18px!important}}";
+    responsive.textContent = "@media(max-width:900px){[data-qrivora-three-steps]>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:620px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:14px!important}[data-qrivora-three-steps] article{min-height:0!important;padding:22px!important}[data-qrivora-three-steps] article>div:first-child{margin-bottom:18px!important}}";
     section.append(heading,grid,responsive);
     const hero = main.querySelector(":scope > section");
     if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend",section);
