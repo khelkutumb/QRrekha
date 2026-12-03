@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { submitProfileReport } from "./qrivoraApi";
 
-type Page = "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report";
+type Page = "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "business" | "how-it-works" | "qr-code-guide";
 
 const pageMeta: Record<Page, { title: string; description: string }> = {
   about: { title: "About Qrivora", description: "Create useful QR codes and share one page for all your social links." },
@@ -11,6 +11,9 @@ const pageMeta: Record<Page, { title: string; description: string }> = {
   terms: { title: "Terms of use", description: "Rules for using Qrivora QR codes and public Social QR profiles." },
   disclaimer: { title: "Disclaimer", description: "Important information about QR codes, public profiles and third-party websites." },
   report: { title: "Report a profile", description: "Report a public Qrivora profile that appears abusive, misleading or unsafe." },
+  business: { title: "QR codes for businesses", description: "Practical ways to use QR codes to help customers reach your business online." },
+  "how-it-works": { title: "How it works", description: "Create a Social QR profile, bring your links together and share it with one QR code." },
+  "qr-code-guide": { title: "QR code guide", description: "A straightforward guide to creating, checking and sharing QR codes." },
 };
 
 function PageShell({ page, children }: { page: Page; children: React.ReactNode }) {
@@ -117,6 +120,33 @@ function ReportForm() {
 }
 
 export default function InfoPage({ page }: { page: Page }) {
+  if (page === "business") return <PageShell page={page}>
+    <div className="space-y-5 text-sm leading-7 text-slate-700">
+      <p>Give customers a quick way to reach the pages and information your business wants to share.</p>
+      <div><h2 className="text-base font-bold text-slate-900">Useful places for a QR code</h2><ul className="mt-2 list-disc space-y-2 pl-5"><li>Menus, product pages and service information</li><li>Storefronts, printed materials, packaging and business cards</li><li>Contact details, websites and social profiles</li></ul></div>
+      <div><h2 className="text-base font-bold text-slate-900">Create and check your code</h2><p className="mt-1">Choose the QR format that matches the information you want to share, enter the correct destination, then download your code. Scan it with a phone before printing or distributing it.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Keep destinations up to date</h2><p className="mt-1">Use links your business controls and check them regularly. A QR code only takes people to its encoded destination; it does not guarantee that the destination remains available.</p></div>
+      <a href="/create-qr" className="inline-flex rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white">Create a QR code</a>
+    </div>
+  </PageShell>;
+
+  if (page === "how-it-works") return <PageShell page={page}>
+    <div className="space-y-6 text-sm leading-7 text-slate-700">
+      <p>Bring your social profiles together on one public page and share that page with a single QR code.</p>
+      <ol className="list-decimal space-y-4 pl-5"><li><strong className="text-slate-900">Add your links.</strong> Choose the social profiles and websites you want people to visit.</li><li><strong className="text-slate-900">Make it yours.</strong> Add your display name, profile details and a short introduction.</li><li><strong className="text-slate-900">Download your QR.</strong> Save the QR code as a PNG or SVG file and share it online or in print.</li></ol>
+      <p>Creating and managing a hosted Social QR profile requires an account. A standard QR code can be created without signing in.</p>
+      <a href="/hosted" className="inline-flex rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white">Build your profile</a>
+    </div>
+  </PageShell>;
+
+  if (page === "qr-code-guide") return <PageShell page={page}>
+    <div className="space-y-5 text-sm leading-7 text-slate-700">
+      <ol className="list-decimal space-y-3 pl-5"><li><strong className="text-slate-900">Choose what the QR should open.</strong> Select the QR type that fits your destination or information.</li><li><strong className="text-slate-900">Enter the details carefully.</strong> Check spelling, phone numbers, URLs and any other information before generating the code.</li><li><strong className="text-slate-900">Customize and download.</strong> Adjust the available design options, then save the QR in the format you need.</li><li><strong className="text-slate-900">Test before sharing.</strong> Scan the downloaded image with a phone and confirm that it opens the right destination.</li></ol>
+      <p>For a QR that opens a page containing several social links, use a hosted Social QR profile instead of a single-destination QR.</p>
+      <div className="flex flex-wrap gap-3"><a href="/create-qr" className="inline-flex rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white">Create a QR code</a><a href="/hosted" className="inline-flex rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800">Build a social profile</a></div>
+    </div>
+  </PageShell>;
+
   if (page === "report") return <PageShell page={page}><ReportForm /></PageShell>;
 
   if (page === "about") return <PageShell page={page}>
