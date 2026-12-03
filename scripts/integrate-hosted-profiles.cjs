@@ -478,25 +478,44 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
-  source = source.replace(marker, homepagePolish + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + redirectLegacyQrFlow + "\nReactDOM.createRoot(");
+  source = source.replace(marker, homepagePolish + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + "\nReactDOM.createRoot(");
 
   const root = String.raw`
 function QrivoraRoot() {
-  const path = window.location.pathname;
+  const rawPath = window.location.pathname;
+  const path = rawPath.replace(/\\/+$/, "") || "/";
+  const legacyRoutes = {
+    "/qr-generator": "/create-qr",
+    "/create-qr-code": "/create-qr",
+    "/social-qr-creator": "/hosted",
+    "/create-social-qr": "/hosted",
+    "/social-profile-creator": "/hosted",
+    "/dashboard": "/account",
+    "/my-social-qrs": "/account",
+  };
+  if (legacyRoutes[path]) {
+    window.location.replace(legacyRoutes[path] + window.location.search + window.location.hash);
+    return null;
+  }
+  if (path === "/index.html") {
+    window.location.replace("/" + window.location.search + window.location.hash);
+    return null;
+  }
   if (window.location.hash.includes("type=recovery") || window.location.hash.includes("type=signup") || new URLSearchParams(window.location.search).has("code")) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
-  const profileMatch = path.match(/^\/p\/([a-z0-9-]+)\/?$/);
-  if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /></>;
-  const accountProfileMatch = path.match(/^\/u\/([a-z0-9_-]+)\/?$/);
+  const profileMatch = path.match(/^\\/p\\/([a-z0-9-]+)$/);
+  if (profileMatch) return <><AccountMenu /><HostedProfile slug={profileMatch[1]} /><SiteFooter /></>;
+  const accountProfileMatch = path.match(/^\\/u\\/([a-z0-9_-]+)$/);
   if (accountProfileMatch) return <><AccountMenu /><PublicAccountProfile username={accountProfileMatch[1]} /><SiteFooter /></>;
-  if (path === "/profile-settings" || path === "/profile-settings/") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
+  if (path === "/profile-settings") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report"} /><SiteFooter /></>;
-  if (path === "/admin" || path === "/admin/") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
-  if (path === "/account" || path === "/account/") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
-  if (path === "/create-qr" || path === "/create-qr/") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
-  if (path === "/hosted" || path === "/hosted/") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
-  if (path === "/edit-profile" || path === "/edit-profile/") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
-  return <><App /><AccountMenu /></>;
+  if (path === "/admin") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
+  if (path === "/account") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
+  if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
+  if (path === "/hosted") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
+  if (path === "/edit-profile") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
+  if (path === "/") return <><App /><AccountMenu /><SiteFooter /></>;
+  return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to Qrivora</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
 }
 
 `;
