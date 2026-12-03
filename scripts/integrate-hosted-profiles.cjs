@@ -470,6 +470,27 @@ if (!source.includes("HostedProfileCreator")) {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 `;
+  const logoRefresh = String.raw\`
+(function () {
+  if (window.__qrivoraLogoRefresh) return;
+  window.__qrivoraLogoRefresh = true;
+  const logoUrl = "/qrivora-logo.svg?v=2";
+  const refreshLogo = () => {
+    document.querySelectorAll("header img, nav img, [role='banner'] img").forEach((img) => {
+      const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
+      if (!/logo|qrivora|brand/.test(hint)) return;
+      if (!img.src.includes("/qrivora-logo.svg")) img.src = logoUrl;
+      img.setAttribute("alt", "Qrivora");
+      img.style.setProperty("object-fit", "contain");
+    });
+    document.querySelectorAll("link[rel~='icon'], link[rel='apple-touch-icon']").forEach((link) => { link.href = logoUrl; });
+  };
+  refreshLogo();
+  const observer = new MutationObserver(refreshLogo);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("pageshow", refreshLogo);
+})();
+\`;
   source = source.replace(marker, homepagePolish + desktopHeaderCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + "\nReactDOM.createRoot(");
 
   const root = String.raw`
