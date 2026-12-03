@@ -41,7 +41,7 @@ export async function submitProfileReport(slug: string, reason: string, details:
   );
 }
 export async function createHostedProfile(payload: Record<string, unknown>) {
-  return parseResponse<{ profile: PublicProfile; links: ProfileLink[]; editKey: string; warning: string }>(
+  return parseResponse<{ profile: PublicProfile; links: ProfileLink[] }>(
     await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "create", ...payload }) })
   );
 }
