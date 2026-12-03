@@ -64,8 +64,14 @@ export function parseLinkLines(value: string): ProfileLink[] {
   return value.split("\n").map(x => x.trim()).filter(Boolean).map((line, index) => {
     const [labelRaw, urlRaw] = line.split("|").map(x => x.trim());
     if (!labelRaw || !urlRaw) throw new Error("Use one link per line: Label | https://example.com");
-    const url = new URL(urlRaw);
-    if (url.protocol !== "https:") throw new Error("Every link must start with https://");
+    let url: URL;
+    try { url = new URL(urlRaw); } catch { throw new Error("Enter a valid web address for each social link."); }
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== "https:" || url.username || url.password || !host.includes(".") ||
+      host === "localhost" || host.endsWith(".localhost") ||
+      /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(":")) {
+      throw new Error("Every link must be a public HTTPS address.");
+    }
     return { platform: labelRaw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "link", label: labelRaw.slice(0, 60), url: url.href, position: index };
   });
 }
