@@ -77,7 +77,7 @@ export default function AuthPage() {
   }
 
   const title = mode === "signup" ? "Create your account" : mode === "forgot" ? "Reset your password" : mode === "reset" ? "Choose a new password" : "Welcome back";
-  const subtitle = mode === "signup" ? "Create an account to build and manage your Social QR." : mode === "forgot" ? "Enter your email and we’ll send you a reset link." : mode === "reset" ? "Set a new password for your Qrivora account." : "Log in to manage your Social QR profiles.";
+  const subtitle = mode === "signup" ? "Create an account to manage Social QR profiles from a dashboard. You can also create a guest profile without signing in." : mode === "forgot" ? "Enter your email and we’ll send you a reset link." : mode === "reset" ? "Set a new password for your Qrivora account." : "Log in to manage your account-owned Social QR profiles from your dashboard.";
   return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-14">
     <div className="mx-auto max-w-md">
       <a href="/" className="text-sm font-semibold text-slate-500 transition hover:text-slate-900">← Back to Qrivora</a>
