@@ -777,10 +777,10 @@ if (fs.existsSync(htmlPath)) {
   const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
   if (!html.includes("family=Plus+Jakarta+Sans")) html = html.replace("</head>", "    " + fontLinks + "\n</head>");
   const headTags = [
-    '<meta name="description" content="Create free QR codes online without signing up, or build a shareable Social QR profile that brings all your links together with Qrivora.">',
-    '<meta name="theme-color" content="#ffffff">',
-    '<meta property="og:title" content="Qrivora — Simple QR Codes & Social Profiles">',
-    '<meta property="og:description" content="Create QR codes or share one clean page for all your social links.">',
+    '<meta name="description" content="Create free QR codes for links, contact details, Wi-Fi and UPI, or bring all your social links together with a shareable Social QR profile.">',
+    '<meta name="theme-color" content="#050505">',
+    '<meta property="og:title" content="Qrivora — One QR. Every destination.">',
+    '<meta property="og:description" content="Create a QR code for the things you share every day, or bring all your socials together on one page.">',
     '<meta property="og:type" content="website">',
     '<meta property="og:url" content="https://qrivora.pages.dev/">',
     '<meta property="og:site_name" content="Qrivora">',
