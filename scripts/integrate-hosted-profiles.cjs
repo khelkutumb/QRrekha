@@ -658,6 +658,7 @@ function QrivoraRoot() {
   if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
   if (path === "/hosted") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
+  if (path === "/legacy-home") return <><App /><AccountMenu /></>;
   if (path === "/") return <QrivoraHome />;
   return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to Qrivora</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
 }
