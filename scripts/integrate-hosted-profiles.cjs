@@ -621,6 +621,7 @@ function QrivoraRoot() {
       url: canonicalUrl,
       description
     });
+  }, [path]);
   const legacyRoutes = {
     "/create": "/create-qr",
     "/faq": "/help",
