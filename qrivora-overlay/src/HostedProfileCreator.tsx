@@ -32,6 +32,7 @@ export default function HostedProfileCreator() {
   const [displayName, setDisplayName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
+  const [headline, setHeadline] = useState("");
   const [bio, setBio] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
@@ -101,7 +102,7 @@ export default function HostedProfileCreator() {
     try {
       const lines = filledLinks.map((link,i) => link.label.trim() + " | " + cleanLinks[i]).join("\n");
       const created = await createHostedProfile({
-        slug:slug.trim().toLowerCase(), displayName:displayName.trim(), headline:"", bio:bio.trim(),
+        slug:slug.trim().toLowerCase(), displayName:displayName.trim(), headline:headline.trim(), bio:bio.trim(),
         links:parseLinkLines(lines), avatarUrl,
       });
       if (created.editKey) localStorage.setItem("qrivora:edit-key:" + created.profile.slug, created.editKey);
@@ -183,6 +184,9 @@ export default function HostedProfileCreator() {
                     <input value={slug} onChange={e=>{setSlugEdited(true);setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,"").replace(/--+/g,"-").slice(0,30));}} placeholder="your-name" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm font-semibold outline-none"/>
                   </div>
                   <span className="mt-1.5 block text-xs font-normal text-slate-400">Auto-filled from your name. Change it to customise your public link.</span>
+                </label>
+                <label className="block text-sm font-semibold">Headline <span className="font-normal text-slate-400">· optional</span>
+                  <input maxLength={120} value={headline} onChange={e=>setHeadline(e.target.value)} placeholder="What do you do?" className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"/>
                 </label>
                 <label className="block text-sm font-semibold">Short introduction <span className="font-normal text-slate-400">· optional</span>
                   <textarea rows={3} maxLength={180} value={bio} onChange={e=>setBio(e.target.value)} placeholder="A little about you, your work or what you do…" className="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal leading-6 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"/>
