@@ -52,6 +52,16 @@ export default function HostedProfileEditor() {
     finally { setUploadingAvatar(false); }
   }
 
+  function moveLink(index:number, direction:-1|1) {
+    setLinks(current => {
+      const target = index + direction;
+      if (target < 0 || target >= current.length) return current;
+      const next = [...current];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  }
+
   async function save(event: React.FormEvent) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
@@ -104,7 +114,7 @@ export default function HostedProfileEditor() {
             <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold">Social links</h2><button type="button" onClick={()=>setLinks(current=>[...current,{label:"",url:""}])} disabled={links.length>=12} className="text-xs font-semibold underline underline-offset-4 disabled:opacity-40">+ Add link</button></div>
             <div className="space-y-3">
               {links.map((link,index)=><div key={index} className="rounded-xl border border-slate-200 p-3">
-                <div className="mb-2 flex justify-between"><span className="text-xs font-semibold text-slate-500">Link {index+1}</span><button type="button" onClick={()=>setLinks(current=>current.filter((_,i)=>i!==index))} className="text-xs font-semibold text-slate-400 hover:text-red-600">Remove</button></div>
+                <div className="mb-2 flex items-center justify-between gap-2"><span className="text-xs font-semibold text-slate-500">Link {index+1}</span><div className="flex items-center gap-2"><button type="button" aria-label="Move link up" disabled={index===0} onClick={()=>moveLink(index,-1)} className="rounded-md px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 disabled:opacity-30">↑</button><button type="button" aria-label="Move link down" disabled={index===links.length-1} onClick={()=>moveLink(index,1)} className="rounded-md px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 disabled:opacity-30">↓</button><button type="button" onClick={()=>setLinks(current=>current.filter((_,i)=>i!==index))} className="text-xs font-semibold text-slate-400 hover:text-red-600">Remove</button></div></div>
                 <div className="grid gap-2 sm:grid-cols-[.75fr_1.25fr]">
                   <input aria-label="Platform name" value={link.label} onChange={e=>setLinks(current=>current.map((x,i)=>i===index?{...x,label:e.target.value}:x))} maxLength={60} placeholder="Instagram" className="min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-slate-900"/>
                   <input aria-label="Social profile URL" value={link.url} onChange={e=>setLinks(current=>current.map((x,i)=>i===index?{...x,url:e.target.value}:x))} inputMode="url" placeholder="https://…" className="min-w-0 rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-slate-900"/>
