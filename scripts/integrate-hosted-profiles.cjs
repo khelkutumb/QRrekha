@@ -86,7 +86,6 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   const routes = new Map([
     ["for businesses", "/business-social-qr-code"],
-    ["how it works", "/how-it-works"],
     ["qr code guide", "/qr-code-guide"],
     ["upi qr code", "/upi-qr-code-generator"],
     ["upi qr code generator", "/upi-qr-code-generator"],
@@ -575,7 +574,7 @@ function QrivoraRoot() {
   const path = rawPath.replace(/\/+$/, "") || "/";
   useEffect(() => {
     const seo = path === "/create-qr"
-      ? { title: "Free QR Code Generator | Qrivora", description: "Create a free QR code for a website or supported destination. Customize your design, download the code and scan-test it before sharing." }
+      ? { title: "Free QR Code Generator | Qrivora", description: "Create a standard black-and-white QR code for a website or supported destination, download it and scan-test it before sharing." }
       : path === "/upi-qr-code-generator"
         ? { title: "UPI QR Code Generator | Free Payment QR | Qrivora", description: "Create a UPI payment QR code with a UPI ID, payee name and optional amount. Download and test it with Qrivora before sharing." }
         : null;
@@ -651,7 +650,7 @@ function QrivoraRoot() {
   if (path === "/profile-settings") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   if (path === "/business-social-qr-code") return <><AccountMenu /><InfoPage page="business" /><SiteFooter /></>;
-  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/how-it-works", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "how-it-works" | "qr-code-guide"} /><SiteFooter /></>;
+  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "how-it-works" | "qr-code-guide"} /><SiteFooter /></>;
   if (path === "/admin") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
   if (path === "/account") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
   if (path === "/upi-qr-code-generator") return <><AccountMenu /><StandardQrCreator initialKind="upi" /><SiteFooter /></>;
@@ -699,6 +698,7 @@ fs.writeFileSync(
     "/social-profile-creator /hosted 301",
     "/dashboard /account 301",
     "/my-social-qrs /account 301",
+    "/how-it-works / 301",
     "/index.html / 301",
     "",
   ].join("\n")
