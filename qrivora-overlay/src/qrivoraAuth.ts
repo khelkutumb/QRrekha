@@ -12,7 +12,12 @@ export const qrivoraSupabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_K
 });
 
 export async function getAccessToken(): Promise<string | null> {
-  const { data, error } = await qrivoraSupabase.auth.getSession();
-  if (error) return null;
-  return data.session?.access_token ?? null;
+  try {
+    const { data, error } = await qrivoraSupabase.auth.getSession();
+    if (error) return null;
+    return data.session?.access_token ?? null;
+  } catch {
+    // A blocked browser storage API must not prevent guest Social QR creation.
+    return null;
+  }
 }
