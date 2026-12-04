@@ -15,7 +15,7 @@ const pages = [
     sections: [
       { heading: "One page for all your social links", paragraphs: ["Share your Instagram, YouTube, WhatsApp, Facebook, LinkedIn and other public links from one profile page. Instead of asking people to search for each account, give them one destination that is easy to open from a phone.", "You can update the links on an account-owned hosted profile when your public accounts change. The published profile is visible to anyone with its link or QR code, so only add information you intend to share."] },
       { heading: "Create QR codes for everyday uses", paragraphs: ["Use the standard QR generator for a website, text, contact card, Wi-Fi network, email, phone call, WhatsApp chat, Telegram account, map location, event, UPI payment or social account. Every standard QR is black on white and ready to download."] },
-      { heading: "Choose the option that fits", paragraphs: ["A standard QR code is useful when you want to open one destination or share one piece of information. A hosted Social QR profile is useful when you want several social links on one public page. Standard QR creation does not require an account; creating and managing a hosted profile does."] }
+      { heading: "Choose the option that fits", paragraphs: ["A standard QR code is useful when you want to open one destination or share one piece of information. A hosted Social QR profile is useful when you want several social links on one public page. Both can be created without signing in. Guest Social QR profiles use a private edit key; accounts add dashboard management."] }
     ],
     links: [["Create a QR code", "/create-qr"], ["UPI QR code", "/upi-qr-code-generator"], ["Build a social profile", "/hosted"], ["QR code guide", "/qr-code-guide"], ["QR codes for businesses", "/business-social-qr-code"]]
   },
@@ -79,7 +79,7 @@ const pages = [
     heading: "About Qrivora",
     intro: "Qrivora makes it easier to create QR codes and share the public links people need to find you online.",
     sections: [
-      { heading: "Two ways to share", paragraphs: ["The standard QR generator creates codes for websites and other supported information, including contact details, Wi-Fi, WhatsApp, UPI payments and locations. It is available without creating an account.", "A hosted Social QR profile brings several public social links together on one Qrivora page. Account holders can update or delete the profiles they own."] },
+      { heading: "Two ways to share", paragraphs: ["The standard QR generator creates codes for websites and other supported information, including contact details, Wi-Fi, WhatsApp, UPI payments and locations. It is available without creating an account.", "A hosted Social QR profile brings several public social links together on one Qrivora page. Guests manage profiles with a private edit key; account holders can manage profiles from their dashboard."] },
       { heading: "Designed for people and small businesses", paragraphs: ["Individuals, creators, clubs, event organisers and businesses can use a single QR code to connect a printed card, screen or physical location with the right online destination."] },
       { heading: "Share with care", paragraphs: ["Published Social QR profiles are public. Check your profile and every destination before sharing, and only publish information you are comfortable making available to anyone with the link."] }
     ],
@@ -92,10 +92,10 @@ const pages = [
     heading: "Help center",
     intro: "Find answers about creating standard QR codes and managing hosted Social QR profiles.",
     sections: [
-      { heading: "Do I need an account to create a QR code?", paragraphs: ["No. The standard QR generator is available without signing in. An account is required to create and manage a hosted Social QR profile."] },
-      { heading: "How do I create a Social QR profile?", paragraphs: ["Create an account, open the hosted profile creator, add a display name and at least one public HTTPS link, review the page and publish it."] },
+      { heading: "Do I need an account to create a QR code?", paragraphs: ["No. Both standard QR and Social QR creation work without signing in. Guest Social QR profiles use a private edit key; an account adds dashboard management."] },
+      { heading: "How do I create a Social QR profile?", paragraphs: ["Open the hosted profile creator, add a display name and at least one public HTTPS link, review the page and publish it. Save the private edit key shown after publishing, or sign in to manage the profile from your dashboard."] },
       { heading: "Can anyone see my published profile?", paragraphs: ["Yes. Anyone with a published profile link or QR code can view its public details and follow its links. Do not add passwords or private information."] },
-      { heading: "How do I update or remove a profile?", paragraphs: ["Sign in and open your account dashboard to manage profiles you own. You can update profile details and links or delete a profile."] },
+      { heading: "How do I update or remove a profile?", paragraphs: ["Sign in and open your account dashboard to manage account-owned profiles. For a guest profile, use its private edit key. You can update profile details and links or delete a profile."] },
       { heading: "What if a QR code does not scan?", paragraphs: ["Check that the code has not been stretched, cropped or printed too small. Test the original downloaded image and confirm that its destination works when opened directly."] },
       { heading: "How do I report an unsafe profile?", paragraphs: ["Use the Report a profile page or the report link on a public profile. Include the public profile address and choose the reason that best describes the concern."] }
     ],
