@@ -2,12 +2,6 @@ import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { qrivoraSupabase } from "./qrivoraAuth";
 
-const steps = [
-  { number: "01", title: "Choose what to share", body: "Start with a website, contact, Wi-Fi, UPI destination or a Social QR profile." },
-  { number: "02", title: "Make it yours", body: "Add the details people need, then refine the look of your code or profile." },
-  { number: "03", title: "Download and share", body: "Save your QR code, scan-test it, and add it to the places people will find it." },
-];
-
 const styleText = `
 .qrivora-landing {
   --qh-bg: #050505; --qh-panel: #0c0c0c; --qh-panel-2: #111; --qh-text: #f7f7f7;
@@ -320,7 +314,6 @@ export default function QrivoraHome() {
         <a href="/" aria-current="page">Home</a>
         <a href="/create-qr">QR Generator</a>
         <a href="/hosted">Social QR</a>
-        <a href="#how-it-works">How it works</a>
         <a href="/about">About</a>
         <a href="/help">Help</a>
       </nav>
@@ -331,7 +324,7 @@ export default function QrivoraHome() {
       </div>
       {menuOpen && <nav className="qh-mobile-nav" aria-label="Mobile navigation">
         <a href="/">Home</a><a href="/create-qr">QR Generator</a><a href="/hosted">Social QR</a>
-        <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a><a href="/about">About</a><a href="/help">Help center</a>
+<a href="/about">About</a><a href="/help">Help center</a>
       </nav>}
     </header>
 
@@ -372,22 +365,6 @@ export default function QrivoraHome() {
             <div className="qh-qr-inner"><img className="qh-user-qr" src="/qrivora-home-qr.png" alt="Qrivora QR code" /></div>
             <div className="qh-qr-caption">SCAN TO CONNECT</div>
           </div>
-        </div>
-      </section>
-
-      <section className="qh-section qh-shell" id="how-it-works">
-        <div className="qh-section-heading">
-          <span className="qh-kicker">How it works</span>
-          <h2>Create and share in three steps.</h2>
-          <p>Choose what your QR should open, add your details, then download and share it.</p>
-        </div>
-        <div className="qh-steps">
-          {steps.map((step, index) => <article className="qh-step" key={step.number}>
-            <span className="qh-step-number">{step.number}</span>
-            <div className="qh-step-icon" aria-hidden="true">{["↗", "✎", "↓"][index]}</div>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-          </article>)}
         </div>
       </section>
 
