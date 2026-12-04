@@ -4,6 +4,7 @@ import { qrivoraSupabase } from "./qrivoraAuth";
 
 export default function HostedProfileEditor() {
   const slug = new URLSearchParams(window.location.search).get("slug") || "";
+  const [editKey,setEditKey] = useState(()=>localStorage.getItem("qrivora:edit-key:" + slug) || "");
   const [displayName,setDisplayName] = useState("");
   const [headline,setHeadline] = useState("");
   const [bio,setBio] = useState("");
@@ -21,8 +22,8 @@ export default function HostedProfileEditor() {
     async function load() {
       try {
         if (!slug) throw new Error("No profile was selected.");
-        const editKey = localStorage.getItem("qrivora:edit-key:" + slug) || "";
-        const profile = await fetchManageProfile(slug, editKey);
+        const savedKey = localStorage.getItem("qrivora:edit-key:" + slug) || editKey;
+        const profile = await fetchManageProfile(slug, savedKey);
         if (!active) return;
         setDisplayName(profile.display_name);
         setHeadline(profile.headline || "");
@@ -77,7 +78,7 @@ export default function HostedProfileEditor() {
   }
 
   if (loading) return <main className="grid min-h-screen place-items-center bg-slate-50 text-sm text-slate-500">Loading your profile…</main>;
-  if (error && !displayName) return <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-10"><div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-sm"><h1 className="text-xl font-bold text-slate-900">Profile unavailable</h1><p role="alert" className="mt-3 text-sm leading-6 text-slate-600">{error}</p><a href="/account" className="mt-6 inline-flex rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Back to my account</a></div></main>;
+  if (error && !displayName) return <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-10"><div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-sm"><h1 className="text-xl font-bold text-slate-900">Profile unavailable</h1><p role="alert" className="mt-3 text-sm leading-6 text-slate-600">{error}</p>{slug&&<div className="mt-5 text-left"><label className="block text-xs font-semibold text-slate-700">Have your private edit key? Paste it here<input value={editKey} onChange={e=>setEditKey(e.target.value.trim())} autoComplete="off" spellCheck={false} className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-3 font-mono text-xs" placeholder="64-character private edit key"/></label><button type="button" onClick={()=>{localStorage.setItem("qrivora:edit-key:"+slug,editKey);window.location.reload();}} disabled={!/^[a-f0-9]{64}$/.test(editKey)} className="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-40">Unlock profile</button></div>}<a href={`/login?next=${encodeURIComponent(window.location.pathname+window.location.search)}`} className="mt-5 inline-flex text-sm font-semibold text-slate-600 underline">Sign in to manage an account-owned profile</a><a href="/" className="mt-4 block text-xs text-slate-500 underline">Back to Qrivora</a></div></main>;
   return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
     <div className="mx-auto max-w-2xl">
       <a href="/account" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← My account</a>
