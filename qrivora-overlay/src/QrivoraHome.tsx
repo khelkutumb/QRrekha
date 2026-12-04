@@ -406,7 +406,7 @@ export default function QrivoraHome() {
               <div className="qh-mini-line" /><div className="qh-mini-line short" />
               <div className="qh-mini-row" /><div className="qh-mini-row" /><div className="qh-mini-row" />
             </div>
-            <div className="qh-mini-qr"><div className="qh-qr-inner"><img className="qh-user-qr" src="/qrivora-home-qr.png" alt="Qrivora QR code" /></div><div className="qh-qr-caption">SCAN TO OPEN</div></div>
+            <div className="qh-mini-qr"><div className="qh-qr-inner"><QRCodeSVG className="qh-user-qr" value="https://www.atmarekha.in" size={220} level="H" bgColor="#ffffff" fgColor="#111111" marginSize={2} title="QR code for atmarekha.in" /></div><div className="qh-qr-caption">SCAN TO OPEN</div></div>
           </div>
         </div>
         <div className="qh-note-row">
