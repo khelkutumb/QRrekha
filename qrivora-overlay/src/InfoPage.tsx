@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { submitProfileReport } from "./qrivoraApi";
 
-type Page = "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "business" | "how-it-works" | "qr-code-guide";
+type Page = "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "business" | "qr-code-guide";
 
 const pageMeta: Record<Page, { title: string; description: string }> = {
   about: { title: "About", description: "Learn how Qrivora creates simple QR codes and social profile pages, and how to share your links from one scannable destination." },
@@ -12,8 +12,7 @@ const pageMeta: Record<Page, { title: string; description: string }> = {
   disclaimer: { title: "Disclaimer", description: "Important information about QR codes, public profiles and third-party websites." },
   report: { title: "Report a profile", description: "Report a public Qrivora profile for spam, impersonation, abusive content or suspicious links and help keep the community safer." },
   business: { title: "QR codes for businesses", description: "Explore practical ways to use QR codes for business cards, menus, storefronts, product information and customer contact." },
-  "how-it-works": { title: "How it works", description: "See how to create a social profile, add your links, customize your page and share it with one QR code." },
-  "qr-code-guide": { title: "QR code guide", description: "Learn how to create, customize, test and share QR codes, plus tips for printing codes that scan reliably." },
+  "qr-code-guide": { title: "QR code guide", description: "Learn how to create, test and share standard black-and-white QR codes, with practical tips for reliable scanning." },
 };
 
 function PageShell({ page, children }: { page: Page; children: React.ReactNode }) {
@@ -142,27 +141,16 @@ export default function InfoPage({ page }: { page: Page }) {
       <div><h2 className="text-base font-bold text-slate-900">Create and check your code</h2><p className="mt-1">Choose the QR format that matches the information you want to share, enter the correct destination, then download your code. Scan it with a phone before printing or distributing it.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Keep destinations up to date</h2><p className="mt-1">Use links your business controls and check them regularly. A QR code only takes people to its encoded destination; it does not guarantee that the destination remains available.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Ideas for different businesses</h2><p className="mt-1">A café can link to its current menu, opening hours and location. A shop can share product details, care instructions or customer support. A service provider can make booking information, contact details and social profiles easier to find. A creator can use one Social QR page to bring several public channels together.</p></div>
-      <div><h2 className="text-base font-bold text-slate-900">Before printing or displaying a code</h2><p className="mt-1">Use a clear, high-contrast design, leave space around the QR pattern, and choose a size that can be scanned from the expected distance. Test the final downloaded file on more than one phone and check the destination on mobile data as well as Wi-Fi. Replace printed materials if the destination changes.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Before printing or displaying a code</h2><p className="mt-1">Use the standard black-on-white QR image, keep its clear border intact, and choose a size that can be scanned from the expected distance. Test the final downloaded file on more than one phone and check the destination on mobile data as well as Wi-Fi. Replace printed materials if the destination changes.</p></div>
       <a href="/create-qr" className="inline-flex rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white">Create a QR code</a>
-    </div>
-  </PageShell>;
-
-  if (page === "how-it-works") return <PageShell page={page}>
-    <div className="space-y-6 text-sm leading-7 text-slate-700">
-      <p>Bring your social profiles together on one public page and share that page with a single QR code.</p>
-      <ol className="list-decimal space-y-4 pl-5"><li><strong className="text-slate-900">Add your links.</strong> Choose the social profiles and websites you want people to visit.</li><li><strong className="text-slate-900">Make it yours.</strong> Add your display name, profile details and a short introduction.</li><li><strong className="text-slate-900">Download your QR.</strong> Save the QR code as a PNG or SVG file and share it online or in print.</li></ol>
-      <p>Creating and managing a hosted Social QR profile requires an account. A standard QR code can be created without signing in.</p>
-      <div><h2 className="text-base font-bold text-slate-900">Hosted profile or standard QR?</h2><p className="mt-1">Choose a hosted Social QR when you want one public page with several social links that you can manage from your account. Choose the standard QR generator when you only need a code for one destination or a supported piece of information. The right option depends on what you want someone to see after scanning.</p></div>
-      <div><h2 className="text-base font-bold text-slate-900">Review before sharing</h2><p className="mt-1">Open your published profile, follow each link and scan the QR code before adding it to a business card, poster or website. Keep the profile link somewhere safe so you can return to it later. Only publish information you are comfortable making public.</p></div>
-      <a href="/hosted" className="inline-flex rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white">Build your profile</a>
     </div>
   </PageShell>;
 
   if (page === "qr-code-guide") return <PageShell page={page}>
     <div className="space-y-5 text-sm leading-7 text-slate-700">
-      <ol className="list-decimal space-y-3 pl-5"><li><strong className="text-slate-900">Choose what the QR should open.</strong> Select the QR type that fits your destination or information.</li><li><strong className="text-slate-900">Enter the details carefully.</strong> Check spelling, phone numbers, URLs and any other information before generating the code.</li><li><strong className="text-slate-900">Customize and download.</strong> Adjust the available design options, then save the QR in the format you need.</li><li><strong className="text-slate-900">Test before sharing.</strong> Scan the downloaded image with a phone and confirm that it opens the right destination.</li></ol>
+      <ol className="list-decimal space-y-3 pl-5"><li><strong className="text-slate-900">Choose what the QR should open.</strong> Select the QR type that fits your destination or information.</li><li><strong className="text-slate-900">Enter the details carefully.</strong> Check spelling, phone numbers, URLs and any other information before generating the code.</li><li><strong className="text-slate-900">Download the standard QR.</strong> Qrivora creates a black QR on a white background with a clear border. Save the image and test it before sharing.</li><li><strong className="text-slate-900">Test before sharing.</strong> Scan the downloaded image with a phone and confirm that it opens the right destination.</li></ol>
       <p>For a QR that opens a page containing several social links, use a hosted Social QR profile instead of a single-destination QR.</p>
-      <div><h2 className="text-base font-bold text-slate-900">Make your QR code easier to scan</h2><p className="mt-1">Keep strong contrast between the QR pattern and its background. Avoid placing text, logos or decorative elements over the code unless the generator safely accounts for them. Leave a clear border around the pattern, and do not stretch the image after downloading it.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Make your QR code easier to scan</h2><p className="mt-1">Qrivora uses black QR modules on a white background. Keep the clear border intact, avoid stretching or cropping the image, and do not place text or other objects over the code.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Choose the right size and test the final file</h2><p className="mt-1">A code on a small business card needs a different size from one displayed on a shop window. Test the exact file at the distance people will scan it, in the lighting where it will be used. Check that the destination opens quickly and is comfortable to use on a phone.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Keep the destination useful</h2><p className="mt-1">A QR code stores a destination; it does not update itself when a website address changes. Use a destination you control, keep it available, and review printed codes whenever you change your website or profile links.</p></div>
       <div className="flex flex-wrap gap-3"><a href="/create-qr" className="inline-flex rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white">Create a QR code</a><a href="/hosted" className="inline-flex rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800">Build a social profile</a></div>
