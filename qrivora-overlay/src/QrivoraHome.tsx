@@ -433,7 +433,6 @@ export default function QrivoraHome() {
           </nav>
           <nav className="qh-footer-group" aria-label="Learn links">
             <h3>Explore</h3>
-            <a href="/how-it-works">How it works</a>
             <a href="/qr-code-guide">QR code guide</a>
             <a href="/about">About Qrivora</a>
             <a href="/help">Help center</a>
