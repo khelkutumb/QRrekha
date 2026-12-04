@@ -70,7 +70,7 @@ const pages = [
       { heading: "Test the final image", paragraphs: ["Scan the downloaded file on more than one phone. For printed material, test the actual printed size, viewing distance and lighting. Confirm that the destination opens quickly and works on a mobile screen."] },
       { heading: "Keep the destination available", paragraphs: ["A QR code stores the destination or data that was encoded when it was created. If a website address changes, the old code will still point to the old address. Use destinations you control and review printed codes when you update your links."] }
     ],
-    links: [["Create a QR code", "/create-qr"], ["Social QR profiles", "/how-it-works"], ["Business QR ideas", "/business-social-qr-code"]]
+    links: [["Create a QR code", "/create-qr"], ["Social QR profiles", "/hosted"], ["Business QR ideas", "/business-social-qr-code"]]
   },
   {
     path: "/about",
