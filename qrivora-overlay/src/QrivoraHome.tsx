@@ -379,7 +379,7 @@ export default function QrivoraHome() {
             <span className="qh-type-tag">Free · No sign in</span>
             <span className="qh-type-icon" aria-hidden="true">▦</span>
             <h3>QR Code Generator</h3>
-            <p>Make a QR code for a website, text, contact card, Wi-Fi network or UPI payment. Customise it and download.</p>
+            <p>Make a QR code for a website, text, contact card, Wi-Fi network or UPI payment in a clean black-and-white design.</p>
             <span className="qh-type-link">Create a QR code <Arrow /></span>
           </a>
           <a className="qh-type-card" href="/hosted">
