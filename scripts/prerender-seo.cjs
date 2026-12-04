@@ -8,10 +8,10 @@ const baseHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const pages = [
   {
     path: "/",
-    title: "Social Media QR Code & Free QR Generator | Qrivora",
-    description: "Create a free QR code or bring Instagram, YouTube, WhatsApp and other social links together on one shareable Qrivora profile.",
-    heading: "One QR. Every you.",
-    intro: "Bring your public social links together on one clean page, then share that page with a single QR code. Qrivora also includes a standard QR generator for everyday destinations and information.",
+    title: "QR Code Generator & Social QR Profiles | Qrivora",
+    description: "Create free QR codes for websites, contact details, Wi-Fi and UPI, or bring your public social links together on one shareable Qrivora profile.",
+    heading: "One QR. Every destination.",
+    intro: "Create a QR code for the things you share every day — from a website or UPI link to a complete page for all your socials. Simple to make, easy to share.",
     sections: [
       { heading: "One page for all your social links", paragraphs: ["Share your Instagram, YouTube, WhatsApp, Facebook, LinkedIn and other public links from one profile page. Instead of asking people to search for each account, give them one destination that is easy to open from a phone.", "You can update the links on an account-owned hosted profile when your public accounts change. The published profile is visible to anyone with its link or QR code, so only add information you intend to share."] },
       { heading: "Create QR codes for everyday uses", paragraphs: ["Use the standard QR generator for a website, text, contact card, Wi-Fi network, email, phone call, WhatsApp chat, Telegram account, map location, event, UPI payment or social account. Customize the design and download the finished code."] },
