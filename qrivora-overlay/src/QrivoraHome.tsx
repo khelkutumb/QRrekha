@@ -362,7 +362,7 @@ export default function QrivoraHome() {
             </div>
           </div>
           <div className="qh-qr-card">
-            <div className="qh-qr-inner"><img className="qh-user-qr" src="/qrivora-home-qr.png" alt="Qrivora QR code" /></div>
+            <div className="qh-qr-inner"><QRCodeSVG className="qh-user-qr" value="https://www.atmarekha.in" size={220} level="H" bgColor="#ffffff" fgColor="#111111" marginSize={2} title="QR code for atmarekha.in" /></div>
             <div className="qh-qr-caption">SCAN TO CONNECT</div>
           </div>
         </div>
