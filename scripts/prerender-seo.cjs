@@ -14,23 +14,23 @@ const pages = [
     intro: "Create a QR code for the things you share every day — from a website or UPI link to a complete page for all your socials. Simple to make, easy to share.",
     sections: [
       { heading: "One page for all your social links", paragraphs: ["Share your Instagram, YouTube, WhatsApp, Facebook, LinkedIn and other public links from one profile page. Instead of asking people to search for each account, give them one destination that is easy to open from a phone.", "You can update the links on an account-owned hosted profile when your public accounts change. The published profile is visible to anyone with its link or QR code, so only add information you intend to share."] },
-      { heading: "Create QR codes for everyday uses", paragraphs: ["Use the standard QR generator for a website, text, contact card, Wi-Fi network, email, phone call, WhatsApp chat, Telegram account, map location, event, UPI payment or social account. Customize the design and download the finished code."] },
+      { heading: "Create QR codes for everyday uses", paragraphs: ["Use the standard QR generator for a website, text, contact card, Wi-Fi network, email, phone call, WhatsApp chat, Telegram account, map location, event, UPI payment or social account. Every standard QR is black on white and ready to download."] },
       { heading: "Choose the option that fits", paragraphs: ["A standard QR code is useful when you want to open one destination or share one piece of information. A hosted Social QR profile is useful when you want several social links on one public page. Standard QR creation does not require an account; creating and managing a hosted profile does."] }
     ],
-    links: [["Create a QR code", "/create-qr"], ["UPI QR code", "/upi-qr-code-generator"], ["Build a social profile", "/how-it-works"], ["QR code guide", "/qr-code-guide"], ["QR codes for businesses", "/business-social-qr-code"]]
+    links: [["Create a QR code", "/create-qr"], ["UPI QR code", "/upi-qr-code-generator"], ["Build a social profile", "/hosted"], ["QR code guide", "/qr-code-guide"], ["QR codes for businesses", "/business-social-qr-code"]]
   },
   {
     path: "/create-qr",
     title: "Free QR Code Generator | Qrivora",
-    description: "Create a free QR code for a website, UPI payment, contact, Wi-Fi, social profile and more. Customize, download and test it with Qrivora.",
+    description: "Create a free black-and-white QR code for a website, UPI payment, contact, Wi-Fi, social profile and more. Download and test it with Qrivora.",
     heading: "Free QR code generator",
-    intro: "Create a QR code for a website or supported information type, customize its appearance, and download it for digital sharing or print. You can create a standard QR code without signing in.",
+    intro: "Create a standard black-and-white QR code for a website or supported information type. Download it for digital sharing or print without signing in.",
     sections: [
       { heading: "Choose what your QR code opens", paragraphs: ["Qrivora supports QR codes for websites, plain text, custom data, email, phone calls, SMS, Wi-Fi access, WhatsApp chats, Telegram accounts, contact cards, map locations, calendar events, UPI payments, social profiles and app downloads. Choose the type that matches the action you want someone to take after scanning."] },
-      { heading: "Customize the design", paragraphs: ["Adjust the QR pattern, corner styles, foreground and background colors, gradient, margin and optional logo. Keep enough contrast between the code and its background. Decorative choices should never make the QR pattern difficult to recognize."] },
+      { heading: "Standard black-and-white design", paragraphs: ["Every standard QR code uses black modules on a white background with a clear quiet zone. This consistent design keeps the code simple and easy to scan; there are no colour, pattern, gradient or logo settings."] },
       { heading: "Download and test before sharing", paragraphs: ["Download the final QR image and scan that exact file with a phone. Check that the destination or information is correct, then test it at the size and distance where people will use it. A QR code stores the information you entered; it cannot repair a destination link that later changes or stops working."] }
     ],
-    links: [["UPI QR code", "/upi-qr-code-generator"], ["QR code guide", "/qr-code-guide"], ["Business QR code ideas", "/business-social-qr-code"], ["Social QR profiles", "/how-it-works"]]
+    links: [["UPI QR code", "/upi-qr-code-generator"], ["QR code guide", "/qr-code-guide"], ["Business QR code ideas", "/business-social-qr-code"], ["Social QR profiles", "/hosted"]]
   },
   {
     path: "/upi-qr-code-generator",
@@ -56,31 +56,17 @@ const pages = [
       { heading: "Choose a destination customers can use", paragraphs: ["Use a page that works well on mobile and keep the information current. If the code opens a menu or product page, check that the page is public and does not require an unexpected sign-in. If it opens a payment or contact action, verify the details before printing."] },
       { heading: "Print and scan checklist", paragraphs: ["Use strong contrast, leave a clear border around the code and choose a size that matches the scanning distance. Test the final downloaded file on more than one phone and in the lighting where it will be displayed. Recheck printed codes whenever you change the destination."] }
     ],
-    links: [["Create a QR code", "/create-qr"], ["QR code guide", "/qr-code-guide"], ["How Social QR works", "/how-it-works"]]
-  },
-  {
-    path: "/how-it-works",
-    title: "How Social QR Profiles Work | Qrivora",
-    description: "Create a social profile, add your public links, customize your page and share everything with one Qrivora QR code.",
-    heading: "How it works",
-    intro: "A Qrivora Social QR profile brings several public links together on one page. Share the page address or its QR code so people can find the channels you choose to publish.",
-    sections: [
-      { heading: "1. Add your links", paragraphs: ["Create an account, choose a profile name and add the social accounts or websites you want people to visit. Check each destination address carefully and use public links that you control."] },
-      { heading: "2. Make the page yours", paragraphs: ["Add a display name, profile details and an optional photo. Review the page as a visitor would see it. A published Social QR profile is public, so do not include passwords, private account details or information you do not want to share."] },
-      { heading: "3. Share one QR code", paragraphs: ["Publish your profile, open its public page and download the QR code. Scan the downloaded image before printing it or adding it to a website, business card, event display or social post. You can return to your account to update the profile links later."] },
-      { heading: "Social QR or standard QR?", paragraphs: ["Use a Social QR profile when several links should appear on one page. Use the standard QR generator when you want one code to open a website, contact card, Wi-Fi network, UPI payment or another supported destination. Standard QR creation does not require an account."] }
-    ],
-    links: [["Build your profile", "/hosted"], ["Create a standard QR", "/create-qr"], ["Help center", "/help"]]
+    links: [["Create a QR code", "/create-qr"], ["QR code guide", "/qr-code-guide"], ["Create a Social QR", "/hosted"]]
   },
   {
     path: "/qr-code-guide",
     title: "QR Code Guide: Create, Test and Print | Qrivora",
-    description: "Learn how to create, customize, test and share QR codes, with practical tips for reliable scanning on screens and in print.",
+    description: "Learn how to create, test and share standard black-and-white QR codes, with practical tips for reliable scanning on screens and in print.",
     heading: "QR code guide",
     intro: "A QR code works best when it opens the right destination and can be scanned easily in the place where people will use it. Follow these steps before sharing a code.",
     sections: [
       { heading: "Choose the right QR type", paragraphs: ["Decide what should happen after a scan. A website QR opens a page; a contact QR can share details; a Wi-Fi QR can help someone join a network; and a UPI QR can open a supported payment app. Use a Social QR profile when you want to share several public links from one page."] },
-      { heading: "Keep the code easy to scan", paragraphs: ["Use strong contrast between the QR pattern and its background. Leave a clear border around the code, avoid stretching or cropping the image, and do not cover important parts of the pattern with text or decoration. If you add a logo, test the final output rather than assuming it will scan."] },
+      { heading: "Keep the code easy to scan", paragraphs: ["Qrivora uses black QR modules on a white background with a clear quiet zone. Keep that border intact, avoid stretching or cropping the image, and do not cover the pattern with text or other objects."] },
       { heading: "Test the final image", paragraphs: ["Scan the downloaded file on more than one phone. For printed material, test the actual printed size, viewing distance and lighting. Confirm that the destination opens quickly and works on a mobile screen."] },
       { heading: "Keep the destination available", paragraphs: ["A QR code stores the destination or data that was encoded when it was created. If a website address changes, the old code will still point to the old address. Use destinations you control and review printed codes when you update your links."] }
     ],
@@ -97,7 +83,7 @@ const pages = [
       { heading: "Designed for people and small businesses", paragraphs: ["Individuals, creators, clubs, event organisers and businesses can use a single QR code to connect a printed card, screen or physical location with the right online destination."] },
       { heading: "Share with care", paragraphs: ["Published Social QR profiles are public. Check your profile and every destination before sharing, and only publish information you are comfortable making available to anyone with the link."] }
     ],
-    links: [["How it works", "/how-it-works"], ["Create a QR code", "/create-qr"], ["Contact", "/contact"]]
+    links: [["Social QR profiles", "/hosted"], ["Create a QR code", "/create-qr"], ["Contact", "/contact"]]
   },
   {
     path: "/help",
