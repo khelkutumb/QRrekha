@@ -33,7 +33,7 @@ if (!source.includes("HostedProfileCreator")) {
   window.__qrivoraSocialCreatorRouting = true;
   const canonicalPath = "/hosted";
   const isSocialCreator = (el) => {
-    if (!el || el.closest("[data-qrivora-controls='true']")) return false;
+    if (!el || el.closest("[data-qrivora-controls='true']") || el.closest("form")) return false;
     const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
     const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label) || ["create your qrivora", "build your profile", "make it easy to find you"].some(phrase => label.includes(phrase));
@@ -63,7 +63,7 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   const canonicalPath = "/create-qr";
   const isStandardQr = (el) => {
-    if (!el || el.closest("[data-qrivora-controls='true']")) return false;
+    if (!el || el.closest("[data-qrivora-controls='true']") || el.closest("form")) return false;
     const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
     return ["create a qr", "create qr", "create qr code", "qr generator", "generate qr code"].includes(label) ||
@@ -109,7 +109,7 @@ if (!source.includes("HostedProfileCreator")) {
     ["report profile", "/report"]
   ]);
   const routeFor = (el) => {
-    if (!el || el.closest("[data-qrivora-controls='true']")) return null;
+    if (!el || el.closest("[data-qrivora-controls='true']") || el.closest("form")) return null;
         const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
     return routes.get(label) || null;
   };
