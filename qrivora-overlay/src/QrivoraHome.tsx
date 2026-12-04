@@ -75,6 +75,7 @@ const styleText = `
 .qh-social em { margin-left: auto; color: #8c8c8c; font-style: normal; font-size: 16px; }
 .qh-qr-card { position: absolute; z-index: 4; right: 0; bottom: 10%; width: 164px; padding: 13px 13px 12px; border: 1px solid rgba(255,255,255,.27); border-radius: 20px; background: linear-gradient(145deg,#252525,#0b0b0b); box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 1px rgba(255,255,255,.17); transform: rotate(8deg); }
 .qh-qr-inner { display: grid; aspect-ratio: 1; place-items: center; overflow: hidden; border-radius: 10px; background: #fff; padding: 5px; }
+.qh-user-qr { display: block; width: 100%; height: 100%; object-fit: contain; }
 .qh-qr-caption { margin-top: 8px; text-align: center; color: #bcbcbc; font-size: 8px; letter-spacing: .18em; text-transform: uppercase; }
 .qh-section { position: relative; padding: 72px 0; }
 .qh-section-heading { max-width: 760px; margin: 0 auto 30px; text-align: center; }
@@ -251,7 +252,7 @@ function setTheme(dark: boolean) {
 function Brand() {
   return <a className="qh-brand" href="/" aria-label="Qrivora home">
     <img src="/qrivora-logo.svg" alt="" />
-    <span className="qh-brand-word">Qrivora<small>Scan. Connect. Share.</small></span>
+    <span className="qh-brand-word">Qrivora</span>
   </a>;
 }
 
@@ -337,16 +338,16 @@ export default function QrivoraHome() {
     <main>
       <section className="qh-hero qh-shell">
         <div className="qh-hero-copy">
-          <div className="qh-eyebrow"><span className="qh-eyebrow-dot" /> One simple scan. So many ways to connect.</div>
+          <div className="qh-eyebrow"><span className="qh-eyebrow-dot" /> QR codes made simple</div>
           <h1>One QR.<span>Every destination.</span></h1>
-          <p className="qh-lede">Create a QR code for the things you share every day — from a website or UPI link to a complete page for all your socials. Simple to make, easy to share.</p>
+          <p className="qh-lede">Create a QR code for a website, Wi-Fi, contact card or UPI payment. Or bring all your social links together on one page.</p>
           <div className="qh-hero-ctas">
-            <a className="qh-btn qh-btn-primary" href="/create-qr">Create a free QR <Arrow /></a>
-            <a className="qh-btn qh-btn-secondary" href="/hosted">Build a Social QR <Arrow /></a>
+            <a className="qh-btn qh-btn-primary" href="/create-qr">Create a QR code <Arrow /></a>
+            <a className="qh-btn qh-btn-secondary" href="/hosted">Create a Social QR <Arrow /></a>
           </div>
           <div className="qh-trust">
             <div className="qh-trust-icons" aria-hidden="true"><span>Q</span><span>↗</span><span>◎</span><span>+</span></div>
-            <span>Free QR creation · No account needed for standard codes</span>
+            <span>Free QR codes · No sign-up required</span>
           </div>
         </div>
         <div className="qh-preview" aria-label="Illustration of a Social QR profile and QR code">
@@ -356,19 +357,19 @@ export default function QrivoraHome() {
           <div className="qh-float qh-float-scan" aria-hidden="true">▦</div>
           <div className="qh-phone">
             <div className="qh-phone-top"><span className="qh-phone-dots"><i /><i /><i /></span><span>YOUR PROFILE</span></div>
-            <div className="qh-avatar">A</div>
-            <div className="qh-phone-name">Alex Morgan</div>
-            <div className="qh-phone-handle">@alexmorgan</div>
-            <p className="qh-phone-bio">A little space for everything you create, share and love.</p>
+            <div className="qh-avatar">Q</div>
+            <div className="qh-phone-name">Your name</div>
+            <div className="qh-phone-handle">@username</div>
+            <p className="qh-phone-bio">Your links, all in one place.</p>
             <div className="qh-social-list">
               <div className="qh-social"><span className="qh-social-icon">◎</span><b>Instagram</b><em>›</em></div>
               <div className="qh-social"><span className="qh-social-icon">▶</span><b>YouTube</b><em>›</em></div>
               <div className="qh-social"><span className="qh-social-icon">in</span><b>LinkedIn</b><em>›</em></div>
-              <div className="qh-social"><span className="qh-social-icon">●</span><b>Website</b><em>›</em></div>
+              <div className="qh-social"><span className="qh-social-icon">◉</span><b>WhatsApp</b><em>›</em></div>
             </div>
           </div>
           <div className="qh-qr-card">
-            <div className="qh-qr-inner"><QRCodeSVG value="https://qrivora.pages.dev" size={132} bgColor="#ffffff" fgColor="#080808" includeMargin={false} /></div>
+            <div className="qh-qr-inner"><img className="qh-user-qr" src="/qrivora-home-qr.png" alt="Qrivora QR code" /></div>
             <div className="qh-qr-caption">SCAN TO CONNECT</div>
           </div>
         </div>
@@ -377,8 +378,8 @@ export default function QrivoraHome() {
       <section className="qh-section qh-shell" id="how-it-works">
         <div className="qh-section-heading">
           <span className="qh-kicker">How it works</span>
-          <h2>From idea to QR in three steps.</h2>
-          <p>Pick what you want to share, give it the right details, and take your QR wherever people need it.</p>
+          <h2>Create and share in three steps.</h2>
+          <p>Choose what your QR should open, add your details, then download and share it.</p>
         </div>
         <div className="qh-steps">
           {steps.map((step, index) => <article className="qh-step" key={step.number}>
@@ -393,22 +394,22 @@ export default function QrivoraHome() {
       <section className="qh-section qh-shell" id="tools">
         <div className="qh-section-heading">
           <span className="qh-kicker">Explore Qrivora</span>
-          <h2>One toolkit. Two ways to connect.</h2>
-          <p>Use a standard QR for one destination or create a Social QR page when you want to bring several links together.</p>
+          <h2>Choose the QR that fits.</h2>
+          <p>Make a QR for one destination, or create a page for all your social links.</p>
         </div>
         <div className="qh-types">
           <a className="qh-type-card" href="/create-qr">
             <span className="qh-type-tag">Free · No sign in</span>
             <span className="qh-type-icon" aria-hidden="true">▦</span>
             <h3>QR Code Generator</h3>
-            <p>Create QR codes for websites, text, contact cards, Wi-Fi, UPI payments and more. Customise and download your code.</p>
+            <p>Make a QR code for a website, text, contact card, Wi-Fi network or UPI payment. Customise it and download.</p>
             <span className="qh-type-link">Create a QR code <Arrow /></span>
           </a>
           <a className="qh-type-card" href="/hosted">
-            <span className="qh-type-tag">Manage your profile</span>
+            <span className="qh-type-tag">Sign in to manage</span>
             <span className="qh-type-icon" aria-hidden="true">⌘</span>
             <h3>Social QR Profile</h3>
-            <p>Bring your public social links onto one shareable page. Update your profile and links from your Qrivora account.</p>
+            <p>Add your social links to one public page. Update your profile whenever you need.</p>
             <span className="qh-type-link">Build your profile <Arrow /></span>
           </a>
         </div>
@@ -418,8 +419,8 @@ export default function QrivoraHome() {
         <div className="qh-cta">
           <div className="qh-cta-copy">
             <span className="qh-kicker">Ready when you are</span>
-            <h2>Turn a quick scan into a better connection.</h2>
-            <p>Start with a free QR code or build a page that brings your links together.</p>
+            <h2>One QR. Easy to share.</h2>
+            <p>Create a QR code for one link or bring all your socials together.</p>
             <a className="qh-btn qh-btn-primary" href="/create-qr">Start creating <Arrow /></a>
           </div>
           <div className="qh-cta-visual" aria-hidden="true">
@@ -428,7 +429,7 @@ export default function QrivoraHome() {
               <div className="qh-mini-line" /><div className="qh-mini-line short" />
               <div className="qh-mini-row" /><div className="qh-mini-row" /><div className="qh-mini-row" />
             </div>
-            <div className="qh-mini-qr"><div className="qh-qr-inner"><QRCodeSVG value="https://qrivora.pages.dev" size={94} bgColor="#fff" fgColor="#080808" /></div><div className="qh-qr-caption">QRIVORA</div></div>
+            <div className="qh-mini-qr"><div className="qh-qr-inner"><img className="qh-user-qr" src="/qrivora-home-qr.png" alt="Qrivora QR code" /></div><div className="qh-qr-caption">SCAN TO OPEN</div></div>
           </div>
         </div>
         <div className="qh-note-row">
@@ -444,7 +445,7 @@ export default function QrivoraHome() {
         <div className="qh-footer-main">
           <div className="qh-footer-brand">
             <Brand />
-            <p>A simple way to create QR codes and bring your public links together. Make it, test it, share it.</p>
+            <p>Create QR codes for everyday use and share all your social links from one page.</p>
           </div>
           <nav className="qh-footer-group" aria-label="Create links">
             <h3>Create</h3>
