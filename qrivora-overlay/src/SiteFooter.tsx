@@ -19,6 +19,7 @@ const groups = [
       { href: "/terms", label: "Terms" },
       { href: "/disclaimer", label: "Disclaimer" },
       { href: "/report", label: "Report a profile" },
+      { href: "mailto:khelkutumb@gmail.com?subject=Qrivora%20support", label: "Email support" },
     ],
   },
 ];
