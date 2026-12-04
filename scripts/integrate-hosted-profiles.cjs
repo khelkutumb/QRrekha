@@ -374,65 +374,13 @@ if (!source.includes("HostedProfileCreator")) {
       node.style.setProperty("display", "none", "important");
     });
   };
-  const ensureThreeSteps = () => {
-    if (document.querySelector("[data-qrivora-three-steps]")) return;
-    const main = document.querySelector("main") || document.body;
-    const section = document.createElement("section");
-    section.setAttribute("data-qrivora-three-steps", "true");
-    section.setAttribute("aria-labelledby", "qrivora-steps-title");
-    section.style.cssText = "width:min(1120px,calc(100% - 40px));margin:clamp(32px,5vw,56px) auto;padding:0;color:var(--qr-text, inherit);box-sizing:border-box;";
-    const heading = document.createElement("h2");
-    heading.id = "qrivora-steps-title";
-    heading.textContent = "How it works";
-    heading.style.cssText = "margin:0 0 12px;text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:750;letter-spacing:-.04em;color:var(--qr-text, inherit)!important;";
-    const intro = document.createElement("p");
-    intro.textContent = "Add your links, shape your page, and download a QR that takes people exactly where you want.";
-    intro.style.cssText = "max-width:680px;margin:0 auto 20px;text-align:center;font-size:15px;line-height:1.7;color:var(--qr-text-secondary, #46536a)!important;";
-    const cta = document.createElement("a");
-    cta.href = "/hosted";
-    cta.textContent = "Build your profile";
-    cta.setAttribute("aria-label", "Build your profile");
-    cta.style.cssText = "display:flex;width:max-content;max-width:100%;min-height:48px;align-items:center;justify-content:center;margin:0 auto 28px;padding:12px 24px;border-radius:14px;background:var(--qr-accent, #5145cd);color:#fff!important;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;box-sizing:border-box;";
-    const grid = document.createElement("div");
-    grid.style.cssText = "display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;width:100%!important;";
-    const steps = [
-      { number:"01", title:"Add your links", description:"Choose the profiles you want to share", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72'/><path d='M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72'/></svg>" },
-      { number:"02", title:"Make it yours", description:"Add your name and a short introduction", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='8' r='4'/><path d='M5 21v-2a7 7 0 0 1 14 0v2'/></svg>" },
-      { number:"03", title:"Download your QR", description:"Save it as a PNG or SVG file", icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><path d='M14 14h3v3h-3zM20 14v2M14 20h2M20 19v2'/></svg>" }
-    ];
-    steps.forEach(step => {
-      const card = document.createElement("article");
-      card.style.cssText = "position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-width:0!important;min-height:170px!important;width:100%!important;box-sizing:border-box!important;padding:22px!important;border:1px solid var(--qr-border, #e3e8f0)!important;border-radius:20px!important;background:var(--qr-surface, #fff)!important;box-shadow:var(--qr-shadow, 0 8px 28px rgba(0,0,0,.045))!important;text-align:left!important;";
-      const top = document.createElement("div");
-      top.style.cssText = "width:100%;display:flex;align-items:center;justify-content:flex-start;margin-bottom:18px;";
-      const icon = document.createElement("div");
-      icon.innerHTML = step.icon;
-      icon.style.cssText = "width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:var(--qr-accent-soft, #eeedff)!important;color:var(--qr-accent, #5145cd)!important;";
-      icon.firstElementChild.style.cssText = "width:25px;height:25px;";
-      top.append(icon);
-      const title = document.createElement("h3");
-      title.textContent = step.title;
-      title.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0 0 10px!important;padding:0!important;font-size:19px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.025em!important;color:var(--qr-text, #172033)!important;text-align:left!important;white-space:normal!important;";
-      const description = document.createElement("p");
-      description.textContent = step.description;
-      description.style.cssText = "display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:1.7!important;font-weight:400!important;color:var(--qr-text-secondary, #46536a)!important;text-align:left!important;white-space:normal!important;";
-      card.append(top,title,description);
-      grid.appendChild(card);
-    });
-    const responsive = document.createElement("style");
-    responsive.textContent = "@media(max-width:900px){[data-qrivora-three-steps]>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:620px){[data-qrivora-three-steps]>div{grid-template-columns:1fr!important;gap:14px!important}[data-qrivora-three-steps] article{min-height:0!important;padding:18px!important}[data-qrivora-three-steps] article>div:first-child{margin-bottom:14px!important}}";
-    section.append(heading,intro,cta,grid,responsive);
-    const hero = main.querySelector(":scope > section");
-    if (hero && hero.parentElement === main) hero.insertAdjacentElement("afterend",section);
-    else main.appendChild(section);
-  };
   const removeReadySection = () => {
     const heading = [...document.querySelectorAll("h1,h2,h3,h4,h5")].find(node => normalize(node.innerText || node.textContent) === "ready in a few moments");
     if (!heading) return;
     const section = heading.closest("section") || heading.parentElement?.parentElement;
     if (section) section.remove();
   };
-  const run = () => { removeUnneededHeadings(); removeReadySection(); ensureThreeSteps(); removeOverlappedDesktopAction(); };
+  const run = () => { removeUnneededHeadings(); removeReadySection(); removeOverlappedDesktopAction(); };
   run();
   const observer = new MutationObserver(run);
   observer.observe(document.documentElement, {childList:true,subtree:true});
@@ -650,7 +598,7 @@ function QrivoraRoot() {
   if (path === "/profile-settings") return <><AccountMenu /><AccountProfileSettings /><SiteFooter /></>;
   if (["/login", "/signup", "/forgot-password", "/reset-password"].includes(path)) return <><AccountMenu /><AuthPage /><SiteFooter /></>;
   if (path === "/business-social-qr-code") return <><AccountMenu /><InfoPage page="business" /><SiteFooter /></>;
-  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "how-it-works" | "qr-code-guide"} /><SiteFooter /></>;
+  if (["/about", "/help", "/contact", "/privacy", "/terms", "/disclaimer", "/report", "/qr-code-guide"].includes(path)) return <><AccountMenu /><InfoPage page={path.slice(1) as "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "qr-code-guide"} /><SiteFooter /></>;
   if (path === "/admin") return <><AccountMenu /><AdminDashboard /><SiteFooter /></>;
   if (path === "/account") return <><AccountMenu /><AccountDashboard /><SiteFooter /></>;
   if (path === "/upi-qr-code-generator") return <><AccountMenu /><StandardQrCreator initialKind="upi" /><SiteFooter /></>;
