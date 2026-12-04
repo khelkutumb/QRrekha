@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { deleteHostedProfile, fetchMyProfiles, parseLinkLines, updateHostedProfile } from "./qrivoraApi";
+import { deleteHostedProfile, fetchManageProfile, parseLinkLines, updateHostedProfile } from "./qrivoraApi";
 import { qrivoraSupabase } from "./qrivoraAuth";
 
 export default function HostedProfileEditor() {
@@ -20,12 +20,9 @@ export default function HostedProfileEditor() {
     let active = true;
     async function load() {
       try {
-        const { data } = await qrivoraSupabase.auth.getUser();
-        if (!data.user) { window.location.replace(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
         if (!slug) throw new Error("No profile was selected.");
-        const profiles = await fetchMyProfiles();
-        const profile = profiles.find(item => item.slug === slug);
-        if (!profile) throw new Error("This profile was not found in your account.");
+        const editKey = localStorage.getItem("qrivora:edit-key:" + slug) || "";
+        const profile = await fetchManageProfile(slug, editKey);
         if (!active) return;
         setDisplayName(profile.display_name);
         setHeadline(profile.headline || "");
@@ -66,7 +63,7 @@ export default function HostedProfileEditor() {
       const lines = links.filter(x=>x.url.trim()).map(x=>`${x.label.trim()} | ${x.url.trim()}`).join("\n");
       const parsedLinks = parseLinkLines(lines);
       if (!parsedLinks.length) throw new Error("Add at least one social link before saving.");
-      await updateHostedProfile({ slug, displayName, headline, bio, avatarUrl, isPublished, links: parsedLinks });
+      await updateHostedProfile({ slug, editKey: localStorage.getItem("qrivora:edit-key:" + slug) || "", displayName, headline, bio, avatarUrl, isPublished, links: parsedLinks });
       setMessage("Your profile has been updated.");
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to save changes."); }
     finally { setBusy(false); }
@@ -74,7 +71,7 @@ export default function HostedProfileEditor() {
   async function remove() {
     if (!window.confirm("Permanently delete this Social QR profile? This cannot be undone.")) return;
     setBusy(true); setError("");
-    try { await deleteHostedProfile(slug, ""); window.location.replace("/account"); }
+    try { await deleteHostedProfile(slug, localStorage.getItem("qrivora:edit-key:" + slug) || ""); localStorage.removeItem("qrivora:edit-key:" + slug); window.location.replace("/"); }
     catch (e) { setError(e instanceof Error ? e.message : "Unable to delete profile."); }
     finally { setBusy(false); }
   }
@@ -87,7 +84,7 @@ export default function HostedProfileEditor() {
       <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9">
         <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">MANAGE YOUR SOCIAL QR</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">Edit your profile</h1>
-        <p className="mt-2 break-all text-sm text-slate-500">qrivora.pages.dev/p/{slug}</p>
+        <p className="mt-2 break-all text-sm text-slate-500">{window.location.host}/p/{slug}</p>
         {error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <form onSubmit={save} className="mt-7 space-y-4">
           <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 p-4">

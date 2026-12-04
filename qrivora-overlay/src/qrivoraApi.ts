@@ -41,10 +41,16 @@ export async function submitProfileReport(slug: string, reason: string, details:
   );
 }
 export async function createHostedProfile(payload: Record<string, unknown>) {
-  return parseResponse<{ profile: PublicProfile; links: ProfileLink[] }>(
+  return parseResponse<{ profile: PublicProfile; links: ProfileLink[]; editKey?: string }>(
     await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "create", ...payload }) })
   );
 }
+export async function fetchManageProfile(slug: string, editKey: string): Promise<OwnedProfile> {
+  const response = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "manage", slug, editKey }) });
+  const value = await parseResponse<{ profile: OwnedProfile; links: ProfileLink[] }>(response);
+  return { ...value.profile, links: value.links };
+}
+
 export async function updateHostedProfile(payload: Record<string, unknown>) {
   return parseResponse<{ ok: boolean }>(
     await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "update", ...payload }) })

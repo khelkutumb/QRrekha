@@ -296,7 +296,7 @@ async function handle(req: Request) {
   }
   if (action === "create") {
     const ownerId = await authenticatedUser(req);
-    if (!ownerId) return response({ error: "Sign in is required to create a social QR." }, 401, origin);
+    const editKey = ownerId ? null : newEditKey();
     if (!await rateLimit(req, "create", 12, 3600)) return response({ error: "Creation limit reached. Try again later." }, 429, origin);
     const slug = body.slug;
     const displayName = cleanText(body.displayName, 80);
@@ -310,7 +310,7 @@ async function handle(req: Request) {
       return response({ error: "Please check the profile details and links." }, 400, origin);
     }
     const { data: profile, error } = await supabase.from("profiles").insert({
-      slug, owner_id: ownerId, display_name: displayName, headline, bio,
+      slug, ...(ownerId ? { owner_id: ownerId } : {}), display_name: displayName, headline, bio,
       avatar_url: body.avatarUrl ?? null, cover_url: body.coverUrl ?? null,
       ...(theme ? { theme } : {}),
       is_published: body.isPublished !== false,
@@ -319,18 +319,24 @@ async function handle(req: Request) {
       if (error.code === "23505") return response({ error: "That profile URL is already taken." }, 409, origin);
       return response({ error: "Unable to create profile." }, 500, origin);
     }
-    try { await replaceLinks(profile.id, links); } catch {
+    try {
+      await replaceLinks(profile.id, links);
+      if (editKey) {
+        const { error: keyError } = await supabase.from("profile_edit_keys").insert({ profile_id: profile.id, key_hash: await sha256(editKey) });
+        if (keyError) throw keyError;
+      }
+    } catch {
       await supabase.from("profiles").delete().eq("id", profile.id);
-      return response({ error: "Unable to save profile links." }, 500, origin);
+      return response({ error: "Unable to save profile details. Please try again." }, 500, origin);
     }
-    return response({ profile, links }, 201, origin);
+    return response({ profile, links, ...(editKey ? { editKey } : {}) }, 201, origin);
   }
-  if (action === "update" || action === "delete" || action === "rotate-key") {
+  if (action === "manage" || action === "update" || action === "delete" || action === "rotate-key") {
     const slug = body.slug;
     const editKey = typeof body.editKey === "string" ? body.editKey : "";
     if (!validSlug(slug)) return response({ error: "Invalid profile address." }, 400, origin);
     if (!await rateLimit(req, "edit:" + slug, 30, 60)) return response({ error: "Too many requests" }, 429, origin);
-    const { data: profile, error } = await supabase.from("profiles").select("id,slug,owner_id")
+    const { data: profile, error } = await supabase.from("profiles").select("id,slug,owner_id,display_name,headline,bio,avatar_url,cover_url,theme,is_published,created_at,updated_at")
       .eq("slug", slug).maybeSingle();
     if (error || !profile) return response({ error: "Profile not found." }, 404, origin);
     if (profile.owner_id) {
@@ -338,6 +344,13 @@ async function handle(req: Request) {
       if (!ownerId || ownerId !== profile.owner_id) return response({ error: "Sign in with the account that owns this profile." }, 403, origin);
     } else if (!/^[a-f0-9]{64}$/.test(editKey) || !await verifyEditKey(profile.id, editKey)) {
       return response({ error: "Invalid profile credentials or editing temporarily locked." }, 403, origin);
+    }
+    if (action === "manage") {
+      const { data: links, error: linksError } = await supabase.from("profile_links")
+        .select("id,platform,label,url,position,is_active").eq("profile_id", profile.id)
+        .order("position", { ascending: true });
+      if (linksError) return response({ error: "Unable to load profile links." }, 500, origin);
+      return response({ profile, links: links ?? [] }, 200, origin);
     }
     if (action === "delete") {
       const { error: deleteError } = await supabase.from("profiles").delete().eq("id", profile.id);

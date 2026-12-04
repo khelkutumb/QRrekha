@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { createHostedProfile, parseLinkLines } from "./qrivoraApi";
 import { qrivoraSupabase } from "./qrivoraAuth";
@@ -29,7 +29,6 @@ function cleanUrl(value: string) {
 }
 
 export default function HostedProfileCreator() {
-  const [ready, setReady] = useState(false);
   const [displayName, setDisplayName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugEdited, setSlugEdited] = useState(false);
@@ -40,19 +39,9 @@ export default function HostedProfileCreator() {
   const [nextId, setNextId] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{slug:string}|null>(null);
+  const [result, setResult] = useState<{slug:string;editKey?:string}|null>(null);
   const [copied, setCopied] = useState(false);
   const [activeSection, setActiveSection] = useState<"profile"|"links">("profile");
-
-  useEffect(() => {
-    let active = true;
-    qrivoraSupabase.auth.getUser().then(({data}) => {
-      if (!active) return;
-      if (!data.user) window.location.replace("/login?next=%2Fhosted");
-      else setReady(true);
-    }).catch(() => window.location.replace("/login?next=%2Fhosted"));
-    return () => { active = false; };
-  }, []);
 
   const filledLinks = useMemo(() => links.filter(link => link.url.trim()), [links]);
   const origin = typeof window !== "undefined" ? window.location.origin : "https://qrivora.pages.dev";
@@ -121,7 +110,8 @@ export default function HostedProfileCreator() {
         slug:slug.trim().toLowerCase(), displayName:displayName.trim(), headline:"", bio:bio.trim(),
         links:parseLinkLines(lines), avatarUrl,
       });
-      setResult({slug:created.profile.slug});
+      if (created.editKey) localStorage.setItem("qrivora:edit-key:" + created.profile.slug, created.editKey);
+      setResult({slug:created.profile.slug, editKey:created.editKey});
       window.scrollTo({top:0,behavior:"smooth"});
     } catch(e) {
       setError(e instanceof Error ? e.message : "We couldn't publish your Social QR. Please try again.");
@@ -141,7 +131,6 @@ export default function HostedProfileCreator() {
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
 
-  if(!ready) return <main className="grid min-h-screen place-items-center bg-[#f6f7f9] text-sm text-slate-500">Preparing your Social QR…</main>;
   if(result) return <main className="min-h-screen bg-[#f6f7f9] px-4 py-10 text-slate-900"><section className="mx-auto max-w-xl rounded-[28px] border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-10">
     <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-2xl font-bold text-emerald-700">✓</div>
     <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-emerald-700">Published successfully</p>
@@ -151,7 +140,7 @@ export default function HostedProfileCreator() {
     <p className="mt-5 break-all rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold">{profileUrl}</p>
     <div className="mt-4 grid grid-cols-2 gap-2"><button onClick={()=>void copyLink()} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold">{copied?"Copied ✓":"Copy link"}</button><button onClick={downloadQr} className="rounded-xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white">Download QR</button></div>
     <a href={profileUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-slate-600 underline underline-offset-4">View public profile ↗</a>
-    <a href="/account" className="mt-6 block rounded-xl bg-slate-100 px-5 py-3.5 text-sm font-bold text-slate-900 hover:bg-slate-200">Go to My Social QRs</a>
+    <a href={"/edit-profile?slug="+encodeURIComponent(result.slug)} className="mt-6 block rounded-xl bg-slate-100 px-5 py-3.5 text-sm font-bold text-slate-900 hover:bg-slate-200">Edit this Social QR</a>{result.editKey&&<div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-left"><p className="text-sm font-bold text-amber-900">Private edit key — save it</p><p className="mt-1 text-xs leading-5 text-amber-800">This key is stored in this browser and is shown only now. Anyone with it can edit or delete this profile. Save a copy somewhere safe.</p><p className="mt-3 break-all rounded-lg bg-white p-3 font-mono text-xs text-amber-950">{result.editKey}</p><button type="button" onClick={()=>void navigator.clipboard.writeText(result.editKey||"")} className="mt-3 text-xs font-bold text-amber-900 underline">Copy edit key</button></div>}{!result.editKey&&<a href="/account" className="mt-3 block text-sm font-semibold text-slate-500 underline">Go to My Social QRs</a>}
     <button type="button" onClick={()=>window.location.assign("/hosted")} className="mt-4 text-xs font-semibold text-slate-500 underline underline-offset-4">Create another profile</button>
   </section></main>;
 
