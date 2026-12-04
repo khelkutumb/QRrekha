@@ -294,6 +294,18 @@ async function handle(req: Request) {
     if (reportError) return response({ error: "Unable to submit the report. Please try again." }, 500, origin);
     return response({ ok: true }, 201, origin);
   }
+  if (action === "avatar-upload-url") {
+    const types: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+    const contentType = body.contentType;
+    if (typeof contentType !== "string" || !types[contentType]) return response({ error: "Choose a JPG, PNG or WebP image." }, 400, origin);
+    if (!await rateLimit(req, "avatar-upload", 12, 3600)) return response({ error: "Photo upload limit reached. Try again later." }, 429, origin);
+    const path = "social/" + crypto.randomUUID() + "." + types[contentType];
+    const { data, error } = await supabase.storage.from("qrivora-avatars").createSignedUploadUrl(path, { upsert: false });
+    if (error || !data?.token) return response({ error: "Unable to prepare the profile photo upload." }, 500, origin);
+    const { data: publicData } = supabase.storage.from("qrivora-avatars").getPublicUrl(path);
+    return response({ path, token: data.token, publicUrl: publicData.publicUrl }, 201, origin);
+  }
+
   if (action === "create") {
     const ownerId = await authenticatedUser(req);
     const editKey = ownerId ? null : newEditKey();

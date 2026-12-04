@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { createHostedProfile, parseLinkLines } from "./qrivoraApi";
-import { qrivoraSupabase } from "./qrivoraAuth";
+import { uploadProfileAvatar } from "./qrivoraApi";
 
 type SocialLink = { id: number; label: string; url: string };
 const platforms = ["Instagram", "YouTube", "WhatsApp", "Facebook", "LinkedIn", "TikTok", "X", "Snapchat", "Threads", "Telegram", "Pinterest", "Website"];
@@ -77,14 +77,8 @@ export default function HostedProfileCreator() {
     if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) { setError("Choose a JPG, PNG or WebP image under 5 MB."); return; }
     setUploadingAvatar(true); setError("");
     try {
-      const { data: { user } } = await qrivoraSupabase.auth.getUser();
-      if (!user) throw new Error("Please sign in again.");
-      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-      const path = user.id + "/social-" + crypto.randomUUID() + "." + ext;
-      const { error } = await qrivoraSupabase.storage.from("qrivora-avatars").upload(path,file,{contentType:file.type,upsert:false});
-      if (error) throw error;
-      const { data } = qrivoraSupabase.storage.from("qrivora-avatars").getPublicUrl(path);
-      setAvatarUrl(data.publicUrl);
+      const publicUrl = await uploadProfileAvatar(file);
+      setAvatarUrl(publicUrl);
     } catch(e) { setError(e instanceof Error ? e.message : "Unable to upload profile photo."); }
     finally { setUploadingAvatar(false); }
   }

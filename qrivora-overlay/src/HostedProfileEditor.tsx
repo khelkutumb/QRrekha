@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { deleteHostedProfile, fetchManageProfile, parseLinkLines, updateHostedProfile } from "./qrivoraApi";
-import { qrivoraSupabase } from "./qrivoraAuth";
+import { uploadProfileAvatar } from "./qrivoraApi";
 
 export default function HostedProfileEditor() {
   const slug = new URLSearchParams(window.location.search).get("slug") || "";
@@ -45,14 +45,8 @@ export default function HostedProfileEditor() {
     }
     setUploadingAvatar(true); setError(""); setMessage("");
     try {
-      const { data: { user } } = await qrivoraSupabase.auth.getUser();
-      if (!user) throw new Error("Please sign in again.");
-      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-      const path = user.id + "/social-" + crypto.randomUUID() + "." + ext;
-      const { error } = await qrivoraSupabase.storage.from("qrivora-avatars").upload(path,file,{contentType:file.type,upsert:false});
-      if (error) throw error;
-      const { data } = qrivoraSupabase.storage.from("qrivora-avatars").getPublicUrl(path);
-      setAvatarUrl(data.publicUrl);
+      const publicUrl = await uploadProfileAvatar(file);
+      setAvatarUrl(publicUrl);
       setMessage("Photo uploaded. Save changes to update your public Social QR.");
     } catch(e) { setError(e instanceof Error ? e.message : "Unable to upload profile photo."); }
     finally { setUploadingAvatar(false); }

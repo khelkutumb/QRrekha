@@ -1,4 +1,4 @@
-import { getAccessToken } from "./qrivoraAuth";
+import { getAccessToken, qrivoraSupabase } from "./qrivoraAuth";
 
 const API_URL = import.meta.env.VITE_QRIVORA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
 
@@ -45,6 +45,21 @@ export async function createHostedProfile(payload: Record<string, unknown>) {
     await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "create", ...payload }) })
   );
 }
+export async function uploadProfileAvatar(file: File): Promise<string> {
+  const contentType = file.type;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(contentType) || file.size > 5 * 1024 * 1024) {
+    throw new Error("Choose a JPG, PNG or WebP image under 5 MB.");
+  }
+  const ticket = await parseResponse<{ path: string; token: string; publicUrl: string }>(await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...await authHeaders() },
+    body: JSON.stringify({ action: "avatar-upload-url", contentType }),
+  }));
+  const { error } = await qrivoraSupabase.storage.from("qrivora-avatars").uploadToSignedUrl(ticket.path, ticket.token, file, { contentType });
+  if (error) throw error;
+  return ticket.publicUrl;
+}
+
 export async function fetchManageProfile(slug: string, editKey: string): Promise<OwnedProfile> {
   const response = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...await authHeaders() }, body: JSON.stringify({ action: "manage", slug, editKey }) });
   const value = await parseResponse<{ profile: OwnedProfile; links: ProfileLink[] }>(response);
