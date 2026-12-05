@@ -1,18 +1,18 @@
-# Qrrekha
+# QRrekha
 
-Qrrekha creates a clean, mobile-friendly social profile page and a QR code that opens it.
+QRrekha creates a clean, mobile-friendly social profile page and a QR code that opens it.
 
 ## Product modes
 
 - **Downloadable profile:** create a self-contained profile page in the browser and export it as HTML. Host that file at a public HTTPS URL, then create a QR code for that URL. The destination must remain hosted for the QR code to work.
-- **Hosted profile:** create a permanent Qrrekha profile URL without email, password, login or registration. A cryptographically random private edit key is issued once; only its SHA-256 hash is stored by the backend.
+- **Hosted profile:** create a permanent QRrekha profile URL without email, password, login or registration. A cryptographically random private edit key is issued once; only its SHA-256 hash is stored by the backend.
 
 ## Infrastructure
 
 - **Frontend:** React + TypeScript + Vite + Tailwind
 - **GitHub:** https://github.com/khelkutumb/QRrekha
 - **Cloudflare Pages:** https://qrrekha.pages.dev
-- **Backend:** Qrrekha Supabase backend (Mumbai region), project ref `wymsoqrqptqdggcjrtlg`
+- **Backend:** QRrekha Supabase backend (Mumbai region), project ref `wymsoqrqptqdggcjrtlg`
 - **API:** `https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api`
 - **Storage:** the active Edge Function uses the `qrrekha-avatars` bucket. The empty legacy bucket remains unused because Supabase Storage bucket deletion requires its Storage API; no old policies remain.
 
@@ -46,7 +46,7 @@ The Cloudflare Pages project extracts the same archive with Node.js 22 before ru
 
 ## Database migrations
 
-The applied Qrrekha migrations are stored under `supabase/migrations`. Historical migration filenames retain their original names to preserve migration history. The active hosted API is deployed as `qrrekha-api`.
+The applied QRrekha migrations are stored under `supabase/migrations`. Historical migration filenames retain their original names to preserve migration history. The active hosted API is deployed as `qrrekha-api`.
 
 ## Production deployment
 
