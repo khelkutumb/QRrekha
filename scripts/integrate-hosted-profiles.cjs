@@ -1,10 +1,10 @@
 const fs = require("node:fs");
-const path = "qrivora/src/main.tsx";
+const path = "qrrekha/src/main.tsx";
 let source = fs.readFileSync(path, "utf8");
 if (!source.includes("HostedProfileCreator")) {
   const imports = [
     'import { useEffect } from "react";',
-    'import QrivoraHome from "./QrivoraHome";',
+    'import QrrekhaHome from "./QrrekhaHome";',
     'import HostedProfile from "./HostedProfile";',
     'import HostedProfileCreator from "./HostedProfileCreator";',
     'import StandardQrCreator from "./StandardQrCreator";',
@@ -23,17 +23,17 @@ if (!source.includes("HostedProfileCreator")) {
   // Redirect only the original application mount; the wrapper itself still renders <App />.
   const appMount = /<App\s*\/>/;
   if (!appMount.test(source)) throw new Error("Could not find the original App mount in main.tsx.");
-  source = source.replace(appMount, "<QrivoraRoot />");
+  source = source.replace(appMount, "<QrrekhaRoot />");
 
   const marker = /ReactDOM\.createRoot\s*\(/;
   if (!marker.test(source)) throw new Error("Could not find ReactDOM.createRoot in main.tsx.");
   const socialCreatorRouting = String.raw`
 (function () {
-  if (window.__qrivoraSocialCreatorRouting) return;
-  window.__qrivoraSocialCreatorRouting = true;
+  if (window.__qrrekhaSocialCreatorRouting) return;
+  window.__qrrekhaSocialCreatorRouting = true;
   const canonicalPath = "/hosted";
   const isSocialCreator = (el) => {
-    if (!el || el.closest("[data-qrivora-controls='true']") || el.closest("form")) return false;
+    if (!el || el.closest("[data-qrrekha-controls='true']") || el.closest("form")) return false;
     const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
     const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label) || ["create your qrrekha", "build your profile", "make it easy to find you"].some(phrase => label.includes(phrase));
@@ -63,7 +63,7 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   const canonicalPath = "/create-qr";
   const isStandardQr = (el) => {
-    if (!el || el.closest("[data-qrivora-controls='true']") || el.closest("form")) return false;
+    if (!el || el.closest("[data-qrrekha-controls='true']") || el.closest("form")) return false;
     const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
     return ["create a qr", "create qr", "create qr code", "qr generator", "generate qr code"].includes(label) ||
@@ -109,7 +109,7 @@ if (!source.includes("HostedProfileCreator")) {
     ["report profile", "/report"]
   ]);
   const routeFor = (el) => {
-    if (!el || el.closest("[data-qrivora-controls='true']") || el.closest("form")) return null;
+    if (!el || el.closest("[data-qrrekha-controls='true']") || el.closest("form")) return null;
         const label = (el.innerText || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
     return routes.get(label) || null;
   };
@@ -135,7 +135,7 @@ if (!source.includes("HostedProfileCreator")) {
   const homepagePolish = String.raw`
 (function () {
   if (window.location.pathname !== "/" && window.location.pathname !== "") return;
-  document.body.classList.add("qrivora-home");
+  document.body.classList.add("qrrekha-home");
   const normalize = (value) => (value || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
   const removeUnneededHeadings = () => {
     const unwanted = new Set([
@@ -154,7 +154,7 @@ if (!source.includes("HostedProfileCreator")) {
       const label = normalize(node.textContent || node.getAttribute("aria-label"));
       if (["create your qrrekha", "build your profile", "make it easy to find you"].includes(label)) {
         if (node.tagName === "A") node.setAttribute("href", "/hosted");
-        node.setAttribute("data-qrivora-social-cta", "true");
+        node.setAttribute("data-qrrekha-social-cta", "true");
       }
     });
 
@@ -167,8 +167,8 @@ if (!source.includes("HostedProfileCreator")) {
       cards.forEach(card => {
         const rect = card.getBoundingClientRect();
         if (rect.width < 140 || rect.height < 70) return;
-        card.classList.add("qrivora-feature-card");
-        card.setAttribute("data-qrivora-compact-card", "true");
+        card.classList.add("qrrekha-feature-card");
+        card.setAttribute("data-qrrekha-compact-card", "true");
         card.style.setProperty("height", "auto", "important");
         card.style.setProperty("min-height", "0", "important");
         card.style.setProperty("padding-block", "1rem", "important");
@@ -180,7 +180,7 @@ if (!source.includes("HostedProfileCreator")) {
         let row = title;
         while (row && row !== card && !ancestors.has(row)) row = row.parentElement;
         if (row && row !== card) {
-          row.classList.add("qrivora-feature-title-row");
+          row.classList.add("qrrekha-feature-title-row");
           row.style.setProperty("display", "flex", "important");
           row.style.setProperty("flex-direction", "row", "important");
           row.style.setProperty("align-items", "center", "important");
@@ -198,7 +198,7 @@ if (!source.includes("HostedProfileCreator")) {
         }
       });
       if (featureHeading) featureHeading.style.setProperty("display", "none", "important");
-      featureSection.setAttribute("data-qrivora-feature-section", "true");
+      featureSection.setAttribute("data-qrrekha-feature-section", "true");
       featureSection.style.setProperty("overflow", "visible", "important");
       featureSection.querySelectorAll("span,small,p,div").forEach(node => {
         if (node.children.length) return;
@@ -229,13 +229,13 @@ if (!source.includes("HostedProfileCreator")) {
     if (!heading) return;
     const section = heading.closest("section") || heading.parentElement?.parentElement;
     if (!section) return;
-    section.setAttribute("data-qrivora-ready-section", "true");
-    const styleId = "qrivora-ready-section-styles";
+    section.setAttribute("data-qrrekha-ready-section", "true");
+    const styleId = "qrrekha-ready-section-styles";
     if (!document.getElementById(styleId)) {
       const style = document.createElement("style");
       style.id = styleId;
       style.textContent = \`
-        [data-qrivora-ready-section] {
+        [data-qrrekha-ready-section] {
           width: min(1120px, calc(100% - 48px)) !important;
           max-width: 1120px !important;
           min-height: 0 !important;
@@ -247,10 +247,10 @@ if (!source.includes("HostedProfileCreator")) {
           overflow: visible !important;
           text-align: center !important;
         }
-        [data-qrivora-ready-section] h1,
-        [data-qrivora-ready-section] h2,
-        [data-qrivora-ready-section] h3,
-        [data-qrivora-ready-section] h4 {
+        [data-qrrekha-ready-section] h1,
+        [data-qrrekha-ready-section] h2,
+        [data-qrrekha-ready-section] h3,
+        [data-qrrekha-ready-section] h4 {
           max-width: 760px !important;
           margin: 0 auto 16px !important;
           font-size: clamp(30px, 4.2vw, 48px) !important;
@@ -262,7 +262,7 @@ if (!source.includes("HostedProfileCreator")) {
           word-break: normal !important;
           text-align: center !important;
         }
-        [data-qrivora-ready-section] p {
+        [data-qrrekha-ready-section] p {
           max-width: 650px !important;
           margin: 0 auto 24px !important;
           font-size: clamp(15px, 1.5vw, 17px) !important;
@@ -270,7 +270,7 @@ if (!source.includes("HostedProfileCreator")) {
           text-align: center !important;
           text-wrap: pretty !important;
         }
-        [data-qrivora-ready-section] [data-qrivora-ready-cta] {
+        [data-qrrekha-ready-section] [data-qrrekha-ready-cta] {
           display: inline-flex !important;
           align-items: center !important;
           justify-content: center !important;
@@ -283,7 +283,7 @@ if (!source.includes("HostedProfileCreator")) {
           text-decoration: none !important;
           cursor: pointer !important;
         }
-        [data-qrivora-ready-section] [data-qrivora-ready-grid] {
+        [data-qrrekha-ready-section] [data-qrrekha-ready-grid] {
           display: grid !important;
           grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
           gap: 18px !important;
@@ -292,7 +292,7 @@ if (!source.includes("HostedProfileCreator")) {
           margin: 10px auto 0 !important;
           text-align: left !important;
         }
-        [data-qrivora-ready-section] [data-qrivora-ready-card] {
+        [data-qrrekha-ready-section] [data-qrrekha-ready-card] {
           display: flex !important;
           flex-direction: column !important;
           justify-content: flex-start !important;
@@ -306,9 +306,9 @@ if (!source.includes("HostedProfileCreator")) {
           border-radius: 20px !important;
           text-align: left !important;
         }
-        [data-qrivora-ready-section] [data-qrivora-ready-card] h3,
-        [data-qrivora-ready-section] [data-qrivora-ready-card] h4,
-        [data-qrivora-ready-section] [data-qrivora-ready-card] strong {
+        [data-qrrekha-ready-section] [data-qrrekha-ready-card] h3,
+        [data-qrrekha-ready-section] [data-qrrekha-ready-card] h4,
+        [data-qrrekha-ready-section] [data-qrrekha-ready-card] strong {
           width: 100% !important;
           margin: 0 !important;
           font-size: 17px !important;
@@ -316,23 +316,23 @@ if (!source.includes("HostedProfileCreator")) {
           letter-spacing: -.02em !important;
           text-align: left !important;
         }
-        [data-qrivora-ready-section] [data-qrivora-ready-card] p {
+        [data-qrrekha-ready-section] [data-qrrekha-ready-card] p {
           margin: 0 !important;
           font-size: 14px !important;
           line-height: 1.6 !important;
           text-align: left !important;
         }
         @media (max-width: 760px) {
-          [data-qrivora-ready-section] { width: calc(100% - 32px) !important; padding: 28px 22px !important; margin: 38px auto !important; border-radius: 22px !important; }
-          [data-qrivora-ready-section] [data-qrivora-ready-grid] { grid-template-columns: 1fr !important; gap: 12px !important; }
-          [data-qrivora-ready-section] [data-qrivora-ready-card] { min-height: 0 !important; padding: 19px 20px !important; }
-          [data-qrivora-ready-section] [data-qrivora-ready-cta] { margin-bottom: 26px !important; }
+          [data-qrrekha-ready-section] { width: calc(100% - 32px) !important; padding: 28px 22px !important; margin: 38px auto !important; border-radius: 22px !important; }
+          [data-qrrekha-ready-section] [data-qrrekha-ready-grid] { grid-template-columns: 1fr !important; gap: 12px !important; }
+          [data-qrrekha-ready-section] [data-qrrekha-ready-card] { min-height: 0 !important; padding: 19px 20px !important; }
+          [data-qrrekha-ready-section] [data-qrrekha-ready-cta] { margin-bottom: 26px !important; }
         }
         @media (max-width: 420px) {
-          [data-qrivora-ready-section] { width: calc(100% - 24px) !important; padding: 25px 17px !important; }
-          [data-qrivora-ready-section] h1,
-          [data-qrivora-ready-section] h2,
-          [data-qrivora-ready-section] h3:not([data-qrivora-ready-card] h3) { font-size: 30px !important; }
+          [data-qrrekha-ready-section] { width: calc(100% - 24px) !important; padding: 25px 17px !important; }
+          [data-qrrekha-ready-section] h1,
+          [data-qrrekha-ready-section] h2,
+          [data-qrrekha-ready-section] h3:not([data-qrrekha-ready-card] h3) { font-size: 30px !important; }
         }
       \`;
       document.head.appendChild(style);
@@ -348,29 +348,29 @@ if (!source.includes("HostedProfileCreator")) {
     if (uniqueCards.length >= 3) {
       const grid = uniqueCards[0].parentElement;
       if (grid && uniqueCards.every(card => card.parentElement === grid)) {
-        grid.setAttribute("data-qrivora-ready-grid", "true");
-        uniqueCards.slice(0, 3).forEach(card => card.setAttribute("data-qrivora-ready-card", "true"));
+        grid.setAttribute("data-qrrekha-ready-grid", "true");
+        uniqueCards.slice(0, 3).forEach(card => card.setAttribute("data-qrrekha-ready-card", "true"));
       }
     }
     section.querySelectorAll("a,button,[role=button]").forEach(control => {
       if (!normalize(control.textContent || control.getAttribute("aria-label")).includes("build your profile")) return;
       if (control.tagName === "A") control.setAttribute("href", "/hosted");
       control.setAttribute("aria-label", "Build your profile");
-      control.setAttribute("data-qrivora-ready-cta", "true");
+      control.setAttribute("data-qrrekha-ready-cta", "true");
     });
   };
   const removeOverlappedDesktopAction = () => {
     if (!window.matchMedia("(min-width: 768px)").matches) return;
-    const controls = document.querySelector("[data-qrivora-controls='true']");
+    const controls = document.querySelector("[data-qrrekha-controls='true']");
     if (!controls) return;
     const box = controls.getBoundingClientRect();
     document.querySelectorAll("a,button,[role=button],[role=link]").forEach(node => {
-      if (node.closest("[data-qrivora-controls='true']") || node.hasAttribute("data-qrivora-overlap-hidden")) return;
+      if (node.closest("[data-qrrekha-controls='true']") || node.hasAttribute("data-qrrekha-overlap-hidden")) return;
       const r = node.getBoundingClientRect();
       if (r.width <= 0 || r.height <= 0 || r.width > 280 || r.height > 76 || r.top > 110) return;
       const overlaps = r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top;
       if (!overlaps) return;
-      node.setAttribute("data-qrivora-overlap-hidden", "true");
+      node.setAttribute("data-qrrekha-overlap-hidden", "true");
       node.style.setProperty("display", "none", "important");
     });
   };
@@ -389,8 +389,8 @@ if (!source.includes("HostedProfileCreator")) {
 `;
   const footerCleanup = String.raw`
 (function () {
-  if (window.__qrivoraFooterCleanup) return;
-  window.__qrivoraFooterCleanup = true;
+  if (window.__qrrekhaFooterCleanup) return;
+  window.__qrrekhaFooterCleanup = true;
   const removeFooterItems = () => {
     document.querySelectorAll("footer, [class*=footer], [id*=footer]").forEach((footer) => {
       footer.querySelectorAll("a, button, [role=link]").forEach((item) => {
@@ -415,40 +415,40 @@ if (!source.includes("HostedProfileCreator")) {
   const cleanHeader = () => {
     const desktop = window.matchMedia("(min-width: 768px)").matches;
     document.querySelectorAll(selector).forEach((el) => {
-      if (el.closest("[data-qrivora-controls='true']")) return;
+      if (el.closest("[data-qrrekha-controls='true']")) return;
       const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
       const target = el.closest("li") || el;
-      if (!labels.has(label) || target.closest("[data-qrivora-controls='true']")) return;
+      if (!labels.has(label) || target.closest("[data-qrrekha-controls='true']")) return;
       const rect = target.getBoundingClientRect();
       const isHeaderItem = !!target.closest("header, nav, [role=navigation], [class*=header], [class*=navbar]") || (rect.top >= -10 && rect.top < 180);
       if (!isHeaderItem) return;
       if (desktop) {
         target.style.setProperty("display", "none", "important");
-        target.setAttribute("data-qrivora-desktop-hidden", "true");
-      } else if (target.getAttribute("data-qrivora-desktop-hidden") === "true") {
+        target.setAttribute("data-qrrekha-desktop-hidden", "true");
+      } else if (target.getAttribute("data-qrrekha-desktop-hidden") === "true") {
         target.style.removeProperty("display");
-        target.removeAttribute("data-qrivora-desktop-hidden");
+        target.removeAttribute("data-qrrekha-desktop-hidden");
       }
     });
     if (desktop) {
-      const controls = document.querySelector("[data-qrivora-controls='true']");
+      const controls = document.querySelector("[data-qrrekha-controls='true']");
       if (controls) {
         const box = controls.getBoundingClientRect();
         document.querySelectorAll(selector).forEach((el) => {
-          if (el.closest("[data-qrivora-controls='true']") || el.hasAttribute("data-qrivora-overlap-hidden")) return;
+          if (el.closest("[data-qrrekha-controls='true']") || el.hasAttribute("data-qrrekha-overlap-hidden")) return;
           const rect = el.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0 || rect.width > 300 || rect.height > 80 || rect.top < -10 || rect.top > 120) return;
           if (rect.left < box.right && rect.right > box.left && rect.top < box.bottom && rect.bottom > box.top) {
             const target = el.closest("li") || el;
             target.style.setProperty("display", "none", "important");
-            target.setAttribute("data-qrivora-overlap-hidden", "true");
+            target.setAttribute("data-qrrekha-overlap-hidden", "true");
           }
         });
       }
     } else {
-      document.querySelectorAll("[data-qrivora-overlap-hidden='true']").forEach((el) => {
+      document.querySelectorAll("[data-qrrekha-overlap-hidden='true']").forEach((el) => {
         el.style.removeProperty("display");
-        el.removeAttribute("data-qrivora-overlap-hidden");
+        el.removeAttribute("data-qrrekha-overlap-hidden");
       });
     }
   };
@@ -460,8 +460,8 @@ if (!source.includes("HostedProfileCreator")) {
 `;
   const brandNavigationCleanup = String.raw`
 (function () {
-  if (window.__qrivoraBrandNavigationCleanup) return;
-  window.__qrivoraBrandNavigationCleanup = true;
+  if (window.__qrrekhaBrandNavigationCleanup) return;
+  window.__qrrekhaBrandNavigationCleanup = true;
   const normalize = value => (value || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
   const clean = () => {
     document.querySelectorAll("header, [role='banner']").forEach(region => {
@@ -494,13 +494,13 @@ if (!source.includes("HostedProfileCreator")) {
 `;
   const logoRefresh = String.raw`
 (function () {
-  if (window.__qrivoraLogoRefresh) return;
-  window.__qrivoraLogoRefresh = true;
+  if (window.__qrrekhaLogoRefresh) return;
+  window.__qrrekhaLogoRefresh = true;
   const logoUrl = "/qrrekha-logo.svg?v=3";
   const refreshLogo = () => {
     document.querySelectorAll("header img, nav img, [role='banner'] img").forEach((img) => {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
-      if (!/logo|qrivora|brand/.test(hint)) return;
+      if (!/logo|qrrekha|brand/.test(hint)) return;
       if (!img.src.includes("/qrrekha-logo.svg")) img.src = logoUrl;
       img.setAttribute("alt", "Qrrekha");
       img.style.setProperty("object-fit", "contain");
@@ -517,7 +517,7 @@ if (!source.includes("HostedProfileCreator")) {
   source = source.replace(marker, homepagePolishCode + footerCleanup + desktopHeaderCleanup + brandNavigationCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + logoRefresh + "\nReactDOM.createRoot(");
 
   const root = String.raw`
-function QrivoraRoot() {
+function QrrekhaRoot() {
   const rawPath = window.location.pathname;
   const path = rawPath.replace(/\/+$/, "") || "/";
   useEffect(() => {
@@ -553,10 +553,10 @@ function QrivoraRoot() {
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-    let structuredData = document.getElementById("qrivora-create-qr-structured-data") as HTMLScriptElement | null;
+    let structuredData = document.getElementById("qrrekha-create-qr-structured-data") as HTMLScriptElement | null;
     if (!structuredData) {
       structuredData = document.createElement("script");
-      structuredData.id = "qrivora-create-qr-structured-data";
+      structuredData.id = "qrrekha-create-qr-structured-data";
       structuredData.type = "application/ld+json";
       document.head.appendChild(structuredData);
     }
@@ -605,7 +605,7 @@ function QrivoraRoot() {
   if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
   if (path === "/hosted") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
-  if (path === "/") return <QrivoraHome />;
+  if (path === "/") return <QrrekhaHome />;
   return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to Qrrekha</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
 }
 
@@ -619,10 +619,10 @@ function QrivoraRoot() {
 
 
 // Keep static trust, support and search-discovery resources available after each Pages build.
-const publicDir = "qrivora/public";
+const publicDir = "qrrekha/public";
 fs.mkdirSync(publicDir, { recursive: true });
-fs.copyFileSync("qrivora-overlay/public/qrivora-logo.svg", publicDir + "/qrivora-logo.svg");
-fs.copyFileSync("qrivora-overlay/public/qrrekha-logo.svg", publicDir + "/qrrekha-logo.svg");
+fs.copyFileSync("qrrekha-overlay/public/qrrekha-logo.svg", publicDir + "/qrrekha-logo.svg");
+fs.copyFileSync("qrrekha-overlay/public/qrrekha-logo.svg", publicDir + "/qrrekha-logo.svg");
 fs.writeFileSync(
   publicDir + "/robots.txt",
   [
@@ -720,7 +720,7 @@ fs.writeFileSync(
   '\n</urlset>\n'
 );
 
-const htmlPath = "qrivora/index.html";
+const htmlPath = "qrrekha/index.html";
 if (fs.existsSync(htmlPath)) {
   let html = fs.readFileSync(htmlPath, "utf8");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrrekha — One QR. Every destination.</title>");
@@ -751,7 +751,7 @@ if (fs.existsSync(htmlPath)) {
 
 // Apply the Qrrekha brand to user-facing text while retaining compatibility-sensitive
 // API identifiers, storage object keys, legacy host aliases, and repository redirects.
-const rebrandRoot = "qrivora";
+const rebrandRoot = "qrrekha";
 const rebrandTextExtensions = new Set([".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".json", ".md", ".xml", ".txt", ".svg", ".webmanifest"]);
 function rebrandExtractedTree(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -764,9 +764,9 @@ function rebrandExtractedTree(directory) {
     if (!rebrandTextExtensions.has(require("node:path").extname(entry.name).toLowerCase())) continue;
     let value = fs.readFileSync(target, "utf8");
     const repositoryLink = "__QRREKHA_KEEP_REPOSITORY_LINK__";
-    value = value.replaceAll("https://github.com/khelkutumb/Qrivora", repositoryLink);
-    value = value.replace(/\bQrivora\b/g, "Qrrekha").replace(/\bQRIVORA\b/g, "QRREKHA");
-    value = value.replaceAll(repositoryLink, "https://github.com/khelkutumb/Qrivora");
+    value = value.replaceAll("https://github.com/khelkutumb/Qrrekha", repositoryLink);
+    value = value.replace(/\bQrrekha\b/g, "Qrrekha").replace(/\bQRREKHA\b/g, "QRREKHA");
+    value = value.replaceAll(repositoryLink, "https://github.com/khelkutumb/Qrrekha");
     if (value !== fs.readFileSync(target, "utf8")) fs.writeFileSync(target, value);
   }
 }
