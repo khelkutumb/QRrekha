@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { qrivoraSupabase } from "./qrivoraAuth";
+import { qrrekhaSupabase } from "./qrrekhaAuth";
 
 const styleText = `
-.qrivora-landing {
+.qrrekha-landing {
   --qh-bg: #050505; --qh-panel: #0c0c0c; --qh-panel-2: #111; --qh-text: #f7f7f7;
   --qh-muted: #a5a5a5; --qh-subtle: #777; --qh-border: rgba(255,255,255,.13);
   --qh-soft: rgba(255,255,255,.055); --qh-white: #fff; --qh-black: #050505;
   min-height: 100vh; overflow: clip; background: var(--qh-bg); color: var(--qh-text);
   font-family: "Plus Jakarta Sans", "Space Grotesk", Arial, sans-serif; isolation: isolate;
 }
-.qrivora-landing * { box-sizing: border-box; }
-.qrivora-landing a { color: inherit; text-decoration: none; }
-.qrivora-landing button { font: inherit; }
+.qrrekha-landing * { box-sizing: border-box; }
+.qrrekha-landing a { color: inherit; text-decoration: none; }
+.qrrekha-landing button { font: inherit; }
 .qh-shell { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
 .qh-header { position: relative; z-index: 10; width: min(1320px, calc(100% - 56px)); margin: 0 auto; min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 26px; border-bottom: 1px solid rgba(255,255,255,.075); }
 .qh-brand { display: inline-flex; align-items: center; gap: 11px; min-width: 164px; font-size: 20px; font-weight: 800; letter-spacing: -.055em; }
@@ -190,57 +190,57 @@ const styleText = `
   .qh-footer-bottom { align-items: flex-start; flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .qrivora-landing *, .qrivora-landing *::before, .qrivora-landing *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .qrrekha-landing *, .qrrekha-landing *::before, .qrrekha-landing *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
-html[data-theme="light"] .qrivora-landing {
+html[data-theme="light"] .qrrekha-landing {
   --qh-bg: #f6f6f6; --qh-panel: #fff; --qh-panel-2: #ededed; --qh-text: #101010;
   --qh-muted: #555; --qh-subtle: #666; --qh-border: rgba(0,0,0,.14); --qh-soft: rgba(0,0,0,.045);
   background: #f6f6f6; color: #101010;
 }
-html[data-theme="light"] .qrivora-landing .qh-header { border-color: rgba(0,0,0,.1); }
-html[data-theme="light"] .qrivora-landing .qh-brand img { filter: none; }
-html[data-theme="light"] .qrivora-landing .qh-nav a { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-nav a:hover, html[data-theme="light"] .qrivora-landing .qh-nav a[aria-current="page"] { color: #080808; }
-html[data-theme="light"] .qrivora-landing .qh-icon-btn, html[data-theme="light"] .qrivora-landing .qh-signin { color: #111; background: rgba(0,0,0,.04); }
-html[data-theme="light"] .qrivora-landing .qh-hero::before { border-color: rgba(0,0,0,.1); background: radial-gradient(ellipse at 55% 40%,rgba(0,0,0,.08),transparent 60%); }
-html[data-theme="light"] .qrivora-landing .qh-hero::after { border-color: rgba(0,0,0,.15); }
-html[data-theme="light"] .qrivora-landing .qh-eyebrow { border-color: rgba(0,0,0,.15); background: linear-gradient(120deg,rgba(0,0,0,.08),rgba(0,0,0,.02)); color: #222; }
-html[data-theme="light"] .qrivora-landing .qh-eyebrow-dot { background: #111; }
-html[data-theme="light"] .qrivora-landing .qh-hero h1 span { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-lede, html[data-theme="light"] .qrivora-landing .qh-trust { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-trust-icons span { border-color: #f6f6f6; background: #ddd; color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-btn-primary { background: #111; color: white !important; }
-html[data-theme="light"] .qrivora-landing .qh-btn-primary:hover { background: #333; }
-html[data-theme="light"] .qrivora-landing .qh-btn-secondary { border-color: rgba(0,0,0,.25); background: transparent; color: #111 !important; }
-html[data-theme="light"] .qrivora-landing .qh-float { border-color: rgba(0,0,0,.15); background: linear-gradient(145deg,#fff,#ddd); color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-kicker { color: #333; background: rgba(0,0,0,.045); }
-html[data-theme="light"] .qrivora-landing .qh-section-heading p { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-step { border-color: rgba(0,0,0,.13); background: linear-gradient(145deg,#fff,#eee); }
-html[data-theme="light"] .qrivora-landing .qh-step-number { border-color: rgba(0,0,0,.14); background: #e0e0e0; color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-step-icon, html[data-theme="light"] .qrivora-landing .qh-step h3 { color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-step p { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-type-card { border-color: rgba(0,0,0,.14); background: linear-gradient(145deg,#fff,#eee); }
-html[data-theme="light"] .qrivora-landing .qh-type-icon { border-color: rgba(0,0,0,.13); background: #f1f1f1; color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-type-tag { border-color: rgba(0,0,0,.15); color: #444; }
-html[data-theme="light"] .qrivora-landing .qh-type-card h3 { color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-type-card p { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-type-link { color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-cta { border-color: rgba(0,0,0,.18); background: radial-gradient(ellipse at 75% 45%,rgba(0,0,0,.08),transparent 43%),linear-gradient(120deg,#fff,#e9e9e9 58%,#f5f5f5); }
-html[data-theme="light"] .qrivora-landing .qh-note { border-color: rgba(0,0,0,.15); }
-html[data-theme="light"] .qrivora-landing .qh-note strong { color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-note span { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-footer { background: #ededed; border-color: rgba(0,0,0,.14); }
-html[data-theme="light"] .qrivora-landing .qh-footer-group h3 { color: #111; }
-html[data-theme="light"] .qrivora-landing .qh-footer-group a, html[data-theme="light"] .qrivora-landing .qh-footer-bottom { color: #555; }
-html[data-theme="light"] .qrivora-landing .qh-mobile-nav { border-color: rgba(0,0,0,.15); background: rgba(250,250,250,.98); }
-html[data-theme="light"] .qrivora-landing .qh-mobile-nav a { color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-header { border-color: rgba(0,0,0,.1); }
+html[data-theme="light"] .qrrekha-landing .qh-brand img { filter: none; }
+html[data-theme="light"] .qrrekha-landing .qh-nav a { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-nav a:hover, html[data-theme="light"] .qrrekha-landing .qh-nav a[aria-current="page"] { color: #080808; }
+html[data-theme="light"] .qrrekha-landing .qh-icon-btn, html[data-theme="light"] .qrrekha-landing .qh-signin { color: #111; background: rgba(0,0,0,.04); }
+html[data-theme="light"] .qrrekha-landing .qh-hero::before { border-color: rgba(0,0,0,.1); background: radial-gradient(ellipse at 55% 40%,rgba(0,0,0,.08),transparent 60%); }
+html[data-theme="light"] .qrrekha-landing .qh-hero::after { border-color: rgba(0,0,0,.15); }
+html[data-theme="light"] .qrrekha-landing .qh-eyebrow { border-color: rgba(0,0,0,.15); background: linear-gradient(120deg,rgba(0,0,0,.08),rgba(0,0,0,.02)); color: #222; }
+html[data-theme="light"] .qrrekha-landing .qh-eyebrow-dot { background: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-hero h1 span { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-lede, html[data-theme="light"] .qrrekha-landing .qh-trust { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-trust-icons span { border-color: #f6f6f6; background: #ddd; color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-btn-primary { background: #111; color: white !important; }
+html[data-theme="light"] .qrrekha-landing .qh-btn-primary:hover { background: #333; }
+html[data-theme="light"] .qrrekha-landing .qh-btn-secondary { border-color: rgba(0,0,0,.25); background: transparent; color: #111 !important; }
+html[data-theme="light"] .qrrekha-landing .qh-float { border-color: rgba(0,0,0,.15); background: linear-gradient(145deg,#fff,#ddd); color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-kicker { color: #333; background: rgba(0,0,0,.045); }
+html[data-theme="light"] .qrrekha-landing .qh-section-heading p { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-step { border-color: rgba(0,0,0,.13); background: linear-gradient(145deg,#fff,#eee); }
+html[data-theme="light"] .qrrekha-landing .qh-step-number { border-color: rgba(0,0,0,.14); background: #e0e0e0; color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-step-icon, html[data-theme="light"] .qrrekha-landing .qh-step h3 { color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-step p { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-type-card { border-color: rgba(0,0,0,.14); background: linear-gradient(145deg,#fff,#eee); }
+html[data-theme="light"] .qrrekha-landing .qh-type-icon { border-color: rgba(0,0,0,.13); background: #f1f1f1; color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-type-tag { border-color: rgba(0,0,0,.15); color: #444; }
+html[data-theme="light"] .qrrekha-landing .qh-type-card h3 { color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-type-card p { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-type-link { color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-cta { border-color: rgba(0,0,0,.18); background: radial-gradient(ellipse at 75% 45%,rgba(0,0,0,.08),transparent 43%),linear-gradient(120deg,#fff,#e9e9e9 58%,#f5f5f5); }
+html[data-theme="light"] .qrrekha-landing .qh-note { border-color: rgba(0,0,0,.15); }
+html[data-theme="light"] .qrrekha-landing .qh-note strong { color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-note span { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-footer { background: #ededed; border-color: rgba(0,0,0,.14); }
+html[data-theme="light"] .qrrekha-landing .qh-footer-group h3 { color: #111; }
+html[data-theme="light"] .qrrekha-landing .qh-footer-group a, html[data-theme="light"] .qrrekha-landing .qh-footer-bottom { color: #555; }
+html[data-theme="light"] .qrrekha-landing .qh-mobile-nav { border-color: rgba(0,0,0,.15); background: rgba(250,250,250,.98); }
+html[data-theme="light"] .qrrekha-landing .qh-mobile-nav a { color: #111; }
 `;
 
 function setTheme(dark: boolean) {
-  document.documentElement.classList.toggle("qrivora-dark", dark);
+  document.documentElement.classList.toggle("qrrekha-dark", dark);
   document.documentElement.classList.toggle("dark", dark);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  try { localStorage.setItem("qrivora-theme", dark ? "dark" : "light"); } catch {}
+  try { localStorage.setItem("qrrekha-theme", dark ? "dark" : "light"); } catch {}
 }
 
 function Brand() {
@@ -261,15 +261,15 @@ export default function QrrekhaHome() {
 
   useEffect(() => {
     let stored: string | null = null;
-    try { stored = localStorage.getItem("qrivora-theme") || localStorage.getItem("theme"); } catch {}
+    try { stored = localStorage.getItem("qrrekha-theme") || localStorage.getItem("qrivora-theme") || localStorage.getItem("theme"); } catch {}
     const initial = stored ? stored === "dark" : true;
     setDark(initial);
     setTheme(initial);
     let active = true;
-    qrivoraSupabase.auth.getSession().then(({ data }) => {
+    qrrekhaSupabase.auth.getSession().then(({ data }) => {
       if (active) setSignedIn(!!data.session);
     }).catch(() => { if (active) setSignedIn(false); });
-    const { data: { subscription } } = qrivoraSupabase.auth.onAuthStateChange((_event, session) => setSignedIn(!!session));
+    const { data: { subscription } } = qrrekhaSupabase.auth.onAuthStateChange((_event, session) => setSignedIn(!!session));
     return () => { active = false; subscription.unsubscribe(); };
   }, []);
 
@@ -296,8 +296,8 @@ export default function QrrekhaHome() {
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
     canonical.href = window.location.origin + "/";
-    let schema = document.getElementById("qrivora-home-schema") as HTMLScriptElement | null;
-    if (!schema) { schema = document.createElement("script"); schema.id = "qrivora-home-schema"; schema.type = "application/ld+json"; document.head.appendChild(schema); }
+    let schema = document.getElementById("qrrekha-home-schema") as HTMLScriptElement | null;
+    if (!schema) { schema = document.createElement("script"); schema.id = "qrrekha-home-schema"; schema.type = "application/ld+json"; document.head.appendChild(schema); }
     schema.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "WebSite", name: "Qrrekha",
       url: window.location.origin + "/", description
@@ -306,7 +306,7 @@ export default function QrrekhaHome() {
 
   const accountHref = signedIn ? "/account" : "/login";
 
-  return <div className="qrivora-landing">
+  return <div className="qrrekha-landing">
     <style>{styleText}</style>
     <header className="qh-header">
       <Brand />
