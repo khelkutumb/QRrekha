@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { deleteHostedProfile, deleteMyAccount, fetchMyProfiles, type OwnedProfile } from "./qrivoraApi";
-import { qrivoraSupabase } from "./qrivoraAuth";
+import { deleteHostedProfile, deleteMyAccount, fetchMyProfiles, type OwnedProfile } from "./qrrekhaApi";
+import { qrrekhaSupabase } from "./qrrekhaAuth";
 
 export default function AccountDashboard() {
   const [profiles, setProfiles] = useState<OwnedProfile[]>([]);
@@ -15,7 +15,7 @@ export default function AccountDashboard() {
   async function load() {
     setLoading(true); setError("");
     try {
-      const { data } = await qrivoraSupabase.auth.getUser();
+      const { data } = await qrrekhaSupabase.auth.getUser();
       if (!data.user) { window.location.replace("/login?next=%2Faccount"); return; }
       setEmail(data.user.email || "");
       setProfiles(await fetchMyProfiles());
@@ -37,7 +37,7 @@ export default function AccountDashboard() {
   }
 
   async function signOut() {
-    await qrivoraSupabase.auth.signOut();
+    await qrrekhaSupabase.auth.signOut();
     window.location.replace("/");
   }
 
@@ -45,10 +45,10 @@ export default function AccountDashboard() {
     event.preventDefault();
     setDeletingAccount(true); setError("");
     try {
-      const { error: reauthError } = await qrivoraSupabase.auth.signInWithPassword({ email, password: deletePassword });
+      const { error: reauthError } = await qrrekhaSupabase.auth.signInWithPassword({ email, password: deletePassword });
       if (reauthError) throw new Error("The password could not be verified. Please try again.");
       await deleteMyAccount();
-      await qrivoraSupabase.auth.signOut({ scope: "local" });
+      await qrrekhaSupabase.auth.signOut({ scope: "local" });
       window.location.replace("/");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unable to delete your account.");
@@ -83,7 +83,7 @@ export default function AccountDashboard() {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="truncate text-lg font-bold">{profile.display_name}</h2>
-              <p className="mt-1 break-all text-xs text-slate-500">qrivora.pages.dev/p/{profile.slug}</p>
+              <p className="mt-1 break-all text-xs text-slate-500">qrrekha.pages.dev/p/{profile.slug}</p>
             </div>
             <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${profile.is_published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{profile.is_published ? "Live" : "Unpublished"}</span>
           </div>
