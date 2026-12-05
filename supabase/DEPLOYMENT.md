@@ -14,4 +14,4 @@ VITE_QRREKHA_API_URL=https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrek
 
 Do not place any Supabase service-role or secret key in a Vite variable.
 
-The Supabase Edge Function is deployed separately at `/functions/v1/qrrekha-api`. The legacy `qrivora-api` endpoint is a temporary compatibility alias and must not be used for new deployments. The Pages frontend can be deployed independently of the database function.
+The Supabase Edge Function is deployed separately at `/functions/v1/qrrekha-api`. The legacy `qrivora-api` endpoint is a temporary compatibility alias and must not be used for new deployments. The Pages build also copies the Qrrekha overlay's public assets (including the current logo) into the app's public directory. The Pages frontend can be deployed independently of the database function.
