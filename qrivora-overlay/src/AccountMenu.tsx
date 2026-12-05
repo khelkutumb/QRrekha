@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { qrivoraSupabase } from "./qrivoraAuth";
+import { qrrekhaSupabase } from "./qrrekhaAuth";
 import "./appearance.css";
 
 function applyTheme(dark:boolean) {
-  document.documentElement.classList.toggle("qrivora-dark", dark);
+  document.documentElement.classList.toggle("qrrekha-dark", dark);
   document.documentElement.classList.toggle("dark", dark);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  try { localStorage.setItem("qrivora-theme", dark ? "dark" : "light"); } catch {}
+  try { localStorage.setItem("qrrekha-theme", dark ? "dark" : "light"); } catch {}
 }
 
 export default function AccountMenu() {
@@ -20,19 +20,19 @@ export default function AccountMenu() {
   useEffect(()=>{
     let active=true;
     let stored:string|null=null;
-    try { stored=localStorage.getItem("qrivora-theme") || localStorage.getItem("theme"); } catch {}
+    try { stored=localStorage.getItem("qrrekha-theme") || localStorage.getItem("qrivora-theme") || localStorage.getItem("theme"); } catch {}
     const initial=stored==="dark";
     applyTheme(initial);
     setDark(initial);
-    qrivoraSupabase.auth.getSession().then(({data})=>{if(active){setSignedIn(!!data.session);setIsOwnerAdmin(data.session?.user.email?.toLowerCase()==="khelkutumb@gmail.com");setReady(true);}});
-    const {data:{subscription}}=qrivoraSupabase.auth.onAuthStateChange((_event,session)=>{setSignedIn(!!session);setIsOwnerAdmin(session?.user.email?.toLowerCase()==="khelkutumb@gmail.com");setReady(true);});
+    qrrekhaSupabase.auth.getSession().then(({data})=>{if(active){setSignedIn(!!data.session);setIsOwnerAdmin(data.session?.user.email?.toLowerCase()==="khelkutumb@gmail.com");setReady(true);}});
+    const {data:{subscription}}=qrrekhaSupabase.auth.onAuthStateChange((_event,session)=>{setSignedIn(!!session);setIsOwnerAdmin(session?.user.email?.toLowerCase()==="khelkutumb@gmail.com");setReady(true);});
     return ()=>{active=false;subscription.unsubscribe();};
   },[]);
 
   useEffect(()=>{
     const removeDuplicateThemeControls=()=>{
       document.querySelectorAll<HTMLElement>("button, [role=button], [data-theme-toggle], [data-dark-mode-toggle]").forEach((el)=>{
-        if(el.closest("[data-qrivora-controls='true']")) return;
+        if(el.closest("[data-qrrekha-controls='true']")) return;
         const label=((el.getAttribute("aria-label")||"")+" "+(el.getAttribute("title")||"")+" "+(el.getAttribute("data-testid")||"")).toLowerCase();
         const buttonText=(el.textContent||"").trim().toLowerCase();
         const isLegacyThemeControl=el.hasAttribute("data-theme-toggle") || el.hasAttribute("data-dark-mode-toggle") ||
@@ -62,7 +62,7 @@ export default function AccountMenu() {
   },[open]);
 
   async function signOut(){
-    const {error}=await qrivoraSupabase.auth.signOut();
+    const {error}=await qrrekhaSupabase.auth.signOut();
     if(error) return;
     setOpen(false);
     window.location.assign("/");
@@ -76,7 +76,7 @@ export default function AccountMenu() {
 
   const itemClass="block w-full rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900";
 
-  return <div ref={rootRef} className="fixed right-4 top-4 z-[70] flex items-center gap-2" data-qrivora-controls="true">
+  return <div ref={rootRef} className="fixed right-4 top-4 z-[70] flex items-center gap-2" data-qrrekha-controls="true">
     <button type="button" aria-label={dark?"Switch to light mode":"Switch to dark mode"} aria-pressed={dark} onClick={toggleTheme} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white/95 text-base text-slate-800 shadow-md backdrop-blur transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900">
       <span aria-hidden="true">{dark?"☀":"☾"}</span>
     </button>
