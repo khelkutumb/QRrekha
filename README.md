@@ -49,3 +49,8 @@ The Cloudflare Pages project extracts the same archive with Node.js 22 before ru
 
 The applied Qrrekha migrations are stored under `supabase/migrations`. The hosted API source is stored under `supabase/functions/qrivora-api`.
 
+
+## Production deployment
+
+Production site: https://qrrekha.pages.dev
+Current backend endpoint: `qrrekha-api`. The legacy `qrivora-api` endpoint remains active as a compatibility alias while old deployments are phased out.
