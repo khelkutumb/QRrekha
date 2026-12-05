@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { fetchHostedProfile, submitProfileReport, type ProfilePayload } from "./qrivoraApi";
+import { fetchHostedProfile, submitProfileReport, type ProfilePayload } from "./qrrekhaApi";
 
 const reportReasons = [
   { value: "spam", label: "Spam or misleading content" },
@@ -58,7 +58,7 @@ export default function HostedProfile({ slug }: { slug: string }) {
   }, [slug]);
 
   function downloadQr() {
-    const svg = document.getElementById("qrivora-public-profile-qr");
+    const svg = document.getElementById("qrrekha-public-profile-qr");
     if (!svg) return;
     const source = new XMLSerializer().serializeToString(svg);
     const blobUrl = URL.createObjectURL(new Blob([source], { type: "image/svg+xml;charset=utf-8" }));
@@ -104,7 +104,7 @@ export default function HostedProfile({ slug }: { slug: string }) {
           {links.map(link => <a key={link.id || link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center rounded-2xl px-5 py-3 font-semibold transition hover:-translate-y-0.5" style={{ background: theme.background, color: theme.text, border: "1px solid rgba(0,0,0,.08)" }}>{link.label}<span className="ml-2 opacity-50">↗</span></a>)}
         </div>
         <div className="mt-8 flex flex-col items-center gap-3">
-          <div className="rounded-2xl bg-white p-3"><QRCodeSVG id="qrivora-public-profile-qr" value={url} size={132} level="H" marginSize={2} /></div>
+          <div className="rounded-2xl bg-white p-3"><QRCodeSVG id="qrrekha-public-profile-qr" value={url} size={132} level="H" marginSize={2} /></div>
           <p className="text-xs opacity-60">Scan to open this profile</p>
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button type="button" onClick={() => { void navigator.clipboard?.writeText(url); }} className="rounded-full border border-current/20 px-4 py-2 text-sm font-medium">Copy profile link</button>
