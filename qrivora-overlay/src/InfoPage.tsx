@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { submitProfileReport } from "./qrivoraApi";
+import { submitProfileReport } from "./qrrekhaApi";
 
 type Page = "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "business" | "qr-code-guide";
 
@@ -41,10 +41,10 @@ function PageShell({ page, children }: { page: Page; children: React.ReactNode }
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-    let structuredData = document.getElementById("qrivora-page-structured-data") as HTMLScriptElement | null;
+    let structuredData = document.getElementById("qrrekha-page-structured-data") as HTMLScriptElement | null;
     if (!structuredData) {
       structuredData = document.createElement("script");
-      structuredData.id = "qrivora-page-structured-data";
+      structuredData.id = "qrrekha-page-structured-data";
       structuredData.type = "application/ld+json";
       document.head.appendChild(structuredData);
     }
@@ -57,24 +57,24 @@ function PageShell({ page, children }: { page: Page; children: React.ReactNode }
       isPartOf: { "@type": "WebSite", name: "Qrrekha", url: window.location.origin + "/" }
     });
   }, [meta]);
-  return <main className="qrivora-info-page min-h-[70vh] px-4 py-8 sm:py-12" style={{ background: "var(--qr-bg, #f7f8fc)", color: "var(--qr-text, #172033)" }}>
+  return <main className="qrrekha-info-page min-h-[70vh] px-4 py-8 sm:py-12" style={{ background: "var(--qr-bg, #f7f8fc)", color: "var(--qr-text, #172033)" }}>
     <style>{`
-      .qrivora-info-page .qrivora-info-card { background: var(--qr-surface, #fff) !important; border-color: var(--qr-border, #e3e8f0) !important; }
-      .qrivora-info-page .text-slate-900 { color: var(--qr-text, #172033) !important; }
-      .qrivora-info-page .text-slate-700, .qrivora-info-page .text-slate-600 { color: var(--qr-text-secondary, #46536a) !important; }
-      .qrivora-info-page .text-slate-500, .qrivora-info-page .text-slate-400 { color: var(--qr-muted, #718096) !important; }
-      .qrivora-info-page .bg-slate-50 { background: var(--qr-surface-muted, #f1f4f9) !important; }
-      .qrivora-info-page .border-slate-200, .qrivora-info-page .border-slate-100 { border-color: var(--qr-border, #e3e8f0) !important; }
-      .qrivora-info-page input, .qrivora-info-page select, .qrivora-info-page textarea { background: var(--qr-surface, #fff); color: var(--qr-text, #172033); border-color: var(--qr-border, #e3e8f0); }
+      .qrrekha-info-page .qrrekha-info-card { background: var(--qr-surface, #fff) !important; border-color: var(--qr-border, #e3e8f0) !important; }
+      .qrrekha-info-page .text-slate-900 { color: var(--qr-text, #172033) !important; }
+      .qrrekha-info-page .text-slate-700, .qrrekha-info-page .text-slate-600 { color: var(--qr-text-secondary, #46536a) !important; }
+      .qrrekha-info-page .text-slate-500, .qrrekha-info-page .text-slate-400 { color: var(--qr-muted, #718096) !important; }
+      .qrrekha-info-page .bg-slate-50 { background: var(--qr-surface-muted, #f1f4f9) !important; }
+      .qrrekha-info-page .border-slate-200, .qrrekha-info-page .border-slate-100 { border-color: var(--qr-border, #e3e8f0) !important; }
+      .qrrekha-info-page input, .qrrekha-info-page select, .qrrekha-info-page textarea { background: var(--qr-surface, #fff); color: var(--qr-text, #172033); border-color: var(--qr-border, #e3e8f0); }
     `}</style>
     <div className="mx-auto max-w-3xl">
       <a href="/" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← Back to Qrrekha</a>
-      <header className="qrivora-info-card mt-6 rounded-3xl border px-6 py-8 shadow-sm sm:px-9">
+      <header className="qrrekha-info-card mt-6 rounded-3xl border px-6 py-8 shadow-sm sm:px-9">
         <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">QRREKHA</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{meta.title}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{meta.description}</p>
       </header>
-      <section className="qrivora-info-card mt-5 rounded-3xl border px-6 py-7 shadow-sm sm:px-9 sm:py-9">
+      <section className="qrrekha-info-card mt-5 rounded-3xl border px-6 py-7 shadow-sm sm:px-9 sm:py-9">
         {children}
       </section>
     </div>
@@ -112,7 +112,7 @@ function ReportForm() {
   return <form onSubmit={submit} className="space-y-5">
     <p className="text-sm leading-7 text-slate-600">Use this form to report a public Qrrekha Social QR profile. Choose the closest reason and include only information that helps us identify the issue. Do not submit passwords or other private information.</p>
     <label className="block text-sm font-semibold">Profile link or username
-      <input required value={profileInput} onChange={e=>setProfileInput(e.target.value)} placeholder="qrivora.pages.dev/p/username" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"/>
+      <input required value={profileInput} onChange={e=>setProfileInput(e.target.value)} placeholder="qrrekha.pages.dev/p/username" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-normal outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"/>
     </label>
     <label className="block text-sm font-semibold">Reason
       <select value={reason} onChange={e=>setReason(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-normal outline-none focus:border-slate-900">
