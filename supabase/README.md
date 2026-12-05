@@ -1,4 +1,4 @@
-# Qrivora Supabase backend
+# Qrrekha Supabase backend
 
 Project: `socialhelp` (`wymsoqrqptqdggcjrtlg`, Mumbai).
 
