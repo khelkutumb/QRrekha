@@ -167,7 +167,7 @@ async function handle(req: Request) {
     const url = new URL(req.url);
     if (url.searchParams.get("admin") === "overview") {
       const admin = await authenticatedAccount(req);
-      if (!isQrivoraAdmin(admin)) return response({ error: "Administrator access is restricted to the verified Qrivora owner account." }, 403, origin);
+      if (!isQrivoraAdmin(admin)) return response({ error: "Administrator access is restricted to the verified Qrrekha owner account." }, 403, origin);
       if (!await rateLimit(req, "admin-overview", 30, 60)) return response({ error: "Too many requests." }, 429, origin);
       const [{ data: userPage, error: userError }, { data: profiles, error: profileError }, { data: reports, error: reportError }, { data: accountProfiles, error: accountProfileError }] = await Promise.all([
         supabase.auth.admin.listUsers({ page: 1, perPage: 100 }),
@@ -425,7 +425,7 @@ async function handle(req: Request) {
 Deno.serve(async (req: Request) => {
   try { return await handle(req); }
   catch (error) {
-    console.error("Qrivora API error", error);
+    console.error("Qrrekha API error", error);
     return response({ error: "Internal server error." }, 500, req.headers.get("origin"));
   }
 });
