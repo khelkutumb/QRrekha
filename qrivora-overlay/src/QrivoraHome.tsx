@@ -245,7 +245,7 @@ function setTheme(dark: boolean) {
 
 function Brand() {
   return <a className="qh-brand" href="/" aria-label="Qrrekha home">
-    <img src="/qrivora-logo.svg" alt="" />
+    <img src="/qrrekha-logo.svg" alt="" />
     <span className="qh-brand-word">Qrrekha</span>
   </a>;
 }
