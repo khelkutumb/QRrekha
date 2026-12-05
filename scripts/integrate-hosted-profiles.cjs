@@ -749,8 +749,8 @@ if (fs.existsSync(htmlPath)) {
   fs.writeFileSync(htmlPath, html);
 }
 
-// Apply the Qrrekha brand to user-facing text while retaining compatibility-sensitive
-// API identifiers, storage object keys, legacy host aliases, and repository redirects.
+// Apply the Qrrekha name throughout the extracted legacy app. Preserve only the
+// two old browser-storage key prefixes that the overlay reads once to migrate existing users.
 const rebrandRoot = "qrrekha";
 const rebrandTextExtensions = new Set([".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".json", ".md", ".xml", ".txt", ".svg", ".webmanifest"]);
 function rebrandExtractedTree(directory) {
@@ -762,12 +762,20 @@ function rebrandExtractedTree(directory) {
       continue;
     }
     if (!rebrandTextExtensions.has(require("node:path").extname(entry.name).toLowerCase())) continue;
-    let value = fs.readFileSync(target, "utf8");
-    const repositoryLink = "__QRREKHA_KEEP_REPOSITORY_LINK__";
-    value = value.replaceAll("https://github.com/khelkutumb/Qrrekha", repositoryLink);
-    value = value.replace(/\bQrrekha\b/g, "Qrrekha").replace(/\bQRREKHA\b/g, "QRREKHA");
-    value = value.replaceAll(repositoryLink, "https://github.com/khelkutumb/Qrrekha");
-    if (value !== fs.readFileSync(target, "utf8")) fs.writeFileSync(target, value);
+    const original = fs.readFileSync(target, "utf8");
+    const legacyTokens = new Map([
+      ["qrivora-theme", "__QRREKHA_LEGACY_THEME_KEY__"],
+      ["qrivora:edit-key:", "__QRREKHA_LEGACY_EDIT_KEY__"]
+    ]);
+    let value = original;
+    for (const [legacy, token] of legacyTokens) value = value.replaceAll(legacy, token);
+    value = value
+      .replaceAll("https://github.com/khelkutumb/Qrivora", "https://github.com/khelkutumb/QRrekha")
+      .replaceAll("qrivora", "qrrekha")
+      .replaceAll("Qrivora", "Qrrekha")
+      .replaceAll("QRIVORA", "QRREKHA");
+    for (const [legacy, token] of legacyTokens) value = value.replaceAll(token, legacy);
+    if (value !== original) fs.writeFileSync(target, value);
   }
 }
 if (fs.existsSync(rebrandRoot)) rebrandExtractedTree(rebrandRoot);
