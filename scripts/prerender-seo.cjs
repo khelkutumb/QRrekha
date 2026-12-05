@@ -199,6 +199,7 @@ for (const page of pages) {
   html = setTag(html, /<meta name="twitter:title" content="[^"]*"[^>]*>/iu, '<meta name="twitter:title" content="' + escapeHtml(page.title) + '">');
   html = setTag(html, /<meta name="twitter:description" content="[^"]*"[^>]*>/iu, '<meta name="twitter:description" content="' + escapeHtml(page.description) + '">');
   html = setTag(html, /<meta name="robots" content="[^"]*"[^>]*>/iu, '<meta name="robots" content="index, follow, max-image-preview:large">');
+  html = setTag(html, /<link rel="icon"[^>]*>/iu, '<link rel="icon" type="image/svg+xml" href="/qrivora-logo.svg">');
   html = setTag(html, /<meta property="og:type" content="[^"]*"[^>]*>/iu, '<meta property="og:type" content="website">');
   html = setTag(html, /<meta property="og:site_name" content="[^"]*"[^>]*>/iu, '<meta property="og:site_name" content="Qrivora">');
   html = setTag(html, /<meta property="og:image" content="[^"]*"[^>]*>/iu, '<meta property="og:image" content="' + origin + '/qrivora-logo.svg">');
@@ -211,7 +212,7 @@ for (const page of pages) {
   const jsonLd = page.path === "/"
     ? { "@context": "https://schema.org", "@graph": [
         { "@type": "Organization", "@id": origin + "/#organization", name: "Qrivora", url: origin + "/" },
-        { "@type": "WebSite", "@id": origin + "/#website", name: "Qrivora", url: origin + "/", publisher: { "@id": origin + "/#organization" } },
+        { "@type": "WebSite", "@id": origin + "/#website", name: "Qrivora", alternateName: ["Qrivora QR", "qrivora.pages.dev"], url: origin + "/", publisher: { "@id": origin + "/#organization" } },
         { "@type": "WebPage", "@id": canonical + "#webpage", name: page.title, description: page.description, url: canonical, isPartOf: { "@id": origin + "/#website" } }
       ] }
     : page.path === "/create-qr"
