@@ -1,4 +1,4 @@
-import { getAccessToken, qrivoraSupabase } from "./qrivoraAuth";
+import { getAccessToken, qrrekhaSupabase } from "./qrrekhaAuth";
 
 const API_URL = import.meta.env.VITE_QRREKHA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api";
 
@@ -55,7 +55,7 @@ export async function uploadProfileAvatar(file: File): Promise<string> {
     headers: { "Content-Type": "application/json", ...await authHeaders() },
     body: JSON.stringify({ action: "avatar-upload-url", contentType }),
   }));
-  const { error } = await qrivoraSupabase.storage.from("qrrekha-avatars").uploadToSignedUrl(ticket.path, ticket.token, file, { contentType });
+  const { error } = await qrrekhaSupabase.storage.from("qrrekha-avatars").uploadToSignedUrl(ticket.path, ticket.token, file, { contentType });
   if (error) throw error;
   return ticket.publicUrl;
 }
