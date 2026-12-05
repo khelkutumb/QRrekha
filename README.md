@@ -14,7 +14,7 @@ Qrrekha creates a clean, mobile-friendly social profile page and a QR code that 
 - **Cloudflare Pages:** https://qrrekha.pages.dev
 - **Backend:** Qrrekha Supabase backend (Mumbai region), project ref `wymsoqrqptqdggcjrtlg`
 - **API:** `https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api`
-- **Storage:** the active Edge Function uses the `qrrekha-avatars` bucket. The old avatar bucket was empty when retired; the active API uses `qrrekha-avatars`.
+- **Storage:** the active Edge Function uses the `qrrekha-avatars` bucket. The empty legacy bucket remains unused because Supabase Storage bucket deletion requires its Storage API; no old policies remain.
 
 ## Hosted profile API
 
@@ -30,7 +30,7 @@ The Edge Function uses the platform-provided `SUPABASE_SERVICE_ROLE_KEY`; it mus
 
 ## Source archive
 
-The original React + TypeScript + Vite + Tailwind source is split into base64 chunks named `qrrekha-source.part-00` through `qrrekha-source.part-13`. These are retained as legacy build-artifact filenames; they are not the product or repository name.
+The original React + TypeScript + Vite + Tailwind source is split into base64 chunks named `qrrekha-source.part-00` through `qrrekha-source.part-13`. The build extracts the original source tree under the current `qrrekha` working directory.
 
 Extract it and run locally:
 
