@@ -294,16 +294,43 @@ async function handle(req: Request) {
     if (reportError) return response({ error: "Unable to submit the report. Please try again." }, 500, origin);
     return response({ ok: true }, 201, origin);
   }
+  if (action === "consume-avatar-upload") {
+    const path = body.path;
+    const token = body.token;
+    const contentType = body.contentType;
+    if (typeof path !== "string" || !/^social\/[0-9a-f-]{36}\.(jpg|png|webp)$/i.test(path) ||
+      typeof token !== "string" || !/^[a-f0-9]{64}$/i.test(token) ||
+      typeof contentType !== "string" || !["image/jpeg", "image/png", "image/webp"].includes(contentType)) {
+      return response({ error: "Invalid upload authorization." }, 400, origin);
+    }
+    const { data, error } = await supabase.from("qrrekha_upload_tokens")
+      .delete()
+      .eq("path", path)
+      .eq("token_hash", await sha256(token))
+      .eq("content_type", contentType)
+      .gt("expires_at", new Date().toISOString())
+      .select("path, content_type")
+      .maybeSingle();
+    if (error || !data) return response({ error: "Invalid or expired upload authorization." }, 401, origin);
+    return response({ ok: true, path: data.path, contentType: data.content_type }, 200, origin);
+  }
+
   if (action === "avatar-upload-url") {
     const types: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
     const contentType = body.contentType;
     if (typeof contentType !== "string" || !types[contentType]) return response({ error: "Choose a JPG, PNG or WebP image." }, 400, origin);
     if (!await rateLimit(req, "avatar-upload", 12, 3600)) return response({ error: "Photo upload limit reached. Try again later." }, 429, origin);
     const path = "social/" + crypto.randomUUID() + "." + types[contentType];
-    const { data, error } = await supabase.storage.from("qrrekha-avatars").createSignedUploadUrl(path, { upsert: false });
-    if (error || !data?.token) return response({ error: "Unable to prepare the profile photo upload." }, 500, origin);
-    const { data: publicData } = supabase.storage.from("qrrekha-avatars").getPublicUrl(path);
-    return response({ path, token: data.token, publicUrl: publicData.publicUrl }, 201, origin);
+    const token = newEditKey();
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+    const { error } = await supabase.from("qrrekha_upload_tokens").insert({
+      path, token_hash: await sha256(token), content_type: contentType, expires_at: expiresAt,
+    });
+    if (error) return response({ error: "Unable to prepare the profile photo upload." }, 500, origin);
+    await supabase.from("qrrekha_upload_tokens").delete()
+      .lt("expires_at", new Date(Date.now() - 60 * 60 * 1000).toISOString());
+    const uploadUrl = "https://qrrekha-media.sportmitr-edge.workers.dev/" + path;
+    return response({ path, token, publicUrl: uploadUrl, uploadUrl }, 201, origin);
   }
 
   if (action === "create") {
