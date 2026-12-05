@@ -1,4 +1,4 @@
-import { getAccessToken, qrrekhaSupabase } from "./qrrekhaAuth";
+import { getAccessToken } from "./qrrekhaAuth";
 
 const API_URL = import.meta.env.VITE_QRREKHA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api";
 
@@ -50,14 +50,18 @@ export async function uploadProfileAvatar(file: File): Promise<string> {
   if (!["image/jpeg", "image/png", "image/webp"].includes(contentType) || file.size > 5 * 1024 * 1024) {
     throw new Error("Choose a JPG, PNG or WebP image under 5 MB.");
   }
-  const ticket = await parseResponse<{ path: string; token: string; publicUrl: string }>(await fetch(API_URL, {
+  const ticket = await parseResponse<{ path: string; token: string; publicUrl: string; uploadUrl: string }>(await fetch(API_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...await authHeaders() },
     body: JSON.stringify({ action: "avatar-upload-url", contentType }),
   }));
-  const { error } = await qrrekhaSupabase.storage.from("qrrekha-avatars").uploadToSignedUrl(ticket.path, ticket.token, file, { contentType });
-  if (error) throw error;
-  return ticket.publicUrl;
+  const uploaded = await parseResponse<{ ok: boolean; path: string; publicUrl: string }>(await fetch(ticket.uploadUrl, {
+    method: "PUT",
+    headers: { "Content-Type": contentType, "X-Qrrekha-Upload-Token": ticket.token },
+    body: file,
+  }));
+  if (!uploaded.ok || uploaded.path !== ticket.path) throw new Error("The profile photo could not be saved.");
+  return uploaded.publicUrl || ticket.publicUrl;
 }
 
 export async function fetchManageProfile(slug: string, editKey: string): Promise<OwnedProfile> {
