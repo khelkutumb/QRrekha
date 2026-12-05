@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { qrivoraSupabase } from "./qrivoraAuth";
+import { qrrekhaSupabase } from "./qrrekhaAuth";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
 
@@ -27,7 +27,7 @@ export default function AuthPage() {
 
   useEffect(() => {
     let active = true;
-    qrivoraSupabase.auth.getSession().then(({ data }) => {
+    qrrekhaSupabase.auth.getSession().then(({ data }) => {
       if (active && data.session && (mode === "login" || mode === "signup")) {
         window.location.replace(safeNextPath());
       }
@@ -42,7 +42,7 @@ export default function AuthPage() {
       if (mode === "signup") {
         if (password.length < 8) throw new Error("Use a password with at least 8 characters.");
         if (password !== confirmPassword) throw new Error("Your passwords do not match.");
-        const { data, error } = await qrivoraSupabase.auth.signUp({
+        const { data, error } = await qrrekhaSupabase.auth.signUp({
           email: email.trim(),
           password,
           options: { emailRedirectTo: window.location.origin },
@@ -54,11 +54,11 @@ export default function AuthPage() {
         }
         setMessage("Check your email for the confirmation link. Once confirmed, log in to create your Social QR.");
       } else if (mode === "login") {
-        const { error } = await qrivoraSupabase.auth.signInWithPassword({ email: email.trim(), password });
+        const { error } = await qrrekhaSupabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         window.location.replace(safeNextPath());
       } else if (mode === "forgot") {
-        const { error } = await qrivoraSupabase.auth.resetPasswordForEmail(email.trim(), {
+        const { error } = await qrrekhaSupabase.auth.resetPasswordForEmail(email.trim(), {
           redirectTo: window.location.origin,
         });
         if (error) throw error;
@@ -66,7 +66,7 @@ export default function AuthPage() {
       } else {
         if (password.length < 8) throw new Error("Use a password with at least 8 characters.");
         if (password !== confirmPassword) throw new Error("Your passwords do not match.");
-        const { error } = await qrivoraSupabase.auth.updateUser({ password });
+        const { error } = await qrrekhaSupabase.auth.updateUser({ password });
         if (error) throw error;
         setMessage("Password updated. You can now continue to your account.");
         setTimeout(() => window.location.replace("/account"), 900);
