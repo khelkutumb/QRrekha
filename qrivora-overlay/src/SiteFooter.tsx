@@ -10,7 +10,7 @@ const groups = [
     ],
   },
   {
-    title: "Qrivora",
+    title: "Qrrekha",
     links: [
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
@@ -18,7 +18,7 @@ const groups = [
       { href: "/terms", label: "Terms" },
       { href: "/disclaimer", label: "Disclaimer" },
       { href: "/report", label: "Report a profile" },
-      { href: "mailto:khelkutumb@gmail.com?subject=Qrivora%20support", label: "Email support" },
+      { href: "mailto:khelkutumb@gmail.com?subject=Qrrekha%20support", label: "Email support" },
     ],
   },
 ];
@@ -62,7 +62,7 @@ export default function SiteFooter() {
           className="shrink-0 text-[11px] sm:pt-0.5"
           style={{ color: "var(--qr-muted, #718096)" }}
         >
-          © {new Date().getFullYear()} Qrivora
+          © {new Date().getFullYear()} Qrrekha
         </p>
       </div>
     </footer>
