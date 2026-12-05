@@ -1,4 +1,4 @@
-/* Qrivora design system — balanced light and dark palettes. */
+/* Qrrekha design system — balanced light and dark palettes. */
 :root {
   color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -23,7 +23,7 @@
   --qr-shadow: 0 12px 34px rgba(27, 39, 66, .07);
   --qr-shadow-raised: 0 20px 60px rgba(27, 39, 66, .12);
 }
-html.qrivora-dark, html.dark {
+html.qrrekha-dark, html.dark {
   color-scheme: dark;
   --qr-bg: #0b1020;
   --qr-surface: #141c2e;
@@ -56,102 +56,102 @@ h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -.025em; }
 p { text-wrap: pretty; }
 input, textarea, select { max-width: 100%; }
 :focus-visible { outline: 2px solid #7770ee; outline-offset: 2px; }
-html.qrivora-dark body, html.dark body { background: var(--qr-bg) !important; color: var(--qr-text) !important; }
-html.qrivora-dark #root, html.dark #root { background: transparent; color: inherit; }
+html.qrrekha-dark body, html.dark body { background: var(--qr-bg) !important; color: var(--qr-text) !important; }
+html.qrrekha-dark #root, html.dark #root { background: transparent; color: inherit; }
 /* Neutral surfaces */
-html.qrivora-dark .bg-white, html.dark .bg-white { background-color: var(--qr-surface) !important; }
-html.qrivora-dark .bg-slate-50, html.dark .bg-slate-50,
-html.qrivora-dark .bg-gray-50, html.dark .bg-gray-50,
-html.qrivora-dark .bg-zinc-50, html.dark .bg-zinc-50 { background-color: var(--qr-surface-soft) !important; }
-html.qrivora-dark .bg-slate-100, html.dark .bg-slate-100,
-html.qrivora-dark .bg-gray-100, html.dark .bg-gray-100,
-html.qrivora-dark .bg-zinc-100, html.dark .bg-zinc-100 { background-color: var(--qr-surface-muted) !important; }
-html.qrivora-dark .bg-slate-200, html.dark .bg-slate-200,
-html.qrivora-dark .bg-gray-200, html.dark .bg-gray-200 { background-color: #2a3850 !important; }
+html.qrrekha-dark .bg-white, html.dark .bg-white { background-color: var(--qr-surface) !important; }
+html.qrrekha-dark .bg-slate-50, html.dark .bg-slate-50,
+html.qrrekha-dark .bg-gray-50, html.dark .bg-gray-50,
+html.qrrekha-dark .bg-zinc-50, html.dark .bg-zinc-50 { background-color: var(--qr-surface-soft) !important; }
+html.qrrekha-dark .bg-slate-100, html.dark .bg-slate-100,
+html.qrrekha-dark .bg-gray-100, html.dark .bg-gray-100,
+html.qrrekha-dark .bg-zinc-100, html.dark .bg-zinc-100 { background-color: var(--qr-surface-muted) !important; }
+html.qrrekha-dark .bg-slate-200, html.dark .bg-slate-200,
+html.qrrekha-dark .bg-gray-200, html.dark .bg-gray-200 { background-color: #2a3850 !important; }
 /* Brand, information and status surfaces */
-html.qrivora-dark .bg-indigo-50, html.dark .bg-indigo-50,
-html.qrivora-dark .bg-violet-50, html.dark .bg-violet-50,
-html.qrivora-dark .bg-purple-50, html.dark .bg-purple-50,
-html.qrivora-dark .bg-blue-50, html.dark .bg-blue-50 { background-color: #252747 !important; }
-html.qrivora-dark .bg-indigo-100, html.dark .bg-indigo-100,
-html.qrivora-dark .bg-violet-100, html.dark .bg-violet-100,
-html.qrivora-dark .bg-purple-100, html.dark .bg-purple-100 { background-color: #30315a !important; }
-html.qrivora-dark .bg-emerald-50, html.dark .bg-emerald-50,
-html.qrivora-dark .bg-green-50, html.dark .bg-green-50,
-html.qrivora-dark .bg-teal-50, html.dark .bg-teal-50 { background-color: #15382f !important; }
-html.qrivora-dark .bg-emerald-100, html.dark .bg-emerald-100,
-html.qrivora-dark .bg-green-100, html.dark .bg-green-100 { background-color: #1c4a3e !important; }
-html.qrivora-dark .bg-rose-50, html.dark .bg-rose-50,
-html.qrivora-dark .bg-red-50, html.dark .bg-red-50,
-html.qrivora-dark .bg-pink-50, html.dark .bg-pink-50 { background-color: #402633 !important; }
-html.qrivora-dark .bg-amber-50, html.dark .bg-amber-50,
-html.qrivora-dark .bg-yellow-50, html.dark .bg-yellow-50,
-html.qrivora-dark .bg-orange-50, html.dark .bg-orange-50 { background-color: #40331f !important; }
+html.qrrekha-dark .bg-indigo-50, html.dark .bg-indigo-50,
+html.qrrekha-dark .bg-violet-50, html.dark .bg-violet-50,
+html.qrrekha-dark .bg-purple-50, html.dark .bg-purple-50,
+html.qrrekha-dark .bg-blue-50, html.dark .bg-blue-50 { background-color: #252747 !important; }
+html.qrrekha-dark .bg-indigo-100, html.dark .bg-indigo-100,
+html.qrrekha-dark .bg-violet-100, html.dark .bg-violet-100,
+html.qrrekha-dark .bg-purple-100, html.dark .bg-purple-100 { background-color: #30315a !important; }
+html.qrrekha-dark .bg-emerald-50, html.dark .bg-emerald-50,
+html.qrrekha-dark .bg-green-50, html.dark .bg-green-50,
+html.qrrekha-dark .bg-teal-50, html.dark .bg-teal-50 { background-color: #15382f !important; }
+html.qrrekha-dark .bg-emerald-100, html.dark .bg-emerald-100,
+html.qrrekha-dark .bg-green-100, html.dark .bg-green-100 { background-color: #1c4a3e !important; }
+html.qrrekha-dark .bg-rose-50, html.dark .bg-rose-50,
+html.qrrekha-dark .bg-red-50, html.dark .bg-red-50,
+html.qrrekha-dark .bg-pink-50, html.dark .bg-pink-50 { background-color: #402633 !important; }
+html.qrrekha-dark .bg-amber-50, html.dark .bg-amber-50,
+html.qrrekha-dark .bg-yellow-50, html.dark .bg-yellow-50,
+html.qrrekha-dark .bg-orange-50, html.dark .bg-orange-50 { background-color: #40331f !important; }
 /* Typography */
-html.qrivora-dark .text-slate-950, html.qrivora-dark .text-slate-900,
-html.qrivora-dark .text-slate-800, html.qrivora-dark .text-slate-700,
+html.qrrekha-dark .text-slate-950, html.qrrekha-dark .text-slate-900,
+html.qrrekha-dark .text-slate-800, html.qrrekha-dark .text-slate-700,
 html.dark .text-slate-950, html.dark .text-slate-900,
 html.dark .text-slate-800, html.dark .text-slate-700,
-html.qrivora-dark .text-gray-950, html.qrivora-dark .text-gray-900,
-html.qrivora-dark .text-gray-800, html.qrivora-dark .text-gray-700,
+html.qrrekha-dark .text-gray-950, html.qrrekha-dark .text-gray-900,
+html.qrrekha-dark .text-gray-800, html.qrrekha-dark .text-gray-700,
 html.dark .text-gray-950, html.dark .text-gray-900,
 html.dark .text-gray-800, html.dark .text-gray-700 { color: var(--qr-text) !important; }
-html.qrivora-dark .text-slate-600, html.qrivora-dark .text-slate-500,
-html.qrivora-dark .text-slate-400, html.dark .text-slate-600,
+html.qrrekha-dark .text-slate-600, html.qrrekha-dark .text-slate-500,
+html.qrrekha-dark .text-slate-400, html.dark .text-slate-600,
 html.dark .text-slate-500, html.dark .text-slate-400,
-html.qrivora-dark .text-gray-600, html.qrivora-dark .text-gray-500,
+html.qrrekha-dark .text-gray-600, html.qrrekha-dark .text-gray-500,
 html.dark .text-gray-600, html.dark .text-gray-500 { color: var(--qr-muted) !important; }
-html.qrivora-dark .text-indigo-900, html.qrivora-dark .text-indigo-800,
-html.qrivora-dark .text-indigo-700, html.qrivora-dark .text-indigo-600,
+html.qrrekha-dark .text-indigo-900, html.qrrekha-dark .text-indigo-800,
+html.qrrekha-dark .text-indigo-700, html.qrrekha-dark .text-indigo-600,
 html.dark .text-indigo-900, html.dark .text-indigo-800,
 html.dark .text-indigo-700, html.dark .text-indigo-600,
-html.qrivora-dark .text-violet-700, html.dark .text-violet-700,
-html.qrivora-dark .text-blue-700, html.dark .text-blue-700 { color: #c0bcff !important; }
-html.qrivora-dark .text-emerald-900, html.qrivora-dark .text-emerald-800,
-html.qrivora-dark .text-emerald-700, html.dark .text-emerald-900,
+html.qrrekha-dark .text-violet-700, html.dark .text-violet-700,
+html.qrrekha-dark .text-blue-700, html.dark .text-blue-700 { color: #c0bcff !important; }
+html.qrrekha-dark .text-emerald-900, html.qrrekha-dark .text-emerald-800,
+html.qrrekha-dark .text-emerald-700, html.dark .text-emerald-900,
 html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #8be0c1 !important; }
-html.qrivora-dark .text-rose-900, html.qrivora-dark .text-rose-800,
-html.qrivora-dark .text-rose-700, html.dark .text-rose-900,
+html.qrrekha-dark .text-rose-900, html.qrrekha-dark .text-rose-800,
+html.qrrekha-dark .text-rose-700, html.dark .text-rose-900,
 html.dark .text-rose-800, html.dark .text-rose-700,
-html.qrivora-dark .text-red-700, html.dark .text-red-700 { color: #ff9eaf !important; }
-html.qrivora-dark .text-amber-900, html.qrivora-dark .text-amber-800,
-html.qrivora-dark .text-amber-700, html.dark .text-amber-900,
+html.qrrekha-dark .text-red-700, html.dark .text-red-700 { color: #ff9eaf !important; }
+html.qrrekha-dark .text-amber-900, html.qrrekha-dark .text-amber-800,
+html.qrrekha-dark .text-amber-700, html.dark .text-amber-900,
 html.dark .text-amber-800, html.dark .text-amber-700 { color: #f5cb82 !important; }
 /* Borders, dividers and form controls */
-html.qrivora-dark [class*="border-slate-"], html.dark [class*="border-slate-"],
-html.qrivora-dark [class*="border-gray-"], html.dark [class*="border-gray-"],
-html.qrivora-dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]),
+html.qrrekha-dark [class*="border-slate-"], html.dark [class*="border-slate-"],
+html.qrrekha-dark [class*="border-gray-"], html.dark [class*="border-gray-"],
+html.qrrekha-dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]),
 html.dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]) { border-color: var(--qr-border) !important; }
-html.qrivora-dark input, html.qrivora-dark textarea, html.qrivora-dark select,
+html.qrrekha-dark input, html.qrrekha-dark textarea, html.qrrekha-dark select,
 html.dark input, html.dark textarea, html.dark select { background-color: #10192a; color: var(--qr-text); border-color: var(--qr-border-strong); }
-html.qrivora-dark input::placeholder, html.qrivora-dark textarea::placeholder,
+html.qrrekha-dark input::placeholder, html.qrrekha-dark textarea::placeholder,
 html.dark input::placeholder, html.dark textarea::placeholder { color: #8494ad; opacity: 1; }
-html.qrivora-dark option, html.dark option { background: var(--qr-surface); color: var(--qr-text); }
-html.qrivora-dark .placeholder-slate-400::placeholder, html.dark .placeholder-slate-400::placeholder { color: #8494ad !important; }
+html.qrrekha-dark option, html.dark option { background: var(--qr-surface); color: var(--qr-text); }
+html.qrrekha-dark .placeholder-slate-400::placeholder, html.dark .placeholder-slate-400::placeholder { color: #8494ad !important; }
 /* Keep primary actions vivid and readable; soften secondary buttons. */
-html.qrivora-dark .bg-slate-950, html.dark .bg-slate-950,
-html.qrivora-dark .bg-slate-900, html.dark .bg-slate-900 { background-color: #e7e9ff !important; color: #17182c !important; }
-html.qrivora-dark .bg-indigo-600, html.dark .bg-indigo-600,
-html.qrivora-dark .bg-indigo-700, html.dark .bg-indigo-700,
-html.qrivora-dark .bg-violet-600, html.dark .bg-violet-600 { background-color: #7770e9 !important; color: #fff !important; }
-html.qrivora-dark [class~="hover:bg-slate-700"]:hover, html.dark [class~="hover:bg-slate-700"]:hover { background-color: #d7d9fa !important; }
-html.qrivora-dark [class~="hover:bg-slate-50"]:hover, html.dark [class~="hover:bg-slate-50"]:hover { background-color: var(--qr-surface-muted) !important; }
-html.qrivora-dark .shadow-sm, html.dark .shadow-sm,
-html.qrivora-dark .shadow-md, html.dark .shadow-md { box-shadow: var(--qr-shadow) !important; }
-html.qrivora-dark .shadow-xl, html.dark .shadow-xl,
-html.qrivora-dark .shadow-2xl, html.dark .shadow-2xl { box-shadow: var(--qr-shadow-raised) !important; }
+html.qrrekha-dark .bg-slate-950, html.dark .bg-slate-950,
+html.qrrekha-dark .bg-slate-900, html.dark .bg-slate-900 { background-color: #e7e9ff !important; color: #17182c !important; }
+html.qrrekha-dark .bg-indigo-600, html.dark .bg-indigo-600,
+html.qrrekha-dark .bg-indigo-700, html.dark .bg-indigo-700,
+html.qrrekha-dark .bg-violet-600, html.dark .bg-violet-600 { background-color: #7770e9 !important; color: #fff !important; }
+html.qrrekha-dark [class~="hover:bg-slate-700"]:hover, html.dark [class~="hover:bg-slate-700"]:hover { background-color: #d7d9fa !important; }
+html.qrrekha-dark [class~="hover:bg-slate-50"]:hover, html.dark [class~="hover:bg-slate-50"]:hover { background-color: var(--qr-surface-muted) !important; }
+html.qrrekha-dark .shadow-sm, html.dark .shadow-sm,
+html.qrrekha-dark .shadow-md, html.dark .shadow-md { box-shadow: var(--qr-shadow) !important; }
+html.qrrekha-dark .shadow-xl, html.dark .shadow-xl,
+html.qrrekha-dark .shadow-2xl, html.dark .shadow-2xl { box-shadow: var(--qr-shadow-raised) !important; }
 /* Tame light-theme gradients and glass surfaces without flattening brand artwork. */
-html.qrivora-dark [class*="from-slate-50"], html.dark [class*="from-slate-50"] { --tw-gradient-from: #10192a var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(16 25 42 / 0) var(--tw-gradient-to-position) !important; }
-html.qrivora-dark [class*="to-white"], html.dark [class*="to-white"] { --tw-gradient-to: #141c2e var(--tw-gradient-to-position) !important; }
-html.qrivora-dark .backdrop-blur, html.dark .backdrop-blur { background-color: rgb(20 28 46 / .92); }
-html.qrivora-dark .qrivora-footer, html.dark .qrivora-footer { background: #0e1728 !important; border-color: var(--qr-border) !important; color: var(--qr-muted) !important; }
-html.qrivora-dark .qrivora-footer a, html.dark .qrivora-footer a { color: var(--qr-text) !important; }
-html.qrivora-dark .qrivora-footer p, html.dark .qrivora-footer p { color: var(--qr-muted) !important; }
+html.qrrekha-dark [class*="from-slate-50"], html.dark [class*="from-slate-50"] { --tw-gradient-from: #10192a var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(16 25 42 / 0) var(--tw-gradient-to-position) !important; }
+html.qrrekha-dark [class*="to-white"], html.dark [class*="to-white"] { --tw-gradient-to: #141c2e var(--tw-gradient-to-position) !important; }
+html.qrrekha-dark .backdrop-blur, html.dark .backdrop-blur { background-color: rgb(20 28 46 / .92); }
+html.qrrekha-dark .qrrekha-footer, html.dark .qrrekha-footer { background: #0e1728 !important; border-color: var(--qr-border) !important; color: var(--qr-muted) !important; }
+html.qrrekha-dark .qrrekha-footer a, html.dark .qrrekha-footer a { color: var(--qr-text) !important; }
+html.qrrekha-dark .qrrekha-footer p, html.dark .qrrekha-footer p { color: var(--qr-muted) !important; }
 /* Homepage: less dead space, compact feature cards and better mobile rhythm. */
-.qrivora-home main { min-height: auto; }
-.qrivora-home main section, .qrivora-home main article { min-height: 0; }
-.qrivora-home main section { scroll-margin-top: 5rem; }
-.qrivora-home [data-qrivora-compact-card="true"] { min-height: 0 !important; padding: 1rem !important; }
+.qrrekha-home main { min-height: auto; }
+.qrrekha-home main section, .qrrekha-home main article { min-height: 0; }
+.qrrekha-home main section { scroll-margin-top: 5rem; }
+.qrrekha-home [data-qrrekha-compact-card="true"] { min-height: 0 !important; padding: 1rem !important; }
 @media (max-width: 767px) {
   body { min-width: 320px; font-size: 14px; }
   #root, main, section, article, form { min-width: 0; max-width: 100%; }
@@ -159,10 +159,10 @@ html.qrivora-dark .qrivora-footer p, html.dark .qrivora-footer p { color: var(--
   input, textarea, select { min-width: 0; }
   table { display: block; max-width: 100%; overflow-x: auto; }
   [class*="grid-cols-"] { min-width: 0; }
-  .qrivora-home main { padding-top: 1rem !important; padding-bottom: 1.5rem !important; }
-  .qrivora-home main section { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; }
-  .qrivora-home main article, .qrivora-home [data-qrivora-compact-card="true"] { padding: .875rem !important; }
-  .qrivora-home [class*="min-h-screen"] { min-height: auto !important; }
+  .qrrekha-home main { padding-top: 1rem !important; padding-bottom: 1.5rem !important; }
+  .qrrekha-home main section { margin-top: 1.25rem !important; margin-bottom: 1.25rem !important; }
+  .qrrekha-home main article, .qrrekha-home [data-qrrekha-compact-card="true"] { padding: .875rem !important; }
+  .qrrekha-home [class*="min-h-screen"] { min-height: auto !important; }
 }
 
 
@@ -173,7 +173,7 @@ html.qrivora-dark .qrivora-footer p, html.dark .qrivora-footer p { color: var(--
   --qr-focus: #7167e8;
   --qr-card-radius: 22px;
 }
-html.qrivora-dark, html.dark {
+html.qrrekha-dark, html.dark {
   --qr-bg: #0a0f1c;
   --qr-surface: #111a2b;
   --qr-surface-raised: #172338;
@@ -195,137 +195,137 @@ html.qrivora-dark, html.dark {
   --qr-focus: #aaa4ff;
 }
 /* Include opacity variants emitted by Tailwind, not only solid colour utilities. */
-html.qrivora-dark [class*="bg-white"], html.dark [class*="bg-white"] {
+html.qrrekha-dark [class*="bg-white"], html.dark [class*="bg-white"] {
   background-color: var(--qr-surface) !important;
 }
-html.qrivora-dark [class*="bg-slate-50"], html.dark [class*="bg-slate-50"],
-html.qrivora-dark [class*="bg-gray-50"], html.dark [class*="bg-gray-50"],
-html.qrivora-dark [class*="bg-neutral-50"], html.dark [class*="bg-neutral-50"],
-html.qrivora-dark [class*="bg-zinc-50"], html.dark [class*="bg-zinc-50"] {
+html.qrrekha-dark [class*="bg-slate-50"], html.dark [class*="bg-slate-50"],
+html.qrrekha-dark [class*="bg-gray-50"], html.dark [class*="bg-gray-50"],
+html.qrrekha-dark [class*="bg-neutral-50"], html.dark [class*="bg-neutral-50"],
+html.qrrekha-dark [class*="bg-zinc-50"], html.dark [class*="bg-zinc-50"] {
   background-color: var(--qr-surface-soft) !important;
 }
-html.qrivora-dark [class*="bg-slate-100"], html.dark [class*="bg-slate-100"],
-html.qrivora-dark [class*="bg-gray-100"], html.dark [class*="bg-gray-100"],
-html.qrivora-dark [class*="bg-neutral-100"], html.dark [class*="bg-neutral-100"],
-html.qrivora-dark [class*="bg-zinc-100"], html.dark [class*="bg-zinc-100"] {
+html.qrrekha-dark [class*="bg-slate-100"], html.dark [class*="bg-slate-100"],
+html.qrrekha-dark [class*="bg-gray-100"], html.dark [class*="bg-gray-100"],
+html.qrrekha-dark [class*="bg-neutral-100"], html.dark [class*="bg-neutral-100"],
+html.qrrekha-dark [class*="bg-zinc-100"], html.dark [class*="bg-zinc-100"] {
   background-color: var(--qr-surface-muted) !important;
 }
-html.qrivora-dark [class*="text-black"], html.dark [class*="text-black"],
-html.qrivora-dark [class*="text-neutral-950"], html.dark [class*="text-neutral-950"],
-html.qrivora-dark [class*="text-zinc-950"], html.dark [class*="text-zinc-950"] {
+html.qrrekha-dark [class*="text-black"], html.dark [class*="text-black"],
+html.qrrekha-dark [class*="text-neutral-950"], html.dark [class*="text-neutral-950"],
+html.qrrekha-dark [class*="text-zinc-950"], html.dark [class*="text-zinc-950"] {
   color: var(--qr-text) !important;
 }
-html.qrivora-dark [class*="text-neutral-700"], html.qrivora-dark [class*="text-neutral-600"],
-html.qrivora-dark [class*="text-zinc-700"], html.qrivora-dark [class*="text-zinc-600"],
-html.qrivora-dark [class*="text-stone-700"], html.qrivora-dark [class*="text-stone-600"],
+html.qrrekha-dark [class*="text-neutral-700"], html.qrrekha-dark [class*="text-neutral-600"],
+html.qrrekha-dark [class*="text-zinc-700"], html.qrrekha-dark [class*="text-zinc-600"],
+html.qrrekha-dark [class*="text-stone-700"], html.qrrekha-dark [class*="text-stone-600"],
 html.dark [class*="text-neutral-700"], html.dark [class*="text-neutral-600"],
 html.dark [class*="text-zinc-700"], html.dark [class*="text-zinc-600"],
 html.dark [class*="text-stone-700"], html.dark [class*="text-stone-600"] {
   color: var(--qr-text-secondary) !important;
 }
-html.qrivora-dark [class*="border-white"], html.dark [class*="border-white"],
-html.qrivora-dark [class*="border-neutral-"], html.dark [class*="border-neutral-"],
-html.qrivora-dark [class*="border-zinc-"], html.dark [class*="border-zinc-"],
-html.qrivora-dark [class*="border-stone-"], html.dark [class*="border-stone-"] {
+html.qrrekha-dark [class*="border-white"], html.dark [class*="border-white"],
+html.qrrekha-dark [class*="border-neutral-"], html.dark [class*="border-neutral-"],
+html.qrrekha-dark [class*="border-zinc-"], html.dark [class*="border-zinc-"],
+html.qrrekha-dark [class*="border-stone-"], html.dark [class*="border-stone-"] {
   border-color: var(--qr-border) !important;
 }
-html.qrivora-dark [class*="bg-indigo-"], html.dark [class*="bg-indigo-"],
-html.qrivora-dark [class*="bg-violet-"], html.dark [class*="bg-violet-"] {
+html.qrrekha-dark [class*="bg-indigo-"], html.dark [class*="bg-indigo-"],
+html.qrrekha-dark [class*="bg-violet-"], html.dark [class*="bg-violet-"] {
   --tw-bg-opacity: 1;
 }
-html.qrivora-dark .bg-indigo-600, html.dark .bg-indigo-600,
-html.qrivora-dark .bg-violet-600, html.dark .bg-violet-600 {
+html.qrrekha-dark .bg-indigo-600, html.dark .bg-indigo-600,
+html.qrrekha-dark .bg-violet-600, html.dark .bg-violet-600 {
   background-color: #7169df !important;
   color: #fff !important;
 }
-html.qrivora-dark .bg-slate-950, html.dark .bg-slate-950,
-html.qrivora-dark .bg-slate-900, html.dark .bg-slate-900 {
+html.qrrekha-dark .bg-slate-950, html.dark .bg-slate-950,
+html.qrrekha-dark .bg-slate-900, html.dark .bg-slate-900 {
   background-color: #e9eaff !important;
   color: #17182b !important;
 }
-html.qrivora-dark button:focus-visible, html.dark button:focus-visible,
-html.qrivora-dark a:focus-visible, html.dark a:focus-visible,
-html.qrivora-dark input:focus-visible, html.dark input:focus-visible,
-html.qrivora-dark textarea:focus-visible, html.dark textarea:focus-visible,
-html.qrivora-dark select:focus-visible, html.dark select:focus-visible {
+html.qrrekha-dark button:focus-visible, html.dark button:focus-visible,
+html.qrrekha-dark a:focus-visible, html.dark a:focus-visible,
+html.qrrekha-dark input:focus-visible, html.dark input:focus-visible,
+html.qrrekha-dark textarea:focus-visible, html.dark textarea:focus-visible,
+html.qrrekha-dark select:focus-visible, html.dark select:focus-visible {
   outline-color: var(--qr-focus) !important;
 }
-html.qrivora-dark .rounded-2xl, html.dark .rounded-2xl,
-html.qrivora-dark .rounded-3xl, html.dark .rounded-3xl {
+html.qrrekha-dark .rounded-2xl, html.dark .rounded-2xl,
+html.qrrekha-dark .rounded-3xl, html.dark .rounded-3xl {
   border-color: var(--qr-border);
 }
-html.qrivora-dark [data-qrivora-controls="true"] button, html.dark [data-qrivora-controls="true"] button {
+html.qrrekha-dark [data-qrrekha-controls="true"] button, html.dark [data-qrrekha-controls="true"] button {
   border-color: var(--qr-border-strong) !important;
   background-color: rgb(17 26 43 / .94) !important;
   color: var(--qr-text) !important;
   box-shadow: 0 8px 24px rgb(0 0 0 / .3) !important;
 }
-html.qrivora-dark [data-qrivora-controls="true"] nav, html.dark [data-qrivora-controls="true"] nav {
+html.qrrekha-dark [data-qrrekha-controls="true"] nav, html.dark [data-qrrekha-controls="true"] nav {
   background-color: var(--qr-surface) !important;
   border-color: var(--qr-border) !important;
   box-shadow: var(--qr-shadow-raised) !important;
 }
-html.qrivora-dark [data-qrivora-controls="true"] nav a,
-html.qrivora-dark [data-qrivora-controls="true"] nav button,
-html.dark [data-qrivora-controls="true"] nav a,
-html.dark [data-qrivora-controls="true"] nav button {
+html.qrrekha-dark [data-qrrekha-controls="true"] nav a,
+html.qrrekha-dark [data-qrrekha-controls="true"] nav button,
+html.dark [data-qrrekha-controls="true"] nav a,
+html.dark [data-qrrekha-controls="true"] nav button {
   color: var(--qr-text) !important;
 }
-html.qrivora-dark [data-qrivora-controls="true"] nav a:hover,
-html.qrivora-dark [data-qrivora-controls="true"] nav button:hover,
-html.dark [data-qrivora-controls="true"] nav a:hover,
-html.dark [data-qrivora-controls="true"] nav button:hover {
+html.qrrekha-dark [data-qrrekha-controls="true"] nav a:hover,
+html.qrrekha-dark [data-qrrekha-controls="true"] nav button:hover,
+html.dark [data-qrrekha-controls="true"] nav a:hover,
+html.dark [data-qrrekha-controls="true"] nav button:hover {
   background-color: var(--qr-surface-muted) !important;
 }
-html.qrivora-dark [data-qrivora-controls="true"] nav .bg-slate-900,
-html.dark [data-qrivora-controls="true"] nav .bg-slate-900 {
+html.qrrekha-dark [data-qrrekha-controls="true"] nav .bg-slate-900,
+html.dark [data-qrrekha-controls="true"] nav .bg-slate-900 {
   background-color: #7169df !important;
   color: white !important;
 }
 /* Compact home page sections without squeezing the primary message. */
-.qrivora-home main { min-height: 0 !important; }
-.qrivora-home main > section { min-height: 0 !important; }
-.qrivora-home main section article,
-.qrivora-home main section [class*="card"],
-.qrivora-home [data-qrivora-compact-card="true"] {
+.qrrekha-home main { min-height: 0 !important; }
+.qrrekha-home main > section { min-height: 0 !important; }
+.qrrekha-home main section article,
+.qrrekha-home main section [class*="card"],
+.qrrekha-home [data-qrrekha-compact-card="true"] {
   min-height: 0 !important;
   height: auto !important;
   padding-block: 1rem !important;
 }
-.qrivora-home main section [class*="py-"],
-.qrivora-home main section [class*="space-y-"] {
+.qrrekha-home main section [class*="py-"],
+.qrrekha-home main section [class*="space-y-"] {
   scroll-margin-top: 5rem;
 }
 @media (min-width: 768px) {
-  .qrivora-home main { padding-top: 2rem !important; }
+  .qrrekha-home main { padding-top: 2rem !important; }
 }
 @media (max-width: 767px) {
-  .qrivora-home main { padding-inline: 1rem !important; }
-  .qrivora-home main > section { margin-block: 1rem !important; }
-  .qrivora-home main section article,
-  .qrivora-home [data-qrivora-compact-card="true"] { padding: .8rem !important; }
-  .qrivora-home main [class*="gap-"] { row-gap: .75rem; }
-  .qrivora-home main [class*="min-h-"] { min-height: 0 !important; }
-  .qrivora-home main [class*="py-"] { padding-top: 1rem !important; padding-bottom: 1rem !important; }
-  .qrivora-home main h1 { font-size: clamp(2rem, 9vw, 3.25rem) !important; line-height: 1.08 !important; }
+  .qrrekha-home main { padding-inline: 1rem !important; }
+  .qrrekha-home main > section { margin-block: 1rem !important; }
+  .qrrekha-home main section article,
+  .qrrekha-home [data-qrrekha-compact-card="true"] { padding: .8rem !important; }
+  .qrrekha-home main [class*="gap-"] { row-gap: .75rem; }
+  .qrrekha-home main [class*="min-h-"] { min-height: 0 !important; }
+  .qrrekha-home main [class*="py-"] { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+  .qrrekha-home main h1 { font-size: clamp(2rem, 9vw, 3.25rem) !important; line-height: 1.08 !important; }
 }
 
 
-.qrivora-home main section [class*="rounded-2xl"],
-.qrivora-home main section [class*="rounded-3xl"] {
+.qrrekha-home main section [class*="rounded-2xl"],
+.qrrekha-home main section [class*="rounded-3xl"] {
   min-height: 0 !important;
   height: auto !important;
   padding-block: .9rem !important;
 }
 @media (max-width: 767px) {
-  .qrivora-home main section [class*="rounded-2xl"],
-  .qrivora-home main section [class*="rounded-3xl"] {
+  .qrrekha-home main section [class*="rounded-2xl"],
+  .qrrekha-home main section [class*="rounded-3xl"] {
     padding: .8rem !important;
   }
 }
 
 
-/* Qrivora typography refresh: confident display type with readable body copy. */
+/* Qrrekha typography refresh: confident display type with readable body copy. */
 :root {
   color-scheme: light;
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -369,7 +369,7 @@ button, input, textarea, select, label { font-family: "Inter", ui-sans-serif, sy
 .text-4xl { font-size: clamp(2.45rem, 5vw, 3.6rem) !important; }
 .text-5xl { font-size: clamp(2.8rem, 6vw, 4.3rem) !important; }
 
-html.qrivora-dark, html.dark {
+html.qrrekha-dark, html.dark {
   color-scheme: dark;
   --qr-bg: #000000;
   --qr-surface: #080808;
@@ -389,113 +389,113 @@ html.qrivora-dark, html.dark {
   --qr-shadow: 0 12px 34px rgb(0 0 0 / .45);
   --qr-shadow-raised: 0 22px 58px rgb(0 0 0 / .65);
 }
-html.qrivora-dark body, html.dark body,
-html.qrivora-dark #root, html.dark #root,
-html.qrivora-dark main, html.dark main {
+html.qrrekha-dark body, html.dark body,
+html.qrrekha-dark #root, html.dark #root,
+html.qrrekha-dark main, html.dark main {
   background-color: #000 !important;
   color: var(--qr-text) !important;
 }
-html.qrivora-dark [class*="bg-white"], html.dark [class*="bg-white"] {
+html.qrrekha-dark [class*="bg-white"], html.dark [class*="bg-white"] {
   background-color: rgb(255 255 255 / .045) !important;
 }
-html.qrivora-dark [class*="bg-slate-50"], html.dark [class*="bg-slate-50"],
-html.qrivora-dark [class*="bg-gray-50"], html.dark [class*="bg-gray-50"],
-html.qrivora-dark [class*="bg-zinc-50"], html.dark [class*="bg-zinc-50"],
-html.qrivora-dark [class*="bg-neutral-50"], html.dark [class*="bg-neutral-50"],
-html.qrivora-dark [class*="bg-indigo-50"], html.dark [class*="bg-indigo-50"],
-html.qrivora-dark [class*="bg-violet-50"], html.dark [class*="bg-violet-50"],
-html.qrivora-dark [class*="bg-purple-50"], html.dark [class*="bg-purple-50"],
-html.qrivora-dark [class*="bg-blue-50"], html.dark [class*="bg-blue-50"],
-html.qrivora-dark [class*="bg-emerald-50"], html.dark [class*="bg-emerald-50"],
-html.qrivora-dark [class*="bg-green-50"], html.dark [class*="bg-green-50"],
-html.qrivora-dark [class*="bg-teal-50"], html.dark [class*="bg-teal-50"],
-html.qrivora-dark [class*="bg-rose-50"], html.dark [class*="bg-rose-50"],
-html.qrivora-dark [class*="bg-red-50"], html.dark [class*="bg-red-50"],
-html.qrivora-dark [class*="bg-amber-50"], html.dark [class*="bg-amber-50"],
-html.qrivora-dark [class*="bg-yellow-50"], html.dark [class*="bg-yellow-50"],
-html.qrivora-dark [class*="bg-orange-50"], html.dark [class*="bg-orange-50"] {
+html.qrrekha-dark [class*="bg-slate-50"], html.dark [class*="bg-slate-50"],
+html.qrrekha-dark [class*="bg-gray-50"], html.dark [class*="bg-gray-50"],
+html.qrrekha-dark [class*="bg-zinc-50"], html.dark [class*="bg-zinc-50"],
+html.qrrekha-dark [class*="bg-neutral-50"], html.dark [class*="bg-neutral-50"],
+html.qrrekha-dark [class*="bg-indigo-50"], html.dark [class*="bg-indigo-50"],
+html.qrrekha-dark [class*="bg-violet-50"], html.dark [class*="bg-violet-50"],
+html.qrrekha-dark [class*="bg-purple-50"], html.dark [class*="bg-purple-50"],
+html.qrrekha-dark [class*="bg-blue-50"], html.dark [class*="bg-blue-50"],
+html.qrrekha-dark [class*="bg-emerald-50"], html.dark [class*="bg-emerald-50"],
+html.qrrekha-dark [class*="bg-green-50"], html.dark [class*="bg-green-50"],
+html.qrrekha-dark [class*="bg-teal-50"], html.dark [class*="bg-teal-50"],
+html.qrrekha-dark [class*="bg-rose-50"], html.dark [class*="bg-rose-50"],
+html.qrrekha-dark [class*="bg-red-50"], html.dark [class*="bg-red-50"],
+html.qrrekha-dark [class*="bg-amber-50"], html.dark [class*="bg-amber-50"],
+html.qrrekha-dark [class*="bg-yellow-50"], html.dark [class*="bg-yellow-50"],
+html.qrrekha-dark [class*="bg-orange-50"], html.dark [class*="bg-orange-50"] {
   background-color: rgb(255 255 255 / .045) !important;
 }
-html.qrivora-dark [class*="bg-slate-100"], html.dark [class*="bg-slate-100"],
-html.qrivora-dark [class*="bg-gray-100"], html.dark [class*="bg-gray-100"],
-html.qrivora-dark [class*="bg-zinc-100"], html.dark [class*="bg-zinc-100"],
-html.qrivora-dark [class*="bg-neutral-100"], html.dark [class*="bg-neutral-100"],
-html.qrivora-dark [class*="bg-indigo-100"], html.dark [class*="bg-indigo-100"],
-html.qrivora-dark [class*="bg-violet-100"], html.dark [class*="bg-violet-100"],
-html.qrivora-dark [class*="bg-purple-100"], html.dark [class*="bg-purple-100"],
-html.qrivora-dark [class*="bg-emerald-100"], html.dark [class*="bg-emerald-100"],
-html.qrivora-dark [class*="bg-green-100"], html.dark [class*="bg-green-100"] {
+html.qrrekha-dark [class*="bg-slate-100"], html.dark [class*="bg-slate-100"],
+html.qrrekha-dark [class*="bg-gray-100"], html.dark [class*="bg-gray-100"],
+html.qrrekha-dark [class*="bg-zinc-100"], html.dark [class*="bg-zinc-100"],
+html.qrrekha-dark [class*="bg-neutral-100"], html.dark [class*="bg-neutral-100"],
+html.qrrekha-dark [class*="bg-indigo-100"], html.dark [class*="bg-indigo-100"],
+html.qrrekha-dark [class*="bg-violet-100"], html.dark [class*="bg-violet-100"],
+html.qrrekha-dark [class*="bg-purple-100"], html.dark [class*="bg-purple-100"],
+html.qrrekha-dark [class*="bg-emerald-100"], html.dark [class*="bg-emerald-100"],
+html.qrrekha-dark [class*="bg-green-100"], html.dark [class*="bg-green-100"] {
   background-color: rgb(255 255 255 / .075) !important;
 }
-html.qrivora-dark [class*="bg-slate-200"], html.dark [class*="bg-slate-200"],
-html.qrivora-dark [class*="bg-gray-200"], html.dark [class*="bg-gray-200"] {
+html.qrrekha-dark [class*="bg-slate-200"], html.dark [class*="bg-slate-200"],
+html.qrrekha-dark [class*="bg-gray-200"], html.dark [class*="bg-gray-200"] {
   background-color: rgb(255 255 255 / .11) !important;
 }
-html.qrivora-dark .bg-indigo-600, html.dark .bg-indigo-600,
-html.qrivora-dark .bg-indigo-700, html.dark .bg-indigo-700,
-html.qrivora-dark .bg-violet-600, html.dark .bg-violet-600 {
+html.qrrekha-dark .bg-indigo-600, html.dark .bg-indigo-600,
+html.qrrekha-dark .bg-indigo-700, html.dark .bg-indigo-700,
+html.qrrekha-dark .bg-violet-600, html.dark .bg-violet-600 {
   background-color: #6d5ce7 !important;
   color: #fff !important;
 }
-html.qrivora-dark .bg-slate-950, html.dark .bg-slate-950,
-html.qrivora-dark .bg-slate-900, html.dark .bg-slate-900 {
+html.qrrekha-dark .bg-slate-950, html.dark .bg-slate-950,
+html.qrrekha-dark .bg-slate-900, html.dark .bg-slate-900 {
   background-color: rgb(255 255 255 / .10) !important;
   color: #fff !important;
 }
-html.qrivora-dark [class*="from-slate-"], html.dark [class*="from-slate-"],
-html.qrivora-dark [class*="from-indigo-"], html.dark [class*="from-indigo-"],
-html.qrivora-dark [class*="from-violet-"], html.dark [class*="from-violet-"] {
+html.qrrekha-dark [class*="from-slate-"], html.dark [class*="from-slate-"],
+html.qrrekha-dark [class*="from-indigo-"], html.dark [class*="from-indigo-"],
+html.qrrekha-dark [class*="from-violet-"], html.dark [class*="from-violet-"] {
   --tw-gradient-from: #080808 var(--tw-gradient-from-position) !important;
   --tw-gradient-to: rgb(8 8 8 / 0) var(--tw-gradient-to-position) !important;
 }
-html.qrivora-dark [class*="to-white"], html.dark [class*="to-white"],
-html.qrivora-dark [class*="to-slate-50"], html.dark [class*="to-slate-50"],
-html.qrivora-dark [class*="to-indigo-50"], html.dark [class*="to-indigo-50"] {
+html.qrrekha-dark [class*="to-white"], html.dark [class*="to-white"],
+html.qrrekha-dark [class*="to-slate-50"], html.dark [class*="to-slate-50"],
+html.qrrekha-dark [class*="to-indigo-50"], html.dark [class*="to-indigo-50"] {
   --tw-gradient-to: #000 var(--tw-gradient-to-position) !important;
 }
-html.qrivora-dark input, html.qrivora-dark textarea, html.qrivora-dark select,
+html.qrrekha-dark input, html.qrrekha-dark textarea, html.qrrekha-dark select,
 html.dark input, html.dark textarea, html.dark select {
   background-color: rgb(255 255 255 / .055) !important;
   color: var(--qr-text) !important;
   border-color: var(--qr-border-strong) !important;
 }
-html.qrivora-dark option, html.dark option { background: #080808; color: var(--qr-text); }
-html.qrivora-dark input::placeholder, html.qrivora-dark textarea::placeholder,
+html.qrrekha-dark option, html.dark option { background: #080808; color: var(--qr-text); }
+html.qrrekha-dark input::placeholder, html.qrrekha-dark textarea::placeholder,
 html.dark input::placeholder, html.dark textarea::placeholder { color: #898992 !important; }
-html.qrivora-dark [class*="border-slate-"], html.dark [class*="border-slate-"],
-html.qrivora-dark [class*="border-gray-"], html.dark [class*="border-gray-"],
-html.qrivora-dark [class*="border-indigo-"], html.dark [class*="border-indigo-"],
-html.qrivora-dark [class*="border-white"], html.dark [class*="border-white"] {
+html.qrrekha-dark [class*="border-slate-"], html.dark [class*="border-slate-"],
+html.qrrekha-dark [class*="border-gray-"], html.dark [class*="border-gray-"],
+html.qrrekha-dark [class*="border-indigo-"], html.dark [class*="border-indigo-"],
+html.qrrekha-dark [class*="border-white"], html.dark [class*="border-white"] {
   border-color: var(--qr-border) !important;
 }
-html.qrivora-dark [class*="text-slate-"], html.dark [class*="text-slate-"],
-html.qrivora-dark [class*="text-gray-"], html.dark [class*="text-gray-"],
-html.qrivora-dark [class*="text-zinc-"], html.dark [class*="text-zinc-"],
-html.qrivora-dark [class*="text-neutral-"], html.dark [class*="text-neutral-"] {
+html.qrrekha-dark [class*="text-slate-"], html.dark [class*="text-slate-"],
+html.qrrekha-dark [class*="text-gray-"], html.dark [class*="text-gray-"],
+html.qrrekha-dark [class*="text-zinc-"], html.dark [class*="text-zinc-"],
+html.qrrekha-dark [class*="text-neutral-"], html.dark [class*="text-neutral-"] {
   color: var(--qr-text-secondary) !important;
 }
-html.qrivora-dark [class*="text-indigo-"], html.dark [class*="text-indigo-"],
-html.qrivora-dark [class*="text-violet-"], html.dark [class*="text-violet-"] {
+html.qrrekha-dark [class*="text-indigo-"], html.dark [class*="text-indigo-"],
+html.qrrekha-dark [class*="text-violet-"], html.dark [class*="text-violet-"] {
   color: #c0b7ff !important;
 }
-html.qrivora-dark [class*="text-black"], html.dark [class*="text-black"] { color: #f7f7fa !important; }
-html.qrivora-dark .shadow-sm, html.qrivora-dark .shadow-md, html.dark .shadow-sm, html.dark .shadow-md { box-shadow: var(--qr-shadow) !important; }
-html.qrivora-dark .shadow-xl, html.qrivora-dark .shadow-2xl, html.dark .shadow-xl, html.dark .shadow-2xl { box-shadow: var(--qr-shadow-raised) !important; }
-html.qrivora-dark .backdrop-blur, html.dark .backdrop-blur { background-color: rgb(0 0 0 / .88) !important; }
-html.qrivora-dark .qrivora-footer, html.dark .qrivora-footer { background: #000 !important; border-color: #262626 !important; color: #a0a0aa !important; }
-html.qrivora-dark .qrivora-footer a, html.dark .qrivora-footer a { color: #f7f7fa !important; }
-html.qrivora-dark [data-qrivora-controls="true"] button, html.dark [data-qrivora-controls="true"] button {
+html.qrrekha-dark [class*="text-black"], html.dark [class*="text-black"] { color: #f7f7fa !important; }
+html.qrrekha-dark .shadow-sm, html.qrrekha-dark .shadow-md, html.dark .shadow-sm, html.dark .shadow-md { box-shadow: var(--qr-shadow) !important; }
+html.qrrekha-dark .shadow-xl, html.qrrekha-dark .shadow-2xl, html.dark .shadow-xl, html.dark .shadow-2xl { box-shadow: var(--qr-shadow-raised) !important; }
+html.qrrekha-dark .backdrop-blur, html.dark .backdrop-blur { background-color: rgb(0 0 0 / .88) !important; }
+html.qrrekha-dark .qrrekha-footer, html.dark .qrrekha-footer { background: #000 !important; border-color: #262626 !important; color: #a0a0aa !important; }
+html.qrrekha-dark .qrrekha-footer a, html.dark .qrrekha-footer a { color: #f7f7fa !important; }
+html.qrrekha-dark [data-qrrekha-controls="true"] button, html.dark [data-qrrekha-controls="true"] button {
   background: rgb(255 255 255 / .07) !important; color: #fff !important; border-color: #333 !important;
 }
-html.qrivora-dark [data-qrivora-controls="true"] nav, html.dark [data-qrivora-controls="true"] nav {
+html.qrrekha-dark [data-qrrekha-controls="true"] nav, html.dark [data-qrrekha-controls="true"] nav {
   background: #080808 !important; border-color: #292929 !important;
 }
 
 /* Homepage refinements: concise cards, larger icon marks and edge-to-edge mobile feature panel. */
-.qrivora-home main { min-height: 0 !important; }
-.qrivora-home main section, .qrivora-home main article { min-height: 0 !important; }
-.qrivora-feature-card { min-height: 0 !important; height: auto !important; padding: 1rem !important; }
-.qrivora-feature-title-row {
+.qrrekha-home main { min-height: 0 !important; }
+.qrrekha-home main section, .qrrekha-home main article { min-height: 0 !important; }
+.qrrekha-feature-card { min-height: 0 !important; height: auto !important; padding: 1rem !important; }
+.qrrekha-feature-title-row {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
@@ -504,34 +504,34 @@ html.qrivora-dark [data-qrivora-controls="true"] nav, html.dark [data-qrivora-co
   min-width: 0;
   text-align: left !important;
 }
-.qrivora-feature-title-row > :first-child {
+.qrrekha-feature-title-row > :first-child {
   flex: 0 0 48px !important;
   width: 48px !important;
   height: 48px !important;
   min-width: 48px !important;
   margin: 0 !important;
 }
-.qrivora-feature-title-row img, .qrivora-feature-title-row svg {
+.qrrekha-feature-title-row img, .qrrekha-feature-title-row svg {
   width: 100% !important;
   height: 100% !important;
   max-width: 48px !important;
   max-height: 48px !important;
 }
-.qrivora-feature-title-row h3, .qrivora-feature-title-row h4 {
+.qrrekha-feature-title-row h3, .qrrekha-feature-title-row h4 {
   margin: 0 !important;
   font-size: 1.08rem !important;
   line-height: 1.25 !important;
   text-align: left !important;
 }
-.qrivora-feature-card p { margin-top: .45rem !important; }
+.qrrekha-feature-card p { margin-top: .45rem !important; }
 
 @media (max-width: 767px) {
   body { font-size: 15.5px !important; }
-  .qrivora-home main { padding-inline: 1rem !important; }
-  .qrivora-home main > section { margin-block: 1rem !important; }
-  .qrivora-home main section article, .qrivora-feature-card { padding: .85rem !important; }
-  .qrivora-home main h1 { font-size: clamp(2.35rem, 10vw, 3.35rem) !important; line-height: 1.08 !important; }
-  .qrivora-home main section [class*="min-h-"] { min-height: 0 !important; }
+  .qrrekha-home main { padding-inline: 1rem !important; }
+  .qrrekha-home main > section { margin-block: 1rem !important; }
+  .qrrekha-home main section article, .qrrekha-feature-card { padding: .85rem !important; }
+  .qrrekha-home main h1 { font-size: clamp(2.35rem, 10vw, 3.35rem) !important; line-height: 1.08 !important; }
+  .qrrekha-home main section [class*="min-h-"] { min-height: 0 !important; }
 
 
 }
@@ -553,43 +553,43 @@ body { font-size: 16.5px !important; line-height: 1.65 !important; }
   h1 { font-size: clamp(2.5rem, 10vw, 3.5rem) !important; }
   h2 { font-size: clamp(1.8rem, 7vw, 2.4rem) !important; }
 }
-html.qrivora-dark, html.dark {
+html.qrrekha-dark, html.dark {
   --qr-bg:#000; --qr-surface:#080808; --qr-surface-raised:#111;
   --qr-surface-muted:#181818; --qr-surface-soft:#050505;
   --qr-text:#fafafa; --qr-text-secondary:#d5d5d5; --qr-muted:#a3a3a3;
   --qr-border:#292929; --qr-border-strong:#414141;
 }
-html.qrivora-dark body, html.qrivora-dark #root, html.qrivora-dark main,
+html.qrrekha-dark body, html.qrrekha-dark #root, html.qrrekha-dark main,
 html.dark body, html.dark #root, html.dark main { background-color:#000 !important; }
-html.qrivora-dark [class*="bg-"], html.dark [class*="bg-"] { background-color:rgb(255 255 255 / .045) !important; }
-html.qrivora-dark [class*="bg-indigo-6"], html.qrivora-dark [class*="bg-indigo-7"],
-html.qrivora-dark [class*="bg-violet-6"], html.dark [class*="bg-indigo-6"],
+html.qrrekha-dark [class*="bg-"], html.dark [class*="bg-"] { background-color:rgb(255 255 255 / .045) !important; }
+html.qrrekha-dark [class*="bg-indigo-6"], html.qrrekha-dark [class*="bg-indigo-7"],
+html.qrrekha-dark [class*="bg-violet-6"], html.dark [class*="bg-indigo-6"],
 html.dark [class*="bg-indigo-7"], html.dark [class*="bg-violet-6"] {
   background-color:#6d5ce7 !important; color:#fff !important;
 }
-html.qrivora-dark [class*="bg-black"], html.dark [class*="bg-black"],
-html.qrivora-dark .qrivora-footer, html.dark .qrivora-footer { background-color:#000 !important; }
-html.qrivora-dark [class*="from-"], html.dark [class*="from-"] {
+html.qrrekha-dark [class*="bg-black"], html.dark [class*="bg-black"],
+html.qrrekha-dark .qrrekha-footer, html.dark .qrrekha-footer { background-color:#000 !important; }
+html.qrrekha-dark [class*="from-"], html.dark [class*="from-"] {
   --tw-gradient-from:#080808 var(--tw-gradient-from-position) !important;
   --tw-gradient-to:rgb(8 8 8 / 0) var(--tw-gradient-to-position) !important;
 }
-html.qrivora-dark [class*="via-"], html.dark [class*="via-"] { --tw-gradient-stops:#080808, #000 !important; }
-html.qrivora-dark [class*="to-"], html.dark [class*="to-"] { --tw-gradient-to:#000 var(--tw-gradient-to-position) !important; }
-.qrivora-feature-title-row { gap:1rem !important; align-items:center !important; }
-.qrivora-feature-title-row > :first-child {
+html.qrrekha-dark [class*="via-"], html.dark [class*="via-"] { --tw-gradient-stops:#080808, #000 !important; }
+html.qrrekha-dark [class*="to-"], html.dark [class*="to-"] { --tw-gradient-to:#000 var(--tw-gradient-to-position) !important; }
+.qrrekha-feature-title-row { gap:1rem !important; align-items:center !important; }
+.qrrekha-feature-title-row > :first-child {
   flex:0 0 60px !important; width:60px !important; height:60px !important; min-width:60px !important;
 }
-.qrivora-feature-title-row img, .qrivora-feature-title-row svg {
+.qrrekha-feature-title-row img, .qrrekha-feature-title-row svg {
   width:60px !important; height:60px !important; max-width:60px !important; max-height:60px !important;
 }
-.qrivora-feature-title-row h3, .qrivora-feature-title-row h4 { font-size:1.18rem !important; }
+.qrrekha-feature-title-row h3, .qrrekha-feature-title-row h4 { font-size:1.18rem !important; }
 
 @media (max-width:767px) {
 
 }
 
 
-/* Qrivora final polish — consistent typography, pure-black dark mode and mobile-safe feature panel. */
+/* Qrrekha final polish — consistent typography, pure-black dark mode and mobile-safe feature panel. */
 :root { font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif; }
 body,button,input,textarea,select,label { font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif !important; }
 h1,h2,h3,h4,h5,h6 { font-family:"Space Grotesk","Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif !important; font-weight:700 !important; letter-spacing:-.045em !important; }
@@ -599,36 +599,36 @@ h2 { font-size:clamp(2rem,4vw,3.1rem) !important; line-height:1.08 !important; }
 h3 { font-size:clamp(1.35rem,2.4vw,1.8rem) !important; }
 .text-xs { font-size:.82rem !important; }
 .text-sm { font-size:.94rem !important; }
-.qrivora-home main { padding-bottom:2rem !important; }
-.qrivora-home main section { min-height:0 !important; }
-.qrivora-feature-card { padding:1rem 1.15rem !important; }
-.qrivora-feature-title-row { display:flex !important; flex-direction:row !important; align-items:center !important; gap:1rem !important; text-align:left !important; }
-.qrivora-feature-title-row > :first-child { flex:0 0 68px !important; width:68px !important; height:68px !important; min-width:68px !important; margin:0 !important; }
-.qrivora-feature-title-row img,.qrivora-feature-title-row svg { width:68px !important; height:68px !important; max-width:68px !important; max-height:68px !important; object-fit:contain !important; }
-.qrivora-feature-title-row h3,.qrivora-feature-title-row h4 { font-size:1.2rem !important; line-height:1.22 !important; margin:0 !important; text-align:left !important; }
-.qrivora-feature-card p { margin:.45rem 0 0 !important; }
+.qrrekha-home main { padding-bottom:2rem !important; }
+.qrrekha-home main section { min-height:0 !important; }
+.qrrekha-feature-card { padding:1rem 1.15rem !important; }
+.qrrekha-feature-title-row { display:flex !important; flex-direction:row !important; align-items:center !important; gap:1rem !important; text-align:left !important; }
+.qrrekha-feature-title-row > :first-child { flex:0 0 68px !important; width:68px !important; height:68px !important; min-width:68px !important; margin:0 !important; }
+.qrrekha-feature-title-row img,.qrrekha-feature-title-row svg { width:68px !important; height:68px !important; max-width:68px !important; max-height:68px !important; object-fit:contain !important; }
+.qrrekha-feature-title-row h3,.qrrekha-feature-title-row h4 { font-size:1.2rem !important; line-height:1.22 !important; margin:0 !important; text-align:left !important; }
+.qrrekha-feature-card p { margin:.45rem 0 0 !important; }
 
-html.qrivora-dark,html.dark { color-scheme:dark !important; --qr-bg:#000 !important; --qr-surface:#080808 !important; --qr-surface-raised:#111 !important; --qr-surface-muted:#191919 !important; --qr-surface-soft:#050505 !important; --qr-text:#fafafa !important; --qr-text-secondary:#dedede !important; --qr-muted:#a5a5a5 !important; --qr-border:#292929 !important; --qr-border-strong:#414141 !important; --qr-accent:#b7adff !important; --qr-accent-soft:rgb(255 255 255 / .08) !important; }
-html.qrivora-dark body,html.qrivora-dark #root,html.qrivora-dark main,html.dark body,html.dark #root,html.dark main { background:#000 !important; color:#fafafa !important; }
-html.qrivora-dark [class*="bg-"],html.dark [class*="bg-"] { background-color:rgb(255 255 255 / .055) !important; }
-html.qrivora-dark [class*="bg-indigo-6"],html.qrivora-dark [class*="bg-indigo-7"],html.qrivora-dark [class*="bg-violet-6"],html.dark [class*="bg-indigo-6"],html.dark [class*="bg-indigo-7"],html.dark [class*="bg-violet-6"] { background-color:#6d5ce7 !important; color:#fff !important; }
-html.qrivora-dark [class*="bg-black"],html.dark [class*="bg-black"],html.qrivora-dark .qrivora-footer,html.dark .qrivora-footer { background-color:#000 !important; }
-html.qrivora-dark [class*="from-"],html.dark [class*="from-"] { --tw-gradient-from:#080808 var(--tw-gradient-from-position) !important; --tw-gradient-to:rgb(8 8 8 / 0) var(--tw-gradient-to-position) !important; }
-html.qrivora-dark [class*="via-"],html.dark [class*="via-"] { --tw-gradient-stops:#080808,#000 !important; }
-html.qrivora-dark [class*="to-"],html.dark [class*="to-"] { --tw-gradient-to:#000 var(--tw-gradient-to-position) !important; }
-html.qrivora-dark input,html.qrivora-dark textarea,html.qrivora-dark select,html.dark input,html.dark textarea,html.dark select { background-color:rgb(255 255 255 / .055) !important; color:#fafafa !important; border-color:#414141 !important; }
-html.qrivora-dark option,html.dark option { background:#080808 !important; color:#fafafa !important; }
-html.qrivora-dark [class*="border-"],html.dark [class*="border-"] { border-color:#292929 !important; }
-html.qrivora-dark [data-qrivora-controls="true"] nav,html.dark [data-qrivora-controls="true"] nav { background:#080808 !important; border-color:#292929 !important; }
+html.qrrekha-dark,html.dark { color-scheme:dark !important; --qr-bg:#000 !important; --qr-surface:#080808 !important; --qr-surface-raised:#111 !important; --qr-surface-muted:#191919 !important; --qr-surface-soft:#050505 !important; --qr-text:#fafafa !important; --qr-text-secondary:#dedede !important; --qr-muted:#a5a5a5 !important; --qr-border:#292929 !important; --qr-border-strong:#414141 !important; --qr-accent:#b7adff !important; --qr-accent-soft:rgb(255 255 255 / .08) !important; }
+html.qrrekha-dark body,html.qrrekha-dark #root,html.qrrekha-dark main,html.dark body,html.dark #root,html.dark main { background:#000 !important; color:#fafafa !important; }
+html.qrrekha-dark [class*="bg-"],html.dark [class*="bg-"] { background-color:rgb(255 255 255 / .055) !important; }
+html.qrrekha-dark [class*="bg-indigo-6"],html.qrrekha-dark [class*="bg-indigo-7"],html.qrrekha-dark [class*="bg-violet-6"],html.dark [class*="bg-indigo-6"],html.dark [class*="bg-indigo-7"],html.dark [class*="bg-violet-6"] { background-color:#6d5ce7 !important; color:#fff !important; }
+html.qrrekha-dark [class*="bg-black"],html.dark [class*="bg-black"],html.qrrekha-dark .qrrekha-footer,html.dark .qrrekha-footer { background-color:#000 !important; }
+html.qrrekha-dark [class*="from-"],html.dark [class*="from-"] { --tw-gradient-from:#080808 var(--tw-gradient-from-position) !important; --tw-gradient-to:rgb(8 8 8 / 0) var(--tw-gradient-to-position) !important; }
+html.qrrekha-dark [class*="via-"],html.dark [class*="via-"] { --tw-gradient-stops:#080808,#000 !important; }
+html.qrrekha-dark [class*="to-"],html.dark [class*="to-"] { --tw-gradient-to:#000 var(--tw-gradient-to-position) !important; }
+html.qrrekha-dark input,html.qrrekha-dark textarea,html.qrrekha-dark select,html.dark input,html.dark textarea,html.dark select { background-color:rgb(255 255 255 / .055) !important; color:#fafafa !important; border-color:#414141 !important; }
+html.qrrekha-dark option,html.dark option { background:#080808 !important; color:#fafafa !important; }
+html.qrrekha-dark [class*="border-"],html.dark [class*="border-"] { border-color:#292929 !important; }
+html.qrrekha-dark [data-qrrekha-controls="true"] nav,html.dark [data-qrrekha-controls="true"] nav { background:#080808 !important; border-color:#292929 !important; }
 @media(max-width:767px) {
  body { font-size:16px !important; }
  h1 { font-size:clamp(2.55rem,10.5vw,3.65rem) !important; }
  h2 { font-size:clamp(1.9rem,7.5vw,2.55rem) !important; }
- .qrivora-home main { padding-inline:1rem !important; }
+ .qrrekha-home main { padding-inline:1rem !important; }
 
 
- .qrivora-feature-title-row { gap:.85rem !important; }
- .qrivora-feature-title-row > :first-child,.qrivora-feature-title-row img,.qrivora-feature-title-row svg { width:64px !important; height:64px !important; max-width:64px !important; max-height:64px !important; }
+ .qrrekha-feature-title-row { gap:.85rem !important; }
+ .qrrekha-feature-title-row > :first-child,.qrrekha-feature-title-row img,.qrrekha-feature-title-row svg { width:64px !important; height:64px !important; max-width:64px !important; max-height:64px !important; }
 }
 
 
@@ -643,7 +643,7 @@ body { font-size:16.5px !important; line-height:1.6 !important; }
 h1 { font-size:clamp(2.8rem,6vw,5rem) !important; line-height:1.04 !important; }
 h2 { font-size:clamp(2rem,4vw,3rem) !important; line-height:1.1 !important; }
 h3 { font-size:clamp(1.35rem,2.4vw,1.8rem) !important; }
-html.qrivora-dark,html.dark {
+html.qrrekha-dark,html.dark {
  color-scheme:dark !important;
  --qr-bg:#000 !important; --qr-surface:#080808 !important; --qr-surface-raised:#101010 !important;
  --qr-surface-muted:#171717 !important; --qr-surface-soft:#050505 !important;
@@ -651,36 +651,36 @@ html.qrivora-dark,html.dark {
  --qr-border:#292929 !important; --qr-border-strong:#414141 !important;
  --qr-accent:#b7adff !important; --qr-accent-soft:rgb(255 255 255 / .07) !important;
 }
-html.qrivora-dark body,html.qrivora-dark #root,html.qrivora-dark main,
+html.qrrekha-dark body,html.qrrekha-dark #root,html.qrrekha-dark main,
 html.dark body,html.dark #root,html.dark main { background:#000 !important; color:#fafafa !important; }
-html.qrivora-dark [class*="bg-"],html.dark [class*="bg-"] { background-color:rgb(255 255 255 / .045) !important; }
-html.qrivora-dark [class*="bg-indigo-6"],html.qrivora-dark [class*="bg-indigo-7"],
-html.qrivora-dark [class*="bg-violet-6"],html.dark [class*="bg-indigo-6"],
+html.qrrekha-dark [class*="bg-"],html.dark [class*="bg-"] { background-color:rgb(255 255 255 / .045) !important; }
+html.qrrekha-dark [class*="bg-indigo-6"],html.qrrekha-dark [class*="bg-indigo-7"],
+html.qrrekha-dark [class*="bg-violet-6"],html.dark [class*="bg-indigo-6"],
 html.dark [class*="bg-indigo-7"],html.dark [class*="bg-violet-6"] { background-color:#6d5ce7 !important; color:#fff !important; }
-html.qrivora-dark [class*="bg-black"],html.dark [class*="bg-black"],
-html.qrivora-dark .qrivora-footer,html.dark .qrivora-footer { background:#000 !important; }
-html.qrivora-dark [class*="from-"],html.dark [class*="from-"] { --tw-gradient-from:#080808 var(--tw-gradient-from-position) !important; --tw-gradient-to:rgb(8 8 8 / 0) var(--tw-gradient-to-position) !important; }
-html.qrivora-dark [class*="via-"],html.dark [class*="via-"] { --tw-gradient-stops:#080808,#000 !important; }
-html.qrivora-dark [class*="to-"],html.dark [class*="to-"] { --tw-gradient-to:#000 var(--tw-gradient-to-position) !important; }
-html.qrivora-dark input,html.qrivora-dark textarea,html.qrivora-dark select,
+html.qrrekha-dark [class*="bg-black"],html.dark [class*="bg-black"],
+html.qrrekha-dark .qrrekha-footer,html.dark .qrrekha-footer { background:#000 !important; }
+html.qrrekha-dark [class*="from-"],html.dark [class*="from-"] { --tw-gradient-from:#080808 var(--tw-gradient-from-position) !important; --tw-gradient-to:rgb(8 8 8 / 0) var(--tw-gradient-to-position) !important; }
+html.qrrekha-dark [class*="via-"],html.dark [class*="via-"] { --tw-gradient-stops:#080808,#000 !important; }
+html.qrrekha-dark [class*="to-"],html.dark [class*="to-"] { --tw-gradient-to:#000 var(--tw-gradient-to-position) !important; }
+html.qrrekha-dark input,html.qrrekha-dark textarea,html.qrrekha-dark select,
 html.dark input,html.dark textarea,html.dark select { background-color:rgb(255 255 255 / .055) !important; color:#fafafa !important; border-color:#414141 !important; }
-html.qrivora-dark option,html.dark option { background:#080808 !important; color:#fafafa !important; }
-html.qrivora-dark [class*="border-"],html.dark [class*="border-"] { border-color:#292929 !important; }
-.qrivora-feature-title-row { display:flex !important; flex-direction:row !important; align-items:center !important; gap:1rem !important; text-align:left !important; }
-.qrivora-feature-title-row > :first-child { flex:0 0 72px !important; width:72px !important; height:72px !important; min-width:72px !important; margin:0 !important; }
-.qrivora-feature-title-row img,.qrivora-feature-title-row svg { width:72px !important; height:72px !important; max-width:72px !important; max-height:72px !important; object-fit:contain !important; }
-.qrivora-feature-title-row h3,.qrivora-feature-title-row h4 { margin:0 !important; text-align:left !important; font-size:1.22rem !important; line-height:1.22 !important; }
-.qrivora-feature-card { padding:1rem 1.1rem !important; }
-.qrivora-feature-card p { margin:.4rem 0 0 !important; }
+html.qrrekha-dark option,html.dark option { background:#080808 !important; color:#fafafa !important; }
+html.qrrekha-dark [class*="border-"],html.dark [class*="border-"] { border-color:#292929 !important; }
+.qrrekha-feature-title-row { display:flex !important; flex-direction:row !important; align-items:center !important; gap:1rem !important; text-align:left !important; }
+.qrrekha-feature-title-row > :first-child { flex:0 0 72px !important; width:72px !important; height:72px !important; min-width:72px !important; margin:0 !important; }
+.qrrekha-feature-title-row img,.qrrekha-feature-title-row svg { width:72px !important; height:72px !important; max-width:72px !important; max-height:72px !important; object-fit:contain !important; }
+.qrrekha-feature-title-row h3,.qrrekha-feature-title-row h4 { margin:0 !important; text-align:left !important; font-size:1.22rem !important; line-height:1.22 !important; }
+.qrrekha-feature-card { padding:1rem 1.1rem !important; }
+.qrrekha-feature-card p { margin:.4rem 0 0 !important; }
 
 @media(max-width:767px) {
  body { font-size:16px !important; }
  h1 { font-size:clamp(2.5rem,10vw,3.55rem) !important; }
  h2 { font-size:clamp(1.85rem,7vw,2.5rem) !important; }
- .qrivora-home main { padding-inline:1rem !important; }
+ .qrrekha-home main { padding-inline:1rem !important; }
 
- .qrivora-feature-title-row { gap:.8rem !important; }
- .qrivora-feature-title-row > :first-child,.qrivora-feature-title-row img,.qrivora-feature-title-row svg { width:68px !important; height:68px !important; max-width:68px !important; max-height:68px !important; }
+ .qrrekha-feature-title-row { gap:.8rem !important; }
+ .qrrekha-feature-title-row > :first-child,.qrrekha-feature-title-row img,.qrrekha-feature-title-row svg { width:68px !important; height:68px !important; max-width:68px !important; max-height:68px !important; }
 }
 
 
@@ -700,8 +700,8 @@ body h1 { font-size:clamp(3.25rem,7vw,5.6rem) !important; line-height:1.02 !impo
 body h2 { font-size:clamp(2.35rem,4.8vw,3.5rem) !important; line-height:1.08 !important; }
 body h3 { font-size:clamp(1.55rem,2.7vw,2rem) !important; line-height:1.2 !important; }
 body h4 { font-size:1.3rem !important; line-height:1.25 !important; }
-.qrivora-feature-title-row h3,.qrivora-feature-title-row h4 { font-size:1.45rem !important; line-height:1.2 !important; }
-.qrivora-feature-card p { font-size:1.05rem !important; line-height:1.55 !important; }
+.qrrekha-feature-title-row h3,.qrrekha-feature-title-row h4 { font-size:1.45rem !important; line-height:1.2 !important; }
+.qrrekha-feature-card p { font-size:1.05rem !important; line-height:1.55 !important; }
 header nav a, header nav button { font-size:1rem !important; }
 button, a[role="button"], [role="button"] { font-weight:600; }
 @media(max-width:767px) {
@@ -714,8 +714,8 @@ button, a[role="button"], [role="button"] { font-weight:600; }
  body h2 { font-size:clamp(2.15rem,8.5vw,2.85rem) !important; line-height:1.08 !important; }
  body h3 { font-size:1.55rem !important; }
  body h4 { font-size:1.25rem !important; }
- .qrivora-feature-title-row h3,.qrivora-feature-title-row h4 { font-size:1.35rem !important; }
- .qrivora-feature-card p { font-size:1rem !important; }
+ .qrrekha-feature-title-row h3,.qrrekha-feature-title-row h4 { font-size:1.35rem !important; }
+ .qrrekha-feature-card p { font-size:1rem !important; }
 }
 
 
@@ -754,13 +754,13 @@ button, a[role="button"], [role="button"] { font-weight:600; }
   main [class*="overflow-x-auto"] { max-width: 100%; }
   main .fixed.inset-x-0.bottom-0 { padding-bottom: max(12px, env(safe-area-inset-bottom)) !important; }
   main .fixed.inset-x-0.bottom-0 button { min-height: 48px; }
-  .qrivora-home main { padding-top: 8px !important; padding-bottom: 20px !important; }
-  .qrivora-home main > section { margin-block: 12px !important; }
-  .qrivora-home main h1 { font-size: clamp(2rem, 9vw, 2.8rem) !important; }
-  .qrivora-home [data-qrivora-three-steps] { width: 100% !important; margin: 18px auto !important; padding: 16px !important; }
-  .qrivora-home [data-qrivora-three-steps] > div { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
-  .qrivora-home [data-qrivora-three-steps] article { padding: 14px !important; }
-  .qrivora-footer { padding-left: 16px !important; padding-right: 16px !important; }
+  .qrrekha-home main { padding-top: 8px !important; padding-bottom: 20px !important; }
+  .qrrekha-home main > section { margin-block: 12px !important; }
+  .qrrekha-home main h1 { font-size: clamp(2rem, 9vw, 2.8rem) !important; }
+  .qrrekha-home [data-qrrekha-three-steps] { width: 100% !important; margin: 18px auto !important; padding: 16px !important; }
+  .qrrekha-home [data-qrrekha-three-steps] > div { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  .qrrekha-home [data-qrrekha-three-steps] article { padding: 14px !important; }
+  .qrrekha-footer { padding-left: 16px !important; padding-right: 16px !important; }
 }
 @media (max-width: 380px) {
   main { padding-left: 12px !important; padding-right: 12px !important; }
@@ -772,28 +772,28 @@ button, a[role="button"], [role="button"] { font-weight:600; }
 }
 
 @media (max-width: 767px) {
-  [data-qrivora-controls="true"] {
+  [data-qrrekha-controls="true"] {
     top: max(10px, env(safe-area-inset-top)) !important;
     right: 10px !important;
     gap: 7px !important;
   }
-  [data-qrivora-controls="true"] > button {
+  [data-qrrekha-controls="true"] > button {
     min-width: 40px !important;
     min-height: 40px !important;
   }
-  [data-qrivora-controls="true"] nav {
+  [data-qrrekha-controls="true"] nav {
     right: 0 !important;
     width: min(260px, calc(100vw - 20px)) !important;
     max-height: calc(100dvh - 76px) !important;
     overflow-y: auto !important;
     overscroll-behavior: contain;
   }
-  [data-qrivora-controls="true"] nav a,
-  [data-qrivora-controls="true"] nav button { min-height: 44px !important; }
+  [data-qrrekha-controls="true"] nav a,
+  [data-qrrekha-controls="true"] nav button { min-height: 44px !important; }
 }
 
 
-/* Qrivora brand rule: monochrome only — white canvas, black ink, no coloured accents. */
+/* Qrrekha brand rule: monochrome only — white canvas, black ink, no coloured accents. */
 :root {
   color-scheme: light;
   --qr-bg: #fff !important;
@@ -814,13 +814,13 @@ button, a[role="button"], [role="button"] { font-weight:600; }
   --qr-success: #000 !important;
   --qr-danger: #000 !important;
 }
-html:not(.qrivora-dark):not(.dark),
-html:not(.qrivora-dark):not(.dark) body,
-html:not(.qrivora-dark):not(.dark) #root {
+html:not(.qrrekha-dark):not(.dark),
+html:not(.qrrekha-dark):not(.dark) body,
+html:not(.qrrekha-dark):not(.dark) #root {
   background: #fff !important;
   color: #000 !important;
 }
-html.qrivora-dark, html.dark {
+html.qrrekha-dark, html.dark {
   color-scheme: dark !important;
   --qr-bg: #000 !important;
   --qr-surface: #000 !important;
@@ -840,127 +840,127 @@ html.qrivora-dark, html.dark {
   --qr-success: #fff !important;
   --qr-danger: #fff !important;
 }
-html.qrivora-dark body, html.qrivora-dark #root, html.qrivora-dark main,
+html.qrrekha-dark body, html.qrrekha-dark #root, html.qrrekha-dark main,
 html.dark body, html.dark #root, html.dark main {
   background: #000 !important;
   color: #fff !important;
 }
 /* Replace every Tailwind colour family used by the app with monochrome equivalents. */
-html:not(.qrivora-dark):not(.dark) [class*="text-indigo-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-violet-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-purple-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-blue-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-sky-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-cyan-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-teal-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-emerald-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-green-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-rose-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-red-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-pink-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-amber-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-yellow-"],
-html:not(.qrivora-dark):not(.dark) [class*="text-orange-"] { color: #000 !important; }
-html.qrivora-dark [class*="text-indigo-"], html.dark [class*="text-indigo-"],
-html.qrivora-dark [class*="text-violet-"], html.dark [class*="text-violet-"],
-html.qrivora-dark [class*="text-purple-"], html.dark [class*="text-purple-"],
-html.qrivora-dark [class*="text-blue-"], html.dark [class*="text-blue-"],
-html.qrivora-dark [class*="text-sky-"], html.dark [class*="text-sky-"],
-html.qrivora-dark [class*="text-cyan-"], html.dark [class*="text-cyan-"],
-html.qrivora-dark [class*="text-teal-"], html.dark [class*="text-teal-"],
-html.qrivora-dark [class*="text-emerald-"], html.dark [class*="text-emerald-"],
-html.qrivora-dark [class*="text-green-"], html.dark [class*="text-green-"],
-html.qrivora-dark [class*="text-rose-"], html.dark [class*="text-rose-"],
-html.qrivora-dark [class*="text-red-"], html.dark [class*="text-red-"],
-html.qrivora-dark [class*="text-pink-"], html.dark [class*="text-pink-"],
-html.qrivora-dark [class*="text-amber-"], html.dark [class*="text-amber-"],
-html.qrivora-dark [class*="text-yellow-"], html.dark [class*="text-yellow-"],
-html.qrivora-dark [class*="text-orange-"], html.dark [class*="text-orange-"] { color: #fff !important; }
+html:not(.qrrekha-dark):not(.dark) [class*="text-indigo-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-violet-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-purple-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-blue-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-sky-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-cyan-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-teal-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-emerald-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-green-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-rose-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-red-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-pink-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-amber-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-yellow-"],
+html:not(.qrrekha-dark):not(.dark) [class*="text-orange-"] { color: #000 !important; }
+html.qrrekha-dark [class*="text-indigo-"], html.dark [class*="text-indigo-"],
+html.qrrekha-dark [class*="text-violet-"], html.dark [class*="text-violet-"],
+html.qrrekha-dark [class*="text-purple-"], html.dark [class*="text-purple-"],
+html.qrrekha-dark [class*="text-blue-"], html.dark [class*="text-blue-"],
+html.qrrekha-dark [class*="text-sky-"], html.dark [class*="text-sky-"],
+html.qrrekha-dark [class*="text-cyan-"], html.dark [class*="text-cyan-"],
+html.qrrekha-dark [class*="text-teal-"], html.dark [class*="text-teal-"],
+html.qrrekha-dark [class*="text-emerald-"], html.dark [class*="text-emerald-"],
+html.qrrekha-dark [class*="text-green-"], html.dark [class*="text-green-"],
+html.qrrekha-dark [class*="text-rose-"], html.dark [class*="text-rose-"],
+html.qrrekha-dark [class*="text-red-"], html.dark [class*="text-red-"],
+html.qrrekha-dark [class*="text-pink-"], html.dark [class*="text-pink-"],
+html.qrrekha-dark [class*="text-amber-"], html.dark [class*="text-amber-"],
+html.qrrekha-dark [class*="text-yellow-"], html.dark [class*="text-yellow-"],
+html.qrrekha-dark [class*="text-orange-"], html.dark [class*="text-orange-"] { color: #fff !important; }
 
-html:not(.qrivora-dark):not(.dark) [class*="bg-indigo-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-violet-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-purple-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-blue-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-sky-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-cyan-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-teal-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-emerald-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-green-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-rose-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-red-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-pink-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-amber-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-yellow-"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-orange-"] { background-color: #f5f5f5 !important; color: #000 !important; }
-html:not(.qrivora-dark):not(.dark) [class*="bg-indigo-6"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-indigo-7"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-violet-6"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-violet-7"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-blue-6"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-emerald-6"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-green-6"],
-html:not(.qrivora-dark):not(.dark) [class*="bg-red-6"] { background-color: #000 !important; color: #fff !important; }
-html.qrivora-dark [class*="bg-indigo-"], html.dark [class*="bg-indigo-"],
-html.qrivora-dark [class*="bg-violet-"], html.dark [class*="bg-violet-"],
-html.qrivora-dark [class*="bg-purple-"], html.dark [class*="bg-purple-"],
-html.qrivora-dark [class*="bg-blue-"], html.dark [class*="bg-blue-"],
-html.qrivora-dark [class*="bg-sky-"], html.dark [class*="bg-sky-"],
-html.qrivora-dark [class*="bg-cyan-"], html.dark [class*="bg-cyan-"],
-html.qrivora-dark [class*="bg-teal-"], html.dark [class*="bg-teal-"],
-html.qrivora-dark [class*="bg-emerald-"], html.dark [class*="bg-emerald-"],
-html.qrivora-dark [class*="bg-green-"], html.dark [class*="bg-green-"],
-html.qrivora-dark [class*="bg-rose-"], html.dark [class*="bg-rose-"],
-html.qrivora-dark [class*="bg-red-"], html.dark [class*="bg-red-"],
-html.qrivora-dark [class*="bg-pink-"], html.dark [class*="bg-pink-"],
-html.qrivora-dark [class*="bg-amber-"], html.dark [class*="bg-amber-"],
-html.qrivora-dark [class*="bg-yellow-"], html.dark [class*="bg-yellow-"],
-html.qrivora-dark [class*="bg-orange-"], html.dark [class*="bg-orange-"] {
+html:not(.qrrekha-dark):not(.dark) [class*="bg-indigo-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-violet-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-purple-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-blue-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-sky-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-cyan-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-teal-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-emerald-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-green-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-rose-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-red-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-pink-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-amber-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-yellow-"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-orange-"] { background-color: #f5f5f5 !important; color: #000 !important; }
+html:not(.qrrekha-dark):not(.dark) [class*="bg-indigo-6"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-indigo-7"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-violet-6"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-violet-7"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-blue-6"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-emerald-6"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-green-6"],
+html:not(.qrrekha-dark):not(.dark) [class*="bg-red-6"] { background-color: #000 !important; color: #fff !important; }
+html.qrrekha-dark [class*="bg-indigo-"], html.dark [class*="bg-indigo-"],
+html.qrrekha-dark [class*="bg-violet-"], html.dark [class*="bg-violet-"],
+html.qrrekha-dark [class*="bg-purple-"], html.dark [class*="bg-purple-"],
+html.qrrekha-dark [class*="bg-blue-"], html.dark [class*="bg-blue-"],
+html.qrrekha-dark [class*="bg-sky-"], html.dark [class*="bg-sky-"],
+html.qrrekha-dark [class*="bg-cyan-"], html.dark [class*="bg-cyan-"],
+html.qrrekha-dark [class*="bg-teal-"], html.dark [class*="bg-teal-"],
+html.qrrekha-dark [class*="bg-emerald-"], html.dark [class*="bg-emerald-"],
+html.qrrekha-dark [class*="bg-green-"], html.dark [class*="bg-green-"],
+html.qrrekha-dark [class*="bg-rose-"], html.dark [class*="bg-rose-"],
+html.qrrekha-dark [class*="bg-red-"], html.dark [class*="bg-red-"],
+html.qrrekha-dark [class*="bg-pink-"], html.dark [class*="bg-pink-"],
+html.qrrekha-dark [class*="bg-amber-"], html.dark [class*="bg-amber-"],
+html.qrrekha-dark [class*="bg-yellow-"], html.dark [class*="bg-yellow-"],
+html.qrrekha-dark [class*="bg-orange-"], html.dark [class*="bg-orange-"] {
   background-color: #111 !important; color: #fff !important;
 }
-html.qrivora-dark [class*="bg-indigo-6"], html.dark [class*="bg-indigo-6"],
-html.qrivora-dark [class*="bg-indigo-7"], html.dark [class*="bg-indigo-7"],
-html.qrivora-dark [class*="bg-violet-6"], html.dark [class*="bg-violet-6"],
-html.qrivora-dark [class*="bg-blue-6"], html.dark [class*="bg-blue-6"],
-html.qrivora-dark [class*="bg-emerald-6"], html.dark [class*="bg-emerald-6"],
-html.qrivora-dark [class*="bg-green-6"], html.dark [class*="bg-green-6"],
-html.qrivora-dark [class*="bg-red-6"], html.dark [class*="bg-red-6"] {
+html.qrrekha-dark [class*="bg-indigo-6"], html.dark [class*="bg-indigo-6"],
+html.qrrekha-dark [class*="bg-indigo-7"], html.dark [class*="bg-indigo-7"],
+html.qrrekha-dark [class*="bg-violet-6"], html.dark [class*="bg-violet-6"],
+html.qrrekha-dark [class*="bg-blue-6"], html.dark [class*="bg-blue-6"],
+html.qrrekha-dark [class*="bg-emerald-6"], html.dark [class*="bg-emerald-6"],
+html.qrrekha-dark [class*="bg-green-6"], html.dark [class*="bg-green-6"],
+html.qrrekha-dark [class*="bg-red-6"], html.dark [class*="bg-red-6"] {
   background-color: #fff !important; color: #000 !important;
 }
-html:not(.qrivora-dark):not(.dark) [class*="border-indigo-"],
-html:not(.qrivora-dark):not(.dark) [class*="border-violet-"],
-html:not(.qrivora-dark):not(.dark) [class*="border-blue-"],
-html:not(.qrivora-dark):not(.dark) [class*="border-emerald-"],
-html:not(.qrivora-dark):not(.dark) [class*="border-green-"],
-html:not(.qrivora-dark):not(.dark) [class*="border-rose-"],
-html:not(.qrivora-dark):not(.dark) [class*="border-red-"],
-html:not(.qrivora-dark):not(.dark) [class*="border-amber-"] { border-color: #000 !important; }
-html.qrivora-dark [class*="border-indigo-"], html.dark [class*="border-indigo-"],
-html.qrivora-dark [class*="border-violet-"], html.dark [class*="border-violet-"],
-html.qrivora-dark [class*="border-blue-"], html.dark [class*="border-blue-"],
-html.qrivora-dark [class*="border-emerald-"], html.dark [class*="border-emerald-"],
-html.qrivora-dark [class*="border-green-"], html.dark [class*="border-green-"],
-html.qrivora-dark [class*="border-rose-"], html.dark [class*="border-rose-"],
-html.qrivora-dark [class*="border-red-"], html.dark [class*="border-red-"],
-html.qrivora-dark [class*="border-amber-"], html.dark [class*="border-amber-"] { border-color: #fff !important; }
+html:not(.qrrekha-dark):not(.dark) [class*="border-indigo-"],
+html:not(.qrrekha-dark):not(.dark) [class*="border-violet-"],
+html:not(.qrrekha-dark):not(.dark) [class*="border-blue-"],
+html:not(.qrrekha-dark):not(.dark) [class*="border-emerald-"],
+html:not(.qrrekha-dark):not(.dark) [class*="border-green-"],
+html:not(.qrrekha-dark):not(.dark) [class*="border-rose-"],
+html:not(.qrrekha-dark):not(.dark) [class*="border-red-"],
+html:not(.qrrekha-dark):not(.dark) [class*="border-amber-"] { border-color: #000 !important; }
+html.qrrekha-dark [class*="border-indigo-"], html.dark [class*="border-indigo-"],
+html.qrrekha-dark [class*="border-violet-"], html.dark [class*="border-violet-"],
+html.qrrekha-dark [class*="border-blue-"], html.dark [class*="border-blue-"],
+html.qrrekha-dark [class*="border-emerald-"], html.dark [class*="border-emerald-"],
+html.qrrekha-dark [class*="border-green-"], html.dark [class*="border-green-"],
+html.qrrekha-dark [class*="border-rose-"], html.dark [class*="border-rose-"],
+html.qrrekha-dark [class*="border-red-"], html.dark [class*="border-red-"],
+html.qrrekha-dark [class*="border-amber-"], html.dark [class*="border-amber-"] { border-color: #fff !important; }
 
-html:not(.qrivora-dark):not(.dark) [class*="from-"],
-html:not(.qrivora-dark):not(.dark) [class*="via-"],
-html:not(.qrivora-dark):not(.dark) [class*="to-"] {
+html:not(.qrrekha-dark):not(.dark) [class*="from-"],
+html:not(.qrrekha-dark):not(.dark) [class*="via-"],
+html:not(.qrrekha-dark):not(.dark) [class*="to-"] {
   --tw-gradient-from: #fff !important;
   --tw-gradient-via: #fff !important;
   --tw-gradient-to: #fff !important;
   background-image: none !important;
 }
-html.qrivora-dark [class*="from-"], html.dark [class*="from-"],
-html.qrivora-dark [class*="via-"], html.dark [class*="via-"],
-html.qrivora-dark [class*="to-"], html.dark [class*="to-"] {
+html.qrrekha-dark [class*="from-"], html.dark [class*="from-"],
+html.qrrekha-dark [class*="via-"], html.dark [class*="via-"],
+html.qrrekha-dark [class*="to-"], html.dark [class*="to-"] {
   --tw-gradient-from: #000 !important;
   --tw-gradient-via: #000 !important;
   --tw-gradient-to: #000 !important;
   background-image: none !important;
 }
 :focus-visible { outline-color: #000 !important; }
-html.qrivora-dark :focus-visible, html.dark :focus-visible { outline-color: #fff !important; }
+html.qrrekha-dark :focus-visible, html.dark :focus-visible { outline-color: #fff !important; }
 input, textarea, select { accent-color: #000 !important; }
-html.qrivora-dark input, html.qrivora-dark textarea, html.qrivora-dark select,
+html.qrrekha-dark input, html.qrrekha-dark textarea, html.qrrekha-dark select,
 html.dark input, html.dark textarea, html.dark select { accent-color: #fff !important; }
