@@ -77,13 +77,13 @@ export default function AuthPage() {
   }
 
   const title = mode === "signup" ? "Create your account" : mode === "forgot" ? "Reset your password" : mode === "reset" ? "Choose a new password" : "Welcome back";
-  const subtitle = mode === "signup" ? "Create an account to manage Social QR profiles from a dashboard. You can also create a guest profile without signing in." : mode === "forgot" ? "Enter your email and we’ll send you a reset link." : mode === "reset" ? "Set a new password for your Qrivora account." : "Log in to manage your account-owned Social QR profiles from your dashboard.";
+  const subtitle = mode === "signup" ? "Create an account to manage Social QR profiles from a dashboard. You can also create a guest profile without signing in." : mode === "forgot" ? "Enter your email and we’ll send you a reset link." : mode === "reset" ? "Set a new password for your Qrrekha account." : "Log in to manage your account-owned Social QR profiles from your dashboard.";
   return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-14">
     <div className="mx-auto max-w-md">
-      <a href="/" className="text-sm font-semibold text-slate-500 transition hover:text-slate-900">← Back to Qrivora</a>
+      <a href="/" className="text-sm font-semibold text-slate-500 transition hover:text-slate-900">← Back to Qrrekha</a>
       <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
         <div className="mb-7">
-          <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">QRIVORA ACCOUNT</p>
+          <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">QRREKHA ACCOUNT</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">{title}</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">{subtitle}</p>
         </div>
