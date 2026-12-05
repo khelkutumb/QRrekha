@@ -1,6 +1,6 @@
 import { getAccessToken, qrivoraSupabase } from "./qrivoraAuth";
 
-const API_URL = import.meta.env.VITE_QRREKHA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
+const API_URL = import.meta.env.VITE_QRREKHA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api";
 
 export type ProfileLink = { id?: string; platform: string; label: string; url: string; position?: number };
 export type PublicProfile = {
