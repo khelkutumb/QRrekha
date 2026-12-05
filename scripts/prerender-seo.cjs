@@ -167,6 +167,8 @@ const pages = [
   }
 ];
 
+function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/"; }
+
 function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
@@ -188,7 +190,7 @@ function renderFallback(page) {
 }
 
 for (const page of pages) {
-  const canonical = origin + page.path;
+  const canonical = origin + canonicalPath(page.path);
   let html = baseHtml;
   html = setTag(html, /<title>[\s\S]*?<\/title>/iu, "<title>" + escapeHtml(page.title) + "</title>");
   html = setTag(html, /<meta name="description" content="[^"]*"[^>]*>/iu, '<meta name="description" content="' + escapeHtml(page.description) + '">');
