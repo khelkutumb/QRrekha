@@ -1,4 +1,4 @@
-# Deployment notes
+# Qrrekha deployment notes
 
 Cloudflare Pages project: `qrivora`  
 Production URL: `https://qrivora.pages.dev`  
