@@ -501,7 +501,7 @@ if (!source.includes("HostedProfileCreator")) {
     document.querySelectorAll("header img, nav img, [role='banner'] img").forEach((img) => {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
       if (!/logo|qrivora|brand/.test(hint)) return;
-      if (!img.src.includes("/qrivora-logo.svg")) img.src = logoUrl;
+      if (!img.src.includes("/qrrekha-logo.svg")) img.src = logoUrl;
       img.setAttribute("alt", "Qrrekha");
       img.style.setProperty("object-fit", "contain");
     });
@@ -749,8 +749,8 @@ if (fs.existsSync(htmlPath)) {
   fs.writeFileSync(htmlPath, html);
 }
 
-// Rebrand user-facing text in the extracted legacy application while retaining
-// internal API names, storage keys, deployment URLs, and repository links.
+// Apply the Qrrekha brand to user-facing text while retaining compatibility-sensitive
+// API identifiers, storage object keys, legacy host aliases, and repository redirects.
 const rebrandRoot = "qrivora";
 const rebrandTextExtensions = new Set([".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".json", ".md", ".xml", ".txt", ".svg", ".webmanifest"]);
 function rebrandExtractedTree(directory) {
