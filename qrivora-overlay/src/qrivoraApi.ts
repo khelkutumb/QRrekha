@@ -1,6 +1,6 @@
 import { getAccessToken, qrivoraSupabase } from "./qrivoraAuth";
 
-const API_URL = import.meta.env.VITE_QRIVORA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
+const API_URL = import.meta.env.VITE_QRREKHA_API_URL || "https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api";
 
 export type ProfileLink = { id?: string; platform: string; label: string; url: string; position?: number };
 export type PublicProfile = {
@@ -147,7 +147,7 @@ export type AdminOverview = {
   userListLimited:boolean;
 };
 export async function fetchAdminOverview():Promise<AdminOverview>{
- const headers=await authHeaders();if(!headers.Authorization)throw new Error("Sign in with the Qrivora owner account.");
+ const headers=await authHeaders();if(!headers.Authorization)throw new Error("Sign in with the Qrrekha owner account.");
  const response=await fetch(`${API_URL}?admin=overview`,{headers});
  return parseResponse<AdminOverview>(response);
 }
