@@ -129,7 +129,7 @@ export default function HostedProfileCreator() {
   }
   function downloadEditKey() {
     if (!result?.editKey) return;
-    const content = `Qrivora private edit key\nProfile: ${profileUrl}\n\n${result.editKey}\n\nKeep this key private. Anyone with it can edit or delete your profile. Qrivora cannot recover it.\n`;
+    const content = `Qrrekha private edit key\nProfile: ${profileUrl}\n\n${result.editKey}\n\nKeep this key private. Anyone with it can edit or delete your profile. Qrrekha cannot recover it.\n`;
     const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
     const a = document.createElement("a"); a.href = url; a.download = `qrivora-${result.slug}-edit-key.txt`; a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -161,7 +161,7 @@ export default function HostedProfileCreator() {
     <div className="mx-auto max-w-6xl">
       <div className="flex items-center justify-between">
         <a href="/account" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-slate-950">← <span>My Social QRs</span></a>
-        <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-bold tracking-[.16em] text-slate-500">QRIVORA SOCIAL</span>
+        <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-bold tracking-[.16em] text-slate-500">QRREKHA SOCIAL</span>
       </div>
 
       <header className="mt-7 flex flex-col justify-between gap-5 sm:mt-10 sm:flex-row sm:items-end">
@@ -255,7 +255,7 @@ export default function HostedProfileCreator() {
                   <div className="mt-5 space-y-2.5">
                     {(links.length?links:[{id:0,label:"Your social link",url:""}]).map(link=><div key={link.id} className="flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-3 text-left"><span className="truncate text-xs font-semibold text-slate-700">{link.label||"Social link"}</span><span className="ml-2 text-xs text-slate-400">↗</span></div>)}
                   </div>
-                  <p className="mt-5 text-[9px] font-semibold tracking-[.12em] text-slate-300">MADE WITH QRIVORA</p>
+                  <p className="mt-5 text-[9px] font-semibold tracking-[.12em] text-slate-300">MADE WITH QRREKHA</p>
                 </div>
               </div>
               <div className="mt-4 rounded-xl border border-slate-200 bg-white p-3 text-center"><p className="text-[10px] font-bold uppercase tracking-[.12em] text-slate-400">Your public address</p><p className="mt-1 break-all text-xs font-semibold text-slate-700">{profileUrl}</p></div>
