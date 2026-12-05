@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { deleteHostedProfile, fetchManageProfile, parseLinkLines, updateHostedProfile } from "./qrivoraApi";
-import { uploadProfileAvatar } from "./qrivoraApi";
+import { deleteHostedProfile, fetchManageProfile, parseLinkLines, updateHostedProfile } from "./qrrekhaApi";
+import { uploadProfileAvatar } from "./qrrekhaApi";
 
 export default function HostedProfileEditor() {
   const slug = new URLSearchParams(window.location.search).get("slug") || "";
-  const [editKey,setEditKey] = useState(()=>localStorage.getItem("qrivora:edit-key:" + slug) || "");
+  const [editKey,setEditKey] = useState(()=>localStorage.getItem("qrrekha:edit-key:" + slug) || localStorage.getItem("qrivora:edit-key:" + slug) || "");
   const [displayName,setDisplayName] = useState("");
   const [headline,setHeadline] = useState("");
   const [bio,setBio] = useState("");
@@ -22,7 +22,7 @@ export default function HostedProfileEditor() {
     async function load() {
       try {
         if (!slug) throw new Error("No profile was selected.");
-        const savedKey = localStorage.getItem("qrivora:edit-key:" + slug) || editKey;
+        const savedKey = localStorage.getItem("qrrekha:edit-key:" + slug) || localStorage.getItem("qrivora:edit-key:" + slug) || editKey;
         const profile = await fetchManageProfile(slug, savedKey);
         if (!active) return;
         setDisplayName(profile.display_name);
@@ -68,7 +68,7 @@ export default function HostedProfileEditor() {
       const lines = links.filter(x=>x.url.trim()).map(x=>`${x.label.trim()} | ${x.url.trim()}`).join("\n");
       const parsedLinks = parseLinkLines(lines);
       if (!parsedLinks.length) throw new Error("Add at least one social link before saving.");
-      await updateHostedProfile({ slug, editKey: localStorage.getItem("qrivora:edit-key:" + slug) || "", displayName, headline, bio, avatarUrl, isPublished, links: parsedLinks });
+      await updateHostedProfile({ slug, editKey: localStorage.getItem("qrrekha:edit-key:" + slug) || localStorage.getItem("qrivora:edit-key:" + slug) || "", displayName, headline, bio, avatarUrl, isPublished, links: parsedLinks });
       setMessage("Your profile has been updated.");
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to save changes."); }
     finally { setBusy(false); }
@@ -76,13 +76,13 @@ export default function HostedProfileEditor() {
   async function remove() {
     if (!window.confirm("Permanently delete this Social QR profile? This cannot be undone.")) return;
     setBusy(true); setError("");
-    try { await deleteHostedProfile(slug, localStorage.getItem("qrivora:edit-key:" + slug) || ""); localStorage.removeItem("qrivora:edit-key:" + slug); window.location.replace("/"); }
+    try { await deleteHostedProfile(slug, localStorage.getItem("qrrekha:edit-key:" + slug) || localStorage.getItem("qrivora:edit-key:" + slug) || ""); localStorage.removeItem("qrrekha:edit-key:" + slug); localStorage.removeItem("qrivora:edit-key:" + slug); window.location.replace("/"); }
     catch (e) { setError(e instanceof Error ? e.message : "Unable to delete profile."); }
     finally { setBusy(false); }
   }
 
   if (loading) return <main className="grid min-h-screen place-items-center bg-slate-50 text-sm text-slate-500">Loading your profile…</main>;
-  if (error && !displayName) return <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-10"><div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-sm"><h1 className="text-xl font-bold text-slate-900">Profile unavailable</h1><p role="alert" className="mt-3 text-sm leading-6 text-slate-600">{error}</p>{slug&&<div className="mt-5 text-left"><label className="block text-xs font-semibold text-slate-700">Have your private edit key? Paste it here<input value={editKey} onChange={e=>setEditKey(e.target.value.trim())} autoComplete="off" spellCheck={false} className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-3 font-mono text-xs" placeholder="64-character private edit key"/></label><button type="button" onClick={()=>{localStorage.setItem("qrivora:edit-key:"+slug,editKey);window.location.reload();}} disabled={!/^[a-f0-9]{64}$/.test(editKey)} className="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-40">Unlock profile</button></div>}<a href={`/login?next=${encodeURIComponent(window.location.pathname+window.location.search)}`} className="mt-5 inline-flex text-sm font-semibold text-slate-600 underline">Sign in to manage an account-owned profile</a><a href="/" className="mt-4 block text-xs text-slate-500 underline">Back to Qrrekha</a></div></main>;
+  if (error && !displayName) return <main className="grid min-h-screen place-items-center bg-slate-50 px-4 py-10"><div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-center shadow-sm"><h1 className="text-xl font-bold text-slate-900">Profile unavailable</h1><p role="alert" className="mt-3 text-sm leading-6 text-slate-600">{error}</p>{slug&&<div className="mt-5 text-left"><label className="block text-xs font-semibold text-slate-700">Have your private edit key? Paste it here<input value={editKey} onChange={e=>setEditKey(e.target.value.trim())} autoComplete="off" spellCheck={false} className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-3 font-mono text-xs" placeholder="64-character private edit key"/></label><button type="button" onClick={()=>{localStorage.setItem("qrrekha:edit-key:"+slug,editKey);window.location.reload();}} disabled={!/^[a-f0-9]{64}$/.test(editKey)} className="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-40">Unlock profile</button></div>}<a href={`/login?next=${encodeURIComponent(window.location.pathname+window.location.search)}`} className="mt-5 inline-flex text-sm font-semibold text-slate-600 underline">Sign in to manage an account-owned profile</a><a href="/" className="mt-4 block text-xs text-slate-500 underline">Back to Qrrekha</a></div></main>;
   return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
     <div className="mx-auto max-w-2xl">
       <a href="/account" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← My account</a>
