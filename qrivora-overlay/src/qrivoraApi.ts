@@ -55,7 +55,7 @@ export async function uploadProfileAvatar(file: File): Promise<string> {
     headers: { "Content-Type": "application/json", ...await authHeaders() },
     body: JSON.stringify({ action: "avatar-upload-url", contentType }),
   }));
-  const { error } = await qrivoraSupabase.storage.from("qrivora-avatars").uploadToSignedUrl(ticket.path, ticket.token, file, { contentType });
+  const { error } = await qrivoraSupabase.storage.from("qrrekha-avatars").uploadToSignedUrl(ticket.path, ticket.token, file, { contentType });
   if (error) throw error;
   return ticket.publicUrl;
 }
