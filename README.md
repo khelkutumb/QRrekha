@@ -14,7 +14,7 @@ QRrekha creates a clean, mobile-friendly social profile page and a QR code that 
 - **Cloudflare Pages:** https://qrrekha.pages.dev
 - **Backend:** QRrekha Supabase backend (Mumbai region), project ref `wymsoqrqptqdggcjrtlg`
 - **API:** `https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api`
-- **Storage:** the active Edge Function uses the `qrrekha-avatars` bucket. The empty legacy bucket remains unused because Supabase Storage bucket deletion requires its Storage API; no old policies remain.
+- **Storage:** hosted profile photos are stored in Cloudflare R2 (`qrrekha-avatars`) through the `qrrekha-media` Worker. Supabase holds only hashed, short-lived, single-use upload authorization tokens; the existing Supabase Storage bucket is retained for legacy image URLs and rollback.
 
 ## Hosted profile API
 
