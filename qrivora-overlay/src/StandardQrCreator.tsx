@@ -85,7 +85,7 @@ export default function StandardQrCreator({ initialKind = "link" }: { initialKin
         const start = toIcsDate(get("start"));
         const end = toIcsDate(get("end"));
         if (!get("eventTitle").trim() || !start || !end) return "";
-        return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Qrivora//QR Event//EN", "BEGIN:VEVENT", "SUMMARY:" + icsEscape(get("eventTitle")), "DTSTART:" + start, "DTEND:" + end, get("eventLocation") ? "LOCATION:" + icsEscape(get("eventLocation")) : "", get("eventNotes") ? "DESCRIPTION:" + icsEscape(get("eventNotes")) : "", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
+        return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Qrrekha//QR Event//EN", "BEGIN:VEVENT", "SUMMARY:" + icsEscape(get("eventTitle")), "DTSTART:" + start, "DTEND:" + end, get("eventLocation") ? "LOCATION:" + icsEscape(get("eventLocation")) : "", get("eventNotes") ? "DESCRIPTION:" + icsEscape(get("eventNotes")) : "", "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
       }
       case "upi": {
         const upi = get("upiId").trim();
@@ -165,7 +165,7 @@ export default function StandardQrCreator({ initialKind = "link" }: { initialKin
 
   async function download(extension: "svg" | "png" | "jpeg") {
     if (!qrRef.current || !valid) return;
-    try { await qrRef.current.download({ name: "qrivora-qr", extension }); }
+    try { await qrRef.current.download({ name: "qrrekha-qr", extension }); }
     catch { setError("The download failed. Please try SVG format."); }
   }
 
@@ -185,7 +185,7 @@ export default function StandardQrCreator({ initialKind = "link" }: { initialKin
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
       <div className="mx-auto max-w-6xl">
-        <a href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-indigo-600">← Back to Qrivora</a>
+        <a href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition hover:text-indigo-600">← Back to Qrrekha</a>
         <header className="mt-7 max-w-3xl">
           <p className="text-sm font-extrabold uppercase tracking-[.14em] text-indigo-600">Free QR studio</p>
           <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{kind === "upi" ? "Create a UPI payment QR code" : "Create your QR code"}</h1>
