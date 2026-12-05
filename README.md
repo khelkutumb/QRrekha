@@ -1,11 +1,11 @@
-# Qrivora
+# Qrrekha
 
-Qrivora creates a clean, mobile-friendly social profile page and a QR code that opens it.
+Qrrekha creates a clean, mobile-friendly social profile page and a QR code that opens it.
 
 ## Product modes
 
 - **Downloadable profile:** create a self-contained profile page in the browser and export it as HTML. Host that file at a public HTTPS URL, then create a QR code for that URL. The destination must remain hosted for the QR code to work.
-- **Hosted profile:** create a permanent Qrivora profile URL without email, password, login or registration. A cryptographically random private edit key is issued once; only its SHA-256 hash is stored by the backend.
+- **Hosted profile:** create a permanent Qrrekha profile URL without email, password, login or registration. A cryptographically random private edit key is issued once; only its SHA-256 hash is stored by the backend.
 
 ## Infrastructure
 
@@ -47,5 +47,5 @@ The Cloudflare Pages project extracts the same archive with Node.js 22 before ru
 
 ## Database migrations
 
-The applied Qrivora migrations are stored under `supabase/migrations`. The hosted API source is stored under `supabase/functions/qrivora-api`.
+The applied Qrrekha migrations are stored under `supabase/migrations`. The hosted API source is stored under `supabase/functions/qrivora-api`.
 
