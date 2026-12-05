@@ -1,13 +1,13 @@
 import {useEffect,useMemo,useState} from "react";
-import {fetchAdminOverview,fetchAdminReports,moderateProfileReport,unpublishReportedProfile,type AdminOverview,type ProfileReport} from "./qrivoraApi";
-import {qrivoraSupabase} from "./qrivoraAuth";
+import {fetchAdminOverview,fetchAdminReports,moderateProfileReport,unpublishReportedProfile,type AdminOverview,type ProfileReport} from "./qrrekhaApi";
+import {qrrekhaSupabase} from "./qrrekhaAuth";
 type Tab="overview"|"users"|"profiles"|"reports";
 const reason:Record<string,string>={spam:"Spam or misleading content",abuse:"Harassment or abuse",impersonation:"Impersonation","malicious-link":"Suspicious link",other:"Other"};
 export default function AdminDashboard(){const [data,setData]=useState<AdminOverview|null>(null),[reports,setReports]=useState<ProfileReport[]>([]),[tab,setTab]=useState<Tab>("overview"),[search,setSearch]=useState(""),[loading,setLoading]=useState(true),[busy,setBusy]=useState(""),[error,setError]=useState(""),[notice,setNotice]=useState("");
-async function load(){setLoading(true);setError("");try{const {data:{user}}=await qrivoraSupabase.auth.getUser();if(!user){window.location.replace("/login?next=%2Fadmin");return;}const [o,r]=await Promise.all([fetchAdminOverview(),fetchAdminReports()]);setData(o);setReports(r);}catch(e){setError(e instanceof Error?e.message:"Unable to load admin data.");}finally{setLoading(false);}}
+async function load(){setLoading(true);setError("");try{const {data:{user}}=await qrrekhaSupabase.auth.getUser();if(!user){window.location.replace("/login?next=%2Fadmin");return;}const [o,r]=await Promise.all([fetchAdminOverview(),fetchAdminReports()]);setData(o);setReports(r);}catch(e){setError(e instanceof Error?e.message:"Unable to load admin data.");}finally{setLoading(false);}}
 useEffect(()=>{void load()},[]);
 async function act(r:ProfileReport,a:"review"|"dismiss"|"unpublish"){setBusy(r.id);setError("");setNotice("");try{if(a==="unpublish")await unpublishReportedProfile(r.id);else await moderateProfileReport(r.id,a==="review"?"reviewed":"dismissed");setReports(old=>old.map(x=>x.id===r.id?{...x,status:a==="dismiss"?"dismissed":"reviewed",reviewed_at:new Date().toISOString()}:x));setNotice(a==="unpublish"?"Profile unpublished.":"Report updated.");}catch(e){setError(e instanceof Error?e.message:"Action failed.");}finally{setBusy("");}}
-async function signOut(){await qrivoraSupabase.auth.signOut();window.location.replace("/");}
+async function signOut(){await qrrekhaSupabase.auth.signOut();window.location.replace("/");}
 const users=useMemo(()=>data?.users.filter(u=>(u.email||"").toLowerCase().includes(search.toLowerCase())||u.id.includes(search))||[],[data,search]);
 const profiles=useMemo(()=>data?.profiles.filter(p=>(p.slug+" "+p.display_name).toLowerCase().includes(search.toLowerCase()))||[],[data,search]);
 const tabs:[Tab,string][]=[["overview","Overview"],["users","Users"],["profiles","Social QRs"],["reports","Reports"]];
