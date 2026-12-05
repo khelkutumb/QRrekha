@@ -763,7 +763,7 @@ function rebrandExtractedTree(directory) {
     let value = fs.readFileSync(target, "utf8");
     const repositoryLink = "__QRREKHA_KEEP_REPOSITORY_LINK__";
     value = value.replaceAll("https://github.com/khelkutumb/Qrivora", repositoryLink);
-    value = value.replace(/\\bQrivora\\b/g, "Qrrekha").replace(/\\bQRIVORA\\b/g, "QRREKHA");
+    value = value.replace(/\bQrivora\b/g, "Qrrekha").replace(/\bQRIVORA\b/g, "QRREKHA");
     value = value.replaceAll(repositoryLink, "https://github.com/khelkutumb/Qrivora");
     if (value !== fs.readFileSync(target, "utf8")) fs.writeFileSync(target, value);
   }
