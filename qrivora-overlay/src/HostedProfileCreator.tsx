@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { createHostedProfile, parseLinkLines } from "./qrivoraApi";
-import { uploadProfileAvatar } from "./qrivoraApi";
+import { createHostedProfile, parseLinkLines } from "./qrrekhaApi";
+import { uploadProfileAvatar } from "./qrrekhaApi";
 
 type SocialLink = { id: number; label: string; url: string };
 const platforms = ["Instagram", "YouTube", "WhatsApp", "Facebook", "LinkedIn", "TikTok", "X", "Snapchat", "Threads", "Telegram", "Pinterest", "Website"];
@@ -46,7 +46,7 @@ export default function HostedProfileCreator() {
   const [activeSection, setActiveSection] = useState<"profile"|"links">("profile");
 
   const filledLinks = useMemo(() => links.filter(link => link.url.trim()), [links]);
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://qrivora.pages.dev";
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://qrrekha.pages.dev";
   const profileUrl = result ? origin + "/p/" + result.slug : origin + "/p/" + (slug || "your-name");
   const initials = displayName.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase() || "QR";
   const progress = (displayName.trim() ? 1 : 0) + (filledLinks.length ? 1 : 0);
@@ -109,7 +109,7 @@ export default function HostedProfileCreator() {
       let editKeySaved = true;
       if (created.editKey) {
         try {
-          window.localStorage.setItem("qrivora:edit-key:" + created.profile.slug, created.editKey);
+          window.localStorage.setItem("qrrekha:edit-key:" + created.profile.slug, created.editKey);
         } catch {
           // Browser storage can be disabled; this must never hide a profile the API already created.
           editKeySaved = false;
@@ -131,16 +131,16 @@ export default function HostedProfileCreator() {
     if (!result?.editKey) return;
     const content = `Qrrekha private edit key\nProfile: ${profileUrl}\n\n${result.editKey}\n\nKeep this key private. Anyone with it can edit or delete your profile. Qrrekha cannot recover it.\n`;
     const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
-    const a = document.createElement("a"); a.href = url; a.download = `qrivora-${result.slug}-edit-key.txt`; a.click();
+    const a = document.createElement("a"); a.href = url; a.download = `qrrekha-${result.slug}-edit-key.txt`; a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function downloadQr() {
-    const svg=document.getElementById("qrivora-published-qr");
+    const svg=document.getElementById("qrrekha-published-qr");
     if(!svg) return;
     const source=new XMLSerializer().serializeToString(svg);
     const url=URL.createObjectURL(new Blob([source],{type:"image/svg+xml;charset=utf-8"}));
-    const a=document.createElement("a"); a.href=url; a.download="qrivora-"+(result?.slug||"social-qr")+".svg"; a.click();
+    const a=document.createElement("a"); a.href=url; a.download="qrrekha-"+(result?.slug||"social-qr")+".svg"; a.click();
     window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
 
@@ -149,7 +149,7 @@ export default function HostedProfileCreator() {
     <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-emerald-700">Published successfully</p>
     <h1 className="mt-2 text-3xl font-bold tracking-tight">Your Social QR is ready.</h1>
     <p className="mt-2 text-sm leading-6 text-slate-500">Your profile is live. Share the QR or link wherever people need to find you.</p>
-    <div className="mx-auto mt-7 inline-block rounded-3xl border border-slate-100 bg-white p-4 shadow-sm"><QRCodeSVG id="qrivora-published-qr" value={profileUrl} size={220} level="H" marginSize={2}/></div>
+    <div className="mx-auto mt-7 inline-block rounded-3xl border border-slate-100 bg-white p-4 shadow-sm"><QRCodeSVG id="qrrekha-published-qr" value={profileUrl} size={220} level="H" marginSize={2}/></div>
     <p className="mt-5 break-all rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold">{profileUrl}</p>
     <div className="mt-4 grid grid-cols-2 gap-2"><button onClick={()=>void copyLink()} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold">{copied?"Copied ✓":"Copy link"}</button><button onClick={downloadQr} className="rounded-xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white">Download QR</button></div>
     <a href={profileUrl} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-slate-600 underline underline-offset-4">View public profile ↗</a>
