@@ -26,7 +26,7 @@ const groups = [
 export default function SiteFooter() {
   return (
     <footer
-      className="qrivora-footer border-t px-4 py-4 sm:py-5"
+      className="qrrekha-footer border-t px-4 py-4 sm:py-5"
       style={{
         background: "var(--qr-surface, #ffffff)",
         color: "var(--qr-text-secondary, #46536a)",
