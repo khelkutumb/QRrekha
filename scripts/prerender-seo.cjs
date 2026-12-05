@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const dist = path.resolve(process.cwd(), "dist");
-const origin = "https://qrivora.pages.dev";
+const origin = "https://qrrekha.pages.dev";
 const baseHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 
 const pages = [
@@ -182,8 +182,8 @@ function renderFallback(page) {
     return "<section><h2>" + escapeHtml(section.heading) + "</h2>" + paragraphs + list + "</section>";
   }).join("");
   const links = (page.links || []).map(([label, href]) => '<li><a href="' + escapeHtml(href) + '">' + escapeHtml(label) + "</a></li>").join("");
-  return '<style id="qrivora-seo-fallback-style">.qrivora-seo-fallback{max-width:760px;margin:0 auto;padding:32px 22px 64px;color:#172033;font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}.qrivora-seo-fallback h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:8px 0 14px}.qrivora-seo-fallback h2{font-size:22px;line-height:1.25;margin:30px 0 10px}.qrivora-seo-fallback p{margin:0 0 14px}.qrivora-seo-fallback ul{padding-left:22px}.qrivora-seo-fallback a{color:inherit;text-decoration:underline;text-underline-offset:3px}.qrivora-seo-fallback .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#667085}.qrivora-seo-fallback nav{border-top:1px solid #e5e7eb;margin-top:32px;padding-top:16px}.qrivora-seo-fallback nav ul{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:0}</style>' +
-    '<main class="qrivora-seo-fallback"><header><p class="brand">QRREKHA</p><h1>' + escapeHtml(page.heading) + "</h1><p>" + escapeHtml(page.intro) + "</p></header>" +
+  return '<style id="qrrekha-seo-fallback-style">.qrrekha-seo-fallback{max-width:760px;margin:0 auto;padding:32px 22px 64px;color:#172033;font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}.qrrekha-seo-fallback h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:8px 0 14px}.qrrekha-seo-fallback h2{font-size:22px;line-height:1.25;margin:30px 0 10px}.qrrekha-seo-fallback p{margin:0 0 14px}.qrrekha-seo-fallback ul{padding-left:22px}.qrrekha-seo-fallback a{color:inherit;text-decoration:underline;text-underline-offset:3px}.qrrekha-seo-fallback .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#667085}.qrrekha-seo-fallback nav{border-top:1px solid #e5e7eb;margin-top:32px;padding-top:16px}.qrrekha-seo-fallback nav ul{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:0}</style>' +
+    '<main class="qrrekha-seo-fallback"><header><p class="brand">QRREKHA</p><h1>' + escapeHtml(page.heading) + "</h1><p>" + escapeHtml(page.intro) + "</p></header>" +
     sections + '<nav aria-label="Related Qrrekha pages"><h2>Explore Qrrekha</h2><ul>' + links + "</ul></nav></main>";
 }
 
@@ -199,10 +199,10 @@ for (const page of pages) {
   html = setTag(html, /<meta name="twitter:title" content="[^"]*"[^>]*>/iu, '<meta name="twitter:title" content="' + escapeHtml(page.title) + '">');
   html = setTag(html, /<meta name="twitter:description" content="[^"]*"[^>]*>/iu, '<meta name="twitter:description" content="' + escapeHtml(page.description) + '">');
   html = setTag(html, /<meta name="robots" content="[^"]*"[^>]*>/iu, '<meta name="robots" content="index, follow, max-image-preview:large">');
-  html = setTag(html, /<link rel="icon"[^>]*>/iu, '<link rel="icon" type="image/svg+xml" href="/qrivora-logo.svg">');
+  html = setTag(html, /<link rel="icon"[^>]*>/iu, '<link rel="icon" type="image/svg+xml" href="/qrrekha-logo.svg">');
   html = setTag(html, /<meta property="og:type" content="[^"]*"[^>]*>/iu, '<meta property="og:type" content="website">');
   html = setTag(html, /<meta property="og:site_name" content="[^"]*"[^>]*>/iu, '<meta property="og:site_name" content="Qrrekha">');
-  html = setTag(html, /<meta property="og:image" content="[^"]*"[^>]*>/iu, '<meta property="og:image" content="' + origin + '/qrivora-logo.svg">');
+  html = setTag(html, /<meta property="og:image" content="[^"]*"[^>]*>/iu, '<meta property="og:image" content="' + origin + '/qrrekha-logo.svg">');
   html = setTag(html, /<meta name="twitter:card" content="[^"]*"[^>]*>/iu, '<meta name="twitter:card" content="summary">');
 
   const rootPattern = /<div id="root"><\/div>/u;
@@ -212,13 +212,13 @@ for (const page of pages) {
   const jsonLd = page.path === "/"
     ? { "@context": "https://schema.org", "@graph": [
         { "@type": "Organization", "@id": origin + "/#organization", name: "Qrrekha", url: origin + "/" },
-        { "@type": "WebSite", "@id": origin + "/#website", name: "Qrrekha", alternateName: ["Qrrekha QR", "qrivora.pages.dev"], url: origin + "/", publisher: { "@id": origin + "/#organization" } },
+        { "@type": "WebSite", "@id": origin + "/#website", name: "Qrrekha", alternateName: ["Qrrekha QR", "qrrekha.pages.dev"], url: origin + "/", publisher: { "@id": origin + "/#organization" } },
         { "@type": "WebPage", "@id": canonical + "#webpage", name: page.title, description: page.description, url: canonical, isPartOf: { "@id": origin + "/#website" } }
       ] }
     : page.path === "/create-qr"
       ? { "@context": "https://schema.org", "@type": "WebApplication", name: "Qrrekha Free QR Code Generator", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", url: canonical, description: page.description }
       : { "@context": "https://schema.org", "@type": "WebPage", name: page.title, description: page.description, url: canonical, isPartOf: { "@type": "WebSite", name: "Qrrekha", url: origin + "/" } };
-  html = html.replace("</head>", '<script id="qrivora-prerendered-structured-data" type="application/ld+json">' + JSON.stringify(jsonLd) + "</script>\n</head>");
+  html = html.replace("</head>", '<script id="qrrekha-prerendered-structured-data" type="application/ld+json">' + JSON.stringify(jsonLd) + "</script>\n</head>");
 
   const output = page.path === "/" ? path.join(dist, "index.html") : path.join(dist, page.path.slice(1), "index.html");
   fs.mkdirSync(path.dirname(output), { recursive: true });
