@@ -11,9 +11,9 @@ Qrrekha creates a clean, mobile-friendly social profile page and a QR code that 
 
 - **Frontend:** React + TypeScript + Vite + Tailwind
 - **GitHub:** https://github.com/khelkutumb/Qrivora
-- **Cloudflare Pages:** https://qrivora.pages.dev
-- **Backend:** Supabase project `socialhelp` (Mumbai region), ref `wymsoqrqptqdggcjrtlg`
-- **API:** `https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api`
+- **Cloudflare Pages:** https://qrrekha.pages.dev
+- **Backend:** Qrrekha Supabase backend (Mumbai region), project ref `wymsoqrqptqdggcjrtlg`
+- **API:** `https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api`
 - **Storage:** no R2 bucket is needed for the current profile model; images are referenced by HTTPS URL.
 
 ## Hosted profile API
