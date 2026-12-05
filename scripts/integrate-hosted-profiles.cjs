@@ -627,7 +627,7 @@ fs.writeFileSync(
   [
     "User-agent: *",
     "Allow: /",
-    "Sitemap: https://qrivora.pages.dev/sitemap.xml",
+    "Sitemap: https://qrrekha.pages.dev/sitemap.xml",
     "",
   ].join("\n")
 );
@@ -715,7 +715,7 @@ fs.writeFileSync(
   publicDir + "/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  publicSeoUrls.map((route) => '  <url><loc>https://qrivora.pages.dev' + route + '</loc></url>').join('\n') +
+  publicSeoUrls.map((route) => '  <url><loc>https://qrrekha.pages.dev' + route + '</loc></url>').join('\n') +
   '\n</urlset>\n'
 );
 
@@ -731,12 +731,12 @@ if (fs.existsSync(htmlPath)) {
     '<meta property="og:title" content="Qrrekha — One QR. Every destination.">',
     '<meta property="og:description" content="Create a QR code for the things you share every day, or bring all your socials together on one page.">',
     '<meta property="og:type" content="website">',
-    '<meta property="og:url" content="https://qrivora.pages.dev/">',
+    '<meta property="og:url" content="https://qrrekha.pages.dev/">',
     '<meta property="og:site_name" content="Qrrekha">',
     '<link rel="icon" type="image/svg+xml" href="/qrivora-logo.svg">',
-    '<meta property="og:image" content="https://qrivora.pages.dev/qrivora-logo.svg">',
+    '<meta property="og:image" content="https://qrrekha.pages.dev/qrivora-logo.svg">',
     '<meta name="twitter:card" content="summary">',
-    '<link rel="canonical" href="https://qrivora.pages.dev/">',
+    '<link rel="canonical" href="https://qrrekha.pages.dev/">',
   ];
   for (const tag of headTags) {
     const attr = tag.match(/\b(name|property|rel)="([^"]+)"/);
