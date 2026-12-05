@@ -59,7 +59,7 @@ export default function AccountDashboard() {
   return <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:py-12">
     <div className="mx-auto max-w-4xl">
       <div className="flex items-center justify-between gap-3">
-        <a href="/" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← Qrivora</a>
+        <a href="/" className="text-sm font-semibold text-slate-500 hover:text-slate-900">← Qrrekha</a>
         <button onClick={signOut} className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white">Log out</button>
       </div>
       <div className="mt-7 flex flex-wrap items-end justify-between gap-4">
@@ -99,7 +99,7 @@ export default function AccountDashboard() {
       </div>}
       <section className="mt-10 rounded-2xl border border-red-200 bg-white p-5">
         <h2 className="text-sm font-bold text-red-700">Delete account</h2>
-        <p className="mt-1 text-xs leading-5 text-slate-600">Permanently delete your Qrivora account and all Social QR profiles owned by it. Abuse reports already submitted may be retained for safety and legal purposes.</p>
+        <p className="mt-1 text-xs leading-5 text-slate-600">Permanently delete your Qrrekha account and all Social QR profiles owned by it. Abuse reports already submitted may be retained for safety and legal purposes.</p>
         {!showDeleteAccount ? <button onClick={() => setShowDeleteAccount(true)} className="mt-3 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700">Continue to account deletion</button>
         : <form onSubmit={removeAccount} className="mt-4 space-y-3">
           <label className="block text-xs font-semibold text-slate-700">Confirm your current password
