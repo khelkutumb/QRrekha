@@ -3,7 +3,7 @@
 Project: `socialhelp` (`wymsoqrqptqdggcjrtlg`, Mumbai).
 
 API base:
-`https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api`
+`https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api`
 
 ## Endpoints
 
@@ -29,7 +29,7 @@ All tables have RLS enabled. The service role is used only inside the Edge Funct
 Set the API endpoint in the Vite frontend as:
 
 ```env
-VITE_QRIVORA_API_URL=https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrivora-api
+VITE_QRREKHA_API_URL=https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api
 ```
 
 Never add a service-role key or secret key to a `VITE_*` variable.
