@@ -1,5 +1,5 @@
 const fs = require("node:fs");
-const path = "qrivora/src/App.tsx";
+const path = "qrrekha/src/App.tsx";
 if (!fs.existsSync(path)) throw new Error("Expected frontend entry file not found: " + path);
 const source = fs.readFileSync(path, "utf8");
 if (/export\s+default\b/.test(source)) {
