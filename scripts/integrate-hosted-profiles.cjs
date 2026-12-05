@@ -36,7 +36,7 @@ if (!source.includes("HostedProfileCreator")) {
     if (!el || el.closest("[data-qrivora-controls='true']") || el.closest("form")) return false;
     const label = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const href = (el.getAttribute && el.getAttribute("href") || "").toLowerCase();
-    const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label) || ["create your qrivora", "build your profile", "make it easy to find you"].some(phrase => label.includes(phrase));
+    const socialProfile = /social\s*qr|qr\s*profile|social\s*profile/.test(label) || ["create your qrrekha", "build your profile", "make it easy to find you"].some(phrase => label.includes(phrase));
     const createAction = /create|make|build|generate|start/.test(label);
     const legacyCreatorPath = /\/(create-social-qr|social-qr-creator|social-profile-creator)(\/|$)/.test(href);
     return (socialProfile && createAction) || legacyCreatorPath;
@@ -152,7 +152,7 @@ if (!source.includes("HostedProfileCreator")) {
     });
     document.querySelectorAll("a,button,[role=button],[role=link]").forEach(node => {
       const label = normalize(node.textContent || node.getAttribute("aria-label"));
-      if (["create your qrivora", "build your profile", "make it easy to find you"].includes(label)) {
+      if (["create your qrrekha", "build your profile", "make it easy to find you"].includes(label)) {
         if (node.tagName === "A") node.setAttribute("href", "/hosted");
         node.setAttribute("data-qrivora-social-cta", "true");
       }
@@ -466,14 +466,14 @@ if (!source.includes("HostedProfileCreator")) {
   const clean = () => {
     document.querySelectorAll("header, [role='banner']").forEach(region => {
       region.querySelectorAll("h1,h2,h3,h4,h5,h6,p,small,span").forEach(node => {
-        if (normalize(node.textContent) === "qrivora" && !node.querySelector("img,svg")) {
+        if (!node.closest(".qh-brand") && normalize(node.textContent) === "qrrekha" && !node.querySelector("img,svg")) {
           node.style.setProperty("display", "none", "important");
         }
       });
       const walker = document.createTreeWalker(region, NodeFilter.SHOW_TEXT);
       const remove = [];
       while (walker.nextNode()) {
-        if (normalize(walker.currentNode.nodeValue) === "qrivora") remove.push(walker.currentNode);
+        if (!walker.currentNode.parentElement?.closest(".qh-brand") && normalize(walker.currentNode.nodeValue) === "qrrekha") remove.push(walker.currentNode);
       }
       remove.forEach(node => node.remove());
     });
@@ -485,7 +485,7 @@ if (!source.includes("HostedProfileCreator")) {
       });
     });
     document.querySelectorAll("footer .footer-brand-block a.brand > span:not(.brand-mark)").forEach(node => {
-      if (normalize(node.textContent) === "qrivora") node.style.setProperty("display", "none", "important");
+      if (normalize(node.textContent) === "qrrekha") node.style.setProperty("display", "none", "important");
     });
   };
   clean();
@@ -502,7 +502,7 @@ if (!source.includes("HostedProfileCreator")) {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
       if (!/logo|qrivora|brand/.test(hint)) return;
       if (!img.src.includes("/qrivora-logo.svg")) img.src = logoUrl;
-      img.setAttribute("alt", "Qrivora");
+      img.setAttribute("alt", "Qrrekha");
       img.style.setProperty("object-fit", "contain");
     });
     document.querySelectorAll("link[rel~='icon'], link[rel='apple-touch-icon']").forEach((link) => { link.href = logoUrl; });
@@ -522,9 +522,9 @@ function QrivoraRoot() {
   const path = rawPath.replace(/\/+$/, "") || "/";
   useEffect(() => {
     const seo = path === "/create-qr"
-      ? { title: "Free QR Code Generator | Qrivora", description: "Create a standard black-and-white QR code for a website or supported destination, download it and scan-test it before sharing." }
+      ? { title: "Free QR Code Generator | Qrrekha", description: "Create a standard black-and-white QR code for a website or supported destination, download it and scan-test it before sharing." }
       : path === "/upi-qr-code-generator"
-        ? { title: "UPI QR Code Generator | Free Payment QR | Qrivora", description: "Create a UPI payment QR code with a UPI ID, payee name and optional amount. Download and test it with Qrivora before sharing." }
+        ? { title: "UPI QR Code Generator | Free Payment QR | Qrrekha", description: "Create a UPI payment QR code with a UPI ID, payee name and optional amount. Download and test it with Qrrekha before sharing." }
         : null;
     if (!seo) return;
     const title = seo.title;
@@ -563,7 +563,7 @@ function QrivoraRoot() {
     structuredData.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: path === "/upi-qr-code-generator" ? "Qrivora UPI QR Code Generator" : "Qrivora Free QR Code Generator",
+      name: path === "/upi-qr-code-generator" ? "Qrrekha UPI QR Code Generator" : "Qrrekha Free QR Code Generator",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any",
       url: canonicalUrl,
@@ -606,7 +606,7 @@ function QrivoraRoot() {
   if (path === "/hosted") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
   if (path === "/") return <QrivoraHome />;
-  return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to Qrivora</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
+  return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to Qrrekha</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
 }
 
 `;
@@ -722,17 +722,17 @@ fs.writeFileSync(
 const htmlPath = "qrivora/index.html";
 if (fs.existsSync(htmlPath)) {
   let html = fs.readFileSync(htmlPath, "utf8");
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrivora — One QR. Every destination.</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrrekha — One QR. Every destination.</title>");
   const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
   if (!html.includes("family=Plus+Jakarta+Sans")) html = html.replace("</head>", "    " + fontLinks + "\n</head>");
   const headTags = [
     '<meta name="description" content="Create free QR codes for links, contact details, Wi-Fi and UPI, or bring all your social links together with a shareable Social QR profile.">',
     '<meta name="theme-color" content="#050505">',
-    '<meta property="og:title" content="Qrivora — One QR. Every destination.">',
+    '<meta property="og:title" content="Qrrekha — One QR. Every destination.">',
     '<meta property="og:description" content="Create a QR code for the things you share every day, or bring all your socials together on one page.">',
     '<meta property="og:type" content="website">',
     '<meta property="og:url" content="https://qrivora.pages.dev/">',
-    '<meta property="og:site_name" content="Qrivora">',
+    '<meta property="og:site_name" content="Qrrekha">',
     '<link rel="icon" type="image/svg+xml" href="/qrivora-logo.svg">',
     '<meta property="og:image" content="https://qrivora.pages.dev/qrivora-logo.svg">',
     '<meta name="twitter:card" content="summary">',
@@ -746,3 +746,26 @@ if (fs.existsSync(htmlPath)) {
   }
   fs.writeFileSync(htmlPath, html);
 }
+
+// Rebrand user-facing text in the extracted legacy application while retaining
+// internal API names, storage keys, deployment URLs, and repository links.
+const rebrandRoot = "qrivora";
+const rebrandTextExtensions = new Set([".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".json", ".md", ".xml", ".txt", ".svg", ".webmanifest"]);
+function rebrandExtractedTree(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    const target = require("node:path").join(directory, entry.name);
+    if (entry.isDirectory()) {
+      rebrandExtractedTree(target);
+      continue;
+    }
+    if (!rebrandTextExtensions.has(require("node:path").extname(entry.name).toLowerCase())) continue;
+    let value = fs.readFileSync(target, "utf8");
+    const repositoryLink = "__QRREKHA_KEEP_REPOSITORY_LINK__";
+    value = value.replaceAll("https://github.com/khelkutumb/Qrivora", repositoryLink);
+    value = value.replace(/\\bQrivora\\b/g, "Qrrekha").replace(/\\bQRIVORA\\b/g, "QRREKHA");
+    value = value.replaceAll(repositoryLink, "https://github.com/khelkutumb/Qrivora");
+    if (value !== fs.readFileSync(target, "utf8")) fs.writeFileSync(target, value);
+  }
+}
+if (fs.existsSync(rebrandRoot)) rebrandExtractedTree(rebrandRoot);
