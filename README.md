@@ -14,7 +14,7 @@ Qrrekha creates a clean, mobile-friendly social profile page and a QR code that 
 - **Cloudflare Pages:** https://qrrekha.pages.dev
 - **Backend:** Qrrekha Supabase backend (Mumbai region), project ref `wymsoqrqptqdggcjrtlg`
 - **API:** `https://wymsoqrqptqdggcjrtlg.supabase.co/functions/v1/qrrekha-api`
-- **Storage:** the active Edge Function uses the `qrrekha-avatars` bucket. The old `qrivora-avatars` bucket is an empty compatibility resource for the legacy API alias.
+- **Storage:** the active Edge Function uses the `qrrekha-avatars` bucket. The old avatar bucket was empty when retired; the active API uses `qrrekha-avatars`.
 
 ## Hosted profile API
 
@@ -30,13 +30,13 @@ The Edge Function uses the platform-provided `SUPABASE_SERVICE_ROLE_KEY`; it mus
 
 ## Source archive
 
-The original React + TypeScript + Vite + Tailwind source is split into base64 chunks named `qrivora-source.part-00` through `qrivora-source.part-13`. These are retained as legacy build-artifact filenames; they are not the product or repository name.
+The original React + TypeScript + Vite + Tailwind source is split into base64 chunks named `qrrekha-source.part-00` through `qrrekha-source.part-13`. These are retained as legacy build-artifact filenames; they are not the product or repository name.
 
 Extract it and run locally:
 
 ```bash
-cat qrivora-source.part-* | base64 -d | tar -xz
-cd qrivora
+cat qrrekha-source.part-* | base64 -d | tar -xz
+cd qrrekha
 npm install
 cp .env.example .env.local
 npm run dev
@@ -51,4 +51,4 @@ The applied Qrrekha migrations are stored under `supabase/migrations`. Historica
 ## Production deployment
 
 Production site: https://qrrekha.pages.dev  
-Current backend endpoint: `qrrekha-api`. The legacy `qrivora-api` endpoint remains active temporarily as a compatibility alias; do not use it for new deployments.
+Current backend endpoint: `qrrekha-api`. The former API endpoint has been retired. Use `qrrekha-api` for all new requests.
