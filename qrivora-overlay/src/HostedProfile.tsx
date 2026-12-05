@@ -27,8 +27,8 @@ export default function HostedProfile({ slug }: { slug: string }) {
     fetchHostedProfile(slug).then(value => {
       if (!live) return;
       setData(value);
-      const title = value.profile.display_name + " | Qrivora";
-      const description = (value.profile.bio || value.profile.headline || ("View " + value.profile.display_name + "'s links on Qrivora.")).slice(0, 200);
+      const title = value.profile.display_name + " | Qrrekha";
+      const description = (value.profile.bio || value.profile.headline || ("View " + value.profile.display_name + "'s links on Qrrekha.")).slice(0, 200);
       const canonicalUrl = window.location.origin + "/p/" + encodeURIComponent(slug);
       document.title = title;
       const setMeta = (attribute: "name" | "property", key: string, content: string) => {
@@ -64,7 +64,7 @@ export default function HostedProfile({ slug }: { slug: string }) {
     const blobUrl = URL.createObjectURL(new Blob([source], { type: "image/svg+xml;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = blobUrl;
-    anchor.download = `qrivora-${slug}.svg`;
+    anchor.download = `qrrekha-${slug}.svg`;
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
   }
@@ -87,7 +87,7 @@ export default function HostedProfile({ slug }: { slug: string }) {
   }
 
   if (loading) return <main className="min-h-screen grid place-items-center bg-slate-50 text-slate-600">Loading profile…</main>;
-  if (error || !data) return <main className="min-h-screen grid place-items-center bg-slate-50 p-6"><div className="max-w-md rounded-3xl bg-white p-8 text-center shadow-sm"><h1 className="text-2xl font-semibold text-slate-900">Profile unavailable</h1><p className="mt-3 text-slate-600">{error || "This profile may be unpublished or no longer exist."}</p><a className="mt-6 inline-flex rounded-full bg-slate-900 px-5 py-3 text-white" href="/">Open Qrivora</a></div></main>;
+  if (error || !data) return <main className="min-h-screen grid place-items-center bg-slate-50 p-6"><div className="max-w-md rounded-3xl bg-white p-8 text-center shadow-sm"><h1 className="text-2xl font-semibold text-slate-900">Profile unavailable</h1><p className="mt-3 text-slate-600">{error || "This profile may be unpublished or no longer exist."}</p><a className="mt-6 inline-flex rounded-full bg-slate-900 px-5 py-3 text-white" href="/">Open Qrrekha</a></div></main>;
 
   const { profile, links } = data;
   const theme = profile.theme || { mode: "light", background: "#ffffff", surface: "#f5f5f5", text: "#171717", accent: "#171717" };
@@ -130,7 +130,7 @@ export default function HostedProfile({ slug }: { slug: string }) {
         <button type="submit" disabled={reportBusy} className="mt-3 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{reportBusy ? "Submitting…" : "Submit report"}</button>
         <p className="mt-2 text-[11px] leading-5 opacity-60">Reports are reviewed for safety. Do not include passwords or private information.</p>
       </form>}
-      <p className="mt-5 text-center text-xs opacity-50">Made with <a href="/" className="font-semibold underline underline-offset-4">Qrivora</a></p>
+      <p className="mt-5 text-center text-xs opacity-50">Made with <a href="/" className="font-semibold underline underline-offset-4">Qrrekha</a></p>
     </div>
   </main>;
 }
