@@ -496,7 +496,7 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   if (window.__qrivoraLogoRefresh) return;
   window.__qrivoraLogoRefresh = true;
-  const logoUrl = "/qrivora-logo.svg?v=2";
+  const logoUrl = "/qrrekha-logo.svg?v=3";
   const refreshLogo = () => {
     document.querySelectorAll("header img, nav img, [role='banner'] img").forEach((img) => {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
@@ -622,6 +622,7 @@ function QrivoraRoot() {
 const publicDir = "qrivora/public";
 fs.mkdirSync(publicDir, { recursive: true });
 fs.copyFileSync("qrivora-overlay/public/qrivora-logo.svg", publicDir + "/qrivora-logo.svg");
+fs.copyFileSync("qrivora-overlay/public/qrrekha-logo.svg", publicDir + "/qrrekha-logo.svg");
 fs.writeFileSync(
   publicDir + "/robots.txt",
   [
@@ -726,6 +727,7 @@ if (fs.existsSync(htmlPath)) {
   const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
   if (!html.includes("family=Plus+Jakarta+Sans")) html = html.replace("</head>", "    " + fontLinks + "\n</head>");
   const headTags = [
+    '<meta name="google-site-verification" content="hhmOtLiqMwypRx-KnSRhmkHhgzAHl83KE2lsbLdunZI" />',
     '<meta name="description" content="Create free QR codes for links, contact details, Wi-Fi and UPI, or bring all your social links together with a shareable Social QR profile.">',
     '<meta name="theme-color" content="#050505">',
     '<meta property="og:title" content="Qrrekha — One QR. Every destination.">',
@@ -733,8 +735,8 @@ if (fs.existsSync(htmlPath)) {
     '<meta property="og:type" content="website">',
     '<meta property="og:url" content="https://qrrekha.pages.dev/">',
     '<meta property="og:site_name" content="Qrrekha">',
-    '<link rel="icon" type="image/svg+xml" href="/qrivora-logo.svg">',
-    '<meta property="og:image" content="https://qrrekha.pages.dev/qrivora-logo.svg">',
+    '<link rel="icon" type="image/svg+xml" href="/qrrekha-logo.svg">',
+    '<meta property="og:image" content="https://qrrekha.pages.dev/qrrekha-logo.svg">',
     '<meta name="twitter:card" content="summary">',
     '<link rel="canonical" href="https://qrrekha.pages.dev/">',
   ];
