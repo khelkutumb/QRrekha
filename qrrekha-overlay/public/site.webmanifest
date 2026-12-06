@@ -1,0 +1,18 @@
+{
+  "name": "QRrekha",
+  "short_name": "QRrekha",
+  "description": "Create QR codes and share public social profiles.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
