@@ -233,3 +233,4 @@ for (const page of pages) {
 }
 
 console.log("Prerendered " + pages.length + " public QRrekha pages with route-specific initial HTML, metadata and structured data.");
+require("./generate-brand-icons.cjs");
