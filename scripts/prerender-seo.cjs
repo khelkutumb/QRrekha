@@ -167,6 +167,25 @@ const pages = [
   }
 ];
 
+const supplementalSections = {
+  "/contact": [
+    { heading: "Help us understand the issue", paragraphs: ["For a QR scanning problem, tell us whether the issue occurs with the downloaded image, an on-screen code or a printed copy. Include the device and QR scanning app you tested, the approximate printed size if relevant, and whether the destination works when opened directly in a browser.", "For account or hosted-profile support, include the public profile URL where possible. Never include your password, one-time verification code, private edit key or payment credentials in a support request."] },
+    { heading: "Feedback and safety concerns", paragraphs: ["Suggestions about supported QR types, accessibility or profile management are welcome. If you believe a public profile is unsafe, use the dedicated report form and include the public profile address and the reason for the report.", "QRrekha cannot recover access to third-party social accounts or control the availability of external websites. Contact the relevant provider for issues with an external account or destination."] }
+  ],
+  "/disclaimer": [
+    { heading: "A QR code does not verify a destination", paragraphs: ["A QR image can encode a web address, payment address or other information, but it does not prove that the destination is genuine or safe. Before entering credentials or payment details, check the address and the information shown by the app that opens it.", "Names, descriptions, photos and links in public Social QR profiles may be submitted by users. A profile appearing on QRrekha should not be treated as an endorsement or identity verification."] },
+    { heading: "Payment and third-party limitations", paragraphs: ["A UPI QR code can prepare payment details in a compatible payment app, but QRrekha does not transfer money, hold funds or confirm that a payment has succeeded. Verify the payee and amount in your payment app before approving a transaction.", "QRrekha does not control external social networks, websites, payment apps or network providers. Their content, privacy practices and availability are governed by their own providers."] }
+  ],
+  "/report": [
+    { heading: "What should be reported", paragraphs: ["Report a public profile when it appears to involve impersonation, spam, phishing, malware, harassment, misleading destinations or other content that may put visitors at risk. Include the public QRrekha profile address and choose the closest matching report reason.", "Only provide information needed to identify the profile and explain the concern. Do not submit passwords, payment credentials, private edit keys or unrelated personal information."] },
+    { heading: "Review and response expectations", paragraphs: ["Reports are collected so the relevant profile can be reviewed. Submitting a report does not automatically remove a profile and does not guarantee a particular outcome or response time. Additional information may be needed to assess a report.", "If you are in immediate danger or have shared financial or account credentials with a suspicious destination, contact the relevant platform, bank or local authority directly."] }
+  ],
+  "/terms": [
+    { heading: "Accounts, profiles and user-submitted links", paragraphs: ["You are responsible for the content and destinations you submit to a Social QR profile. Publish only information you have permission to share, and make sure the profile does not impersonate another person or organisation. Published profiles are public and may be viewed by anyone who has the link or scans its QR code.", "Keep private edit keys secure. Anyone who obtains a guest profile's edit key may be able to manage that profile, so do not post it publicly or include it in a QR code."] },
+    { heading: "Responsible use and service availability", paragraphs: ["Do not use QRrekha to distribute scams, malware, unlawful material, harassment or deceptive payment requests. Do not attempt to bypass rate limits, access controls or security protections, or interfere with the service for other visitors.", "Features and availability may change as the service is maintained. QRrekha does not guarantee that an external destination will remain available or that a QR code will work if the destination is removed or changed."] }
+  ]
+};
+
 function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/"; }
 
 function escapeHtml(value) {
@@ -190,6 +209,7 @@ function renderFallback(page) {
 }
 
 for (const page of pages) {
+  if (supplementalSections[page.path]) page.sections.push(...supplementalSections[page.path]);
   const titleBody = page.title
     .replace(/\s*\|\s*QRrekha$/u, "")
     .replace(/^QRrekha\s*[|—–-]\s*/u, "")
