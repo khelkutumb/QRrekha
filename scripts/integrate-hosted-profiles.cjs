@@ -506,7 +506,7 @@ if (!source.includes("HostedProfileCreator")) {
       img.setAttribute("alt", "QRrekha");
       img.style.setProperty("object-fit", "contain");
     });
-    document.querySelectorAll("link[rel~='icon']").forEach((link) => { link.href = faviconUrl; });
+    document.querySelectorAll("link[rel~='icon']").forEach((link) => { link.href = faviconUrl; link.type = "image/png"; link.sizes = "96x96"; });
   };
   refreshLogo();
   const observer = new MutationObserver(refreshLogo);

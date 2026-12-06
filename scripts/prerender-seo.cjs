@@ -206,7 +206,7 @@ for (const page of pages) {
   html = setTag(html, /<meta name="twitter:title" content="[^"]*"[^>]*>/iu, '<meta name="twitter:title" content="' + escapeHtml(page.title) + '">');
   html = setTag(html, /<meta name="twitter:description" content="[^"]*"[^>]*>/iu, '<meta name="twitter:description" content="' + escapeHtml(page.description) + '">');
   html = setTag(html, /<meta name="robots" content="[^"]*"[^>]*>/iu, '<meta name="robots" content="index, follow, max-image-preview:large">');
-  html = setTag(html, /<link rel="icon"[^>]*>/iu, '<link rel="icon" type="image/svg+xml" href="/qrrekha-logo.svg">');
+  html = setTag(html, /<link rel="icon"[^>]*>/iu, '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">');
   html = setTag(html, /<meta property="og:type" content="[^"]*"[^>]*>/iu, '<meta property="og:type" content="website">');
   html = setTag(html, /<meta property="og:site_name" content="[^"]*"[^>]*>/iu, '<meta property="og:site_name" content="QRrekha">');
   html = setTag(html, /<meta property="og:image" content="[^"]*"[^>]*>/iu, '<meta property="og:image" content="' + origin + '/qrrekha-logo.svg">');
