@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type AdsterraBannerFormat =
   | "160x300"
@@ -49,12 +49,22 @@ export function PublicAdScripts() {
 
 export function AdsterraBanner({ format }: { format: AdsterraBannerFormat }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
+  );
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const activeFormat = format === "728x90" && isMobile ? "320x50" : format;
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
 
-    if (format === "native") {
+    if (activeFormat === "native") {
       const script = document.createElement("script");
       script.async = true;
       script.setAttribute("fetchpriority", "high");
@@ -68,33 +78,38 @@ export function AdsterraBanner({ format }: { format: AdsterraBannerFormat }) {
       return () => host.replaceChildren();
     }
 
-    const config = bannerConfig[format];
-    const options = document.createElement("script");
-    options.text = "var atOptions = " + JSON.stringify({
+    const config = bannerConfig[activeFormat];
+    const adWindow = window as Window & { atOptions?: Record<string, unknown> };
+    adWindow.atOptions = {
       key: config.key,
       format: "iframe",
       height: config.height,
       width: config.width,
       params: {},
-    }) + ";";
+    };
 
     const loader = document.createElement("script");
+    loader.async = false;
     loader.dataset.cfasync = "false";
     loader.src = config.src;
 
-    host.replaceChildren(options, loader);
-    return () => host.replaceChildren();
-  }, [format]);
+    host.replaceChildren(loader);
+    return () => {
+      loader.remove();
+      host.replaceChildren();
+      if (adWindow.atOptions?.key === config.key) delete adWindow.atOptions;
+    };
+  }, [activeFormat]);
 
-  const sizeClass = format === "native"
+  const sizeClass = activeFormat === "native"
     ? "w-full"
-    : format === "160x300" || format === "160x600"
+    : activeFormat === "160x300" || activeFormat === "160x600"
       ? "w-[160px] max-w-full"
-      : format === "300x250"
+      : activeFormat === "300x250"
         ? "w-[300px] max-w-full"
-        : format === "320x50"
+        : activeFormat === "320x50"
           ? "w-[320px] max-w-full"
-          : format === "468x60"
+          : activeFormat === "468x60"
             ? "w-[468px] max-w-full"
             : "w-full max-w-[728px]";
 
