@@ -85,9 +85,6 @@ function PageShell({ page, children }: { page: Page; children: React.ReactNode }
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{meta.title}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{meta.description}</p>
       </header>
-      <section className="qrrekha-info-card mt-5 rounded-3xl border px-6 py-7 shadow-sm sm:px-9 sm:py-9">
-        {children}
-      </section>
       {page !== "report" && (
         <div className="mx-auto mt-6 max-w-3xl space-y-5">
           <PublicAdScripts />
@@ -95,6 +92,9 @@ function PageShell({ page, children }: { page: Page; children: React.ReactNode }
           <AdsterraSmartlink />
         </div>
       )}
+      <section className="qrrekha-info-card mt-5 rounded-3xl border px-6 py-7 shadow-sm sm:px-9 sm:py-9">
+        {children}
+      </section>
     </div>
   </main>;
 }

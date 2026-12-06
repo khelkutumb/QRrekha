@@ -99,7 +99,7 @@ export function AdsterraBanner({ format }: { format: AdsterraBannerFormat }) {
             : "w-full max-w-[728px]";
 
   return (
-    <aside aria-label="Advertisement" className="mx-auto flex w-full flex-col items-center gap-2 overflow-hidden">
+    <aside aria-label="Advertisement" className="qrrekha-ad-slot mx-auto flex w-full flex-col items-center gap-2 overflow-hidden">
       <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">Advertisement</span>
       <div ref={hostRef} className={sizeClass + " flex min-h-0 items-center justify-center overflow-hidden"} />
     </aside>
