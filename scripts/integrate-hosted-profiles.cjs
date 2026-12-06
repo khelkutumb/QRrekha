@@ -496,7 +496,7 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   if (window.__qrrekhaLogoRefresh) return;
   window.__qrrekhaLogoRefresh = true;
-  const logoUrl = "/qrrekha-logo.svg?v=3";
+  const logoUrl = "/qrrekha-logo.svg?v=4";
   const refreshLogo = () => {
     document.querySelectorAll("header img, nav img, [role='banner'] img").forEach((img) => {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
@@ -739,7 +739,8 @@ if (fs.existsSync(htmlPath)) {
     '<meta property="og:site_name" content="QRrekha">',
     '<link rel="icon" type="image/svg+xml" href="/qrrekha-logo.svg">',
     '<meta property="og:image" content="https://qrrekha.pages.dev/qrrekha-logo.svg">',
-    '<meta name="twitter:card" content="summary">',
+    '<meta property="og:image:alt" content="QRrekha | One QR. Every destination.">',
+    '<meta name="twitter:card" content="summary_large_image">',
     '<link rel="canonical" href="https://qrrekha.pages.dev/">',
   ];
   for (const tag of headTags) {
