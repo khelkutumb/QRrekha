@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { qrrekhaSupabase } from "./qrrekhaAuth";
+import { PublicAdScripts, AdsterraBanner } from "./AdsterraAds";
 
 const styleText = `
 .qrrekha-landing {
@@ -367,6 +368,11 @@ export default function QRrekhaHome() {
           </div>
         </div>
       </section>
+
+      <div className="qh-shell" style={{ paddingTop: "20px", paddingBottom: "20px" }}>
+        <PublicAdScripts />
+        <AdsterraBanner format="728x90" />
+      </div>
 
       <section className="qh-section qh-shell" id="tools">
         <div className="qh-section-heading">
