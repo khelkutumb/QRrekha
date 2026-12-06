@@ -4,7 +4,7 @@ let source = fs.readFileSync(path, "utf8");
 if (!source.includes("HostedProfileCreator")) {
   const imports = [
     'import { useEffect } from "react";',
-    'import QrrekhaHome from "./QrrekhaHome";',
+    'import QRrekhaHome from "./QRrekhaHome";',
     'import HostedProfile from "./HostedProfile";',
     'import HostedProfileCreator from "./HostedProfileCreator";',
     'import StandardQrCreator from "./StandardQrCreator";',
@@ -23,7 +23,7 @@ if (!source.includes("HostedProfileCreator")) {
   // Redirect only the original application mount; the wrapper itself still renders <App />.
   const appMount = /<App\s*\/>/;
   if (!appMount.test(source)) throw new Error("Could not find the original App mount in main.tsx.");
-  source = source.replace(appMount, "<QrrekhaRoot />");
+  source = source.replace(appMount, "<QRrekhaRoot />");
 
   const marker = /ReactDOM\.createRoot\s*\(/;
   if (!marker.test(source)) throw new Error("Could not find ReactDOM.createRoot in main.tsx.");
@@ -502,10 +502,10 @@ if (!source.includes("HostedProfileCreator")) {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
       if (!/logo|qrrekha|brand/.test(hint)) return;
       if (!img.src.includes("/qrrekha-logo.svg")) img.src = logoUrl;
-      img.setAttribute("alt", "Qrrekha");
+      img.setAttribute("alt", "QRrekha");
       img.style.setProperty("object-fit", "contain");
     });
-    document.querySelectorAll("link[rel~='icon'], link[rel='apple-touch-icon']").forEach((link) => { link.href = logoUrl; });
+    document.querySelectorAll("link[rel~='icon']").forEach((link) => { link.href = logoUrl; });
   };
   refreshLogo();
   const observer = new MutationObserver(refreshLogo);
@@ -517,14 +517,14 @@ if (!source.includes("HostedProfileCreator")) {
   source = source.replace(marker, homepagePolishCode + footerCleanup + desktopHeaderCleanup + brandNavigationCleanup + standardQrRouting + sitePageRouting + socialCreatorRouting + logoRefresh + "\nReactDOM.createRoot(");
 
   const root = String.raw`
-function QrrekhaRoot() {
+function QRrekhaRoot() {
   const rawPath = window.location.pathname;
   const path = rawPath.replace(/\/+$/, "") || "/";
   useEffect(() => {
     const seo = path === "/create-qr"
-      ? { title: "Free QR Code Generator | Qrrekha", description: "Create a standard black-and-white QR code for a website or supported destination, download it and scan-test it before sharing." }
+      ? { title: "Free QR Code Generator | QRrekha", description: "Create a standard black-and-white QR code for a website or supported destination, download it and scan-test it before sharing." }
       : path === "/upi-qr-code-generator"
-        ? { title: "UPI QR Code Generator | Free Payment QR | Qrrekha", description: "Create a UPI payment QR code with a UPI ID, payee name and optional amount. Download and test it with Qrrekha before sharing." }
+        ? { title: "UPI QR Code Generator | Free Payment QR | QRrekha", description: "Create a UPI payment QR code with a UPI ID, payee name and optional amount. Download and test it with QRrekha before sharing." }
         : null;
     if (!seo) return;
     const title = seo.title;
@@ -563,7 +563,7 @@ function QrrekhaRoot() {
     structuredData.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: path === "/upi-qr-code-generator" ? "Qrrekha UPI QR Code Generator" : "Qrrekha Free QR Code Generator",
+      name: path === "/upi-qr-code-generator" ? "QRrekha UPI QR Code Generator" : "QRrekha Free QR Code Generator",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any",
       url: canonicalUrl,
@@ -605,8 +605,8 @@ function QrrekhaRoot() {
   if (path === "/create-qr") return <><AccountMenu /><StandardQrCreator /><SiteFooter /></>;
   if (path === "/hosted") return <><AccountMenu /><HostedProfileCreator /><SiteFooter /></>;
   if (path === "/edit-profile") return <><AccountMenu /><HostedProfileEditor /><SiteFooter /></>;
-  if (path === "/") return <QrrekhaHome />;
-  return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to Qrrekha</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
+  if (path === "/") return <QRrekhaHome />;
+  return <><AccountMenu /><main className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-6 py-20 text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-slate-500">404 · PAGE NOT FOUND</p><h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">This page isn’t here</h1><p className="mt-3 max-w-md text-sm leading-7 text-slate-600">The link may be outdated, or the page may have moved. Use one of the links below to continue.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><a href="/" className="rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white">Go to QRrekha</a><a href="/create-qr" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Create a QR code</a></div></main><SiteFooter /></>;
 }
 
 `;
@@ -723,18 +723,18 @@ fs.writeFileSync(
 const htmlPath = "qrrekha/index.html";
 if (fs.existsSync(htmlPath)) {
   let html = fs.readFileSync(htmlPath, "utf8");
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Qrrekha — One QR. Every destination.</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>QRrekha | One QR. Every destination.</title>");
   const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">';
   if (!html.includes("family=Plus+Jakarta+Sans")) html = html.replace("</head>", "    " + fontLinks + "\n</head>");
   const headTags = [
     '<meta name="google-site-verification" content="hhmOtLiqMwypRx-KnSRhmkHhgzAHl83KE2lsbLdunZI" />',
     '<meta name="description" content="Create free QR codes for links, contact details, Wi-Fi and UPI, or bring all your social links together with a shareable Social QR profile.">',
     '<meta name="theme-color" content="#050505">',
-    '<meta property="og:title" content="Qrrekha — One QR. Every destination.">',
+    '<meta property="og:title" content="QRrekha | One QR. Every destination.">',
     '<meta property="og:description" content="Create a QR code for the things you share every day, or bring all your socials together on one page.">',
     '<meta property="og:type" content="website">',
     '<meta property="og:url" content="https://qrrekha.pages.dev/">',
-    '<meta property="og:site_name" content="Qrrekha">',
+    '<meta property="og:site_name" content="QRrekha">',
     '<link rel="icon" type="image/svg+xml" href="/qrrekha-logo.svg">',
     '<meta property="og:image" content="https://qrrekha.pages.dev/qrrekha-logo.svg">',
     '<meta name="twitter:card" content="summary">',
@@ -749,7 +749,7 @@ if (fs.existsSync(htmlPath)) {
   fs.writeFileSync(htmlPath, html);
 }
 
-// Apply the Qrrekha name throughout the extracted legacy app. Preserve only the
+// Apply the QRrekha name throughout the extracted legacy app. Preserve only the
 // two old browser-storage key prefixes that the overlay reads once to migrate existing users.
 const rebrandRoot = "qrrekha";
 const rebrandTextExtensions = new Set([".html", ".js", ".jsx", ".ts", ".tsx", ".css", ".json", ".md", ".xml", ".txt", ".svg", ".webmanifest"]);
@@ -772,7 +772,7 @@ function rebrandExtractedTree(directory) {
     value = value
       .replaceAll("https://github.com/khelkutumb/Qrivora", "https://github.com/khelkutumb/QRrekha")
       .replaceAll("qrivora", "qrrekha")
-      .replaceAll("Qrivora", "Qrrekha")
+      .replaceAll("Qrivora", "QRrekha")
       .replaceAll("QRIVORA", "QRREKHA");
     for (const [legacy, token] of legacyTokens) value = value.replaceAll(token, legacy);
     if (value !== original) fs.writeFileSync(target, value);
