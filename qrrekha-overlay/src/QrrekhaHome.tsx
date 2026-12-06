@@ -244,9 +244,9 @@ function setTheme(dark: boolean) {
 }
 
 function Brand() {
-  return <a className="qh-brand" href="/" aria-label="Qrrekha home">
+  return <a className="qh-brand" href="/" aria-label="QRrekha home">
     <img src="/qrrekha-logo.svg" alt="" />
-    <span className="qh-brand-word">Qrrekha</span>
+    <span className="qh-brand-word">QRrekha</span>
   </a>;
 }
 
@@ -254,7 +254,7 @@ function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
 
-export default function QrrekhaHome() {
+export default function QRrekhaHome() {
   const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
@@ -274,7 +274,7 @@ export default function QrrekhaHome() {
   }, []);
 
   useEffect(() => {
-    const title = "Qrrekha — One QR. Every destination.";
+    const title = "QRrekha | One QR. Every destination.";
     const description = "Create free QR codes for links, contact details, Wi-Fi and UPI, or bring all your social links together with a shareable Social QR profile.";
     document.title = title;
     const setMeta = (attribute: "name" | "property", key: string, value: string) => {
@@ -299,7 +299,7 @@ export default function QrrekhaHome() {
     let schema = document.getElementById("qrrekha-home-schema") as HTMLScriptElement | null;
     if (!schema) { schema = document.createElement("script"); schema.id = "qrrekha-home-schema"; schema.type = "application/ld+json"; document.head.appendChild(schema); }
     schema.textContent = JSON.stringify({
-      "@context": "https://schema.org", "@type": "WebSite", name: "Qrrekha",
+      "@context": "https://schema.org", "@type": "WebSite", name: "QRrekha",
       url: window.location.origin + "/", description
     });
   }, []);
@@ -370,7 +370,7 @@ export default function QrrekhaHome() {
 
       <section className="qh-section qh-shell" id="tools">
         <div className="qh-section-heading">
-          <span className="qh-kicker">Explore Qrrekha</span>
+          <span className="qh-kicker">Explore QRrekha</span>
           <h2>Choose the QR that fits.</h2>
           <p>Make a QR for one destination, or create a page for all your social links.</p>
         </div>
@@ -392,7 +392,7 @@ export default function QrrekhaHome() {
         </div>
       </section>
 
-      <section className="qh-shell" aria-label="Start creating with Qrrekha">
+      <section className="qh-shell" aria-label="Start creating with QRrekha">
         <div className="qh-cta">
           <div className="qh-cta-copy">
             <span className="qh-kicker">Ready when you are</span>
@@ -434,7 +434,7 @@ export default function QrrekhaHome() {
           <nav className="qh-footer-group" aria-label="Learn links">
             <h3>Explore</h3>
             <a href="/qr-code-guide">QR code guide</a>
-            <a href="/about">About Qrrekha</a>
+            <a href="/about">About QRrekha</a>
             <a href="/help">Help center</a>
           </nav>
           <nav className="qh-footer-group" aria-label="Support links">
@@ -446,7 +446,7 @@ export default function QrrekhaHome() {
           </nav>
         </div>
         <div className="qh-footer-bottom">
-          <span>© {new Date().getFullYear()} Qrrekha. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} QRrekha. All rights reserved.</span>
           <div className="qh-footer-legal"><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></div>
         </div>
       </div>
