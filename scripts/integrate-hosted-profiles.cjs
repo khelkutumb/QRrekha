@@ -529,7 +529,7 @@ function QRrekhaRoot() {
     if (!seo) return;
     const title = seo.title;
     const description = seo.description;
-    const canonicalUrl = window.location.origin + (path === "/" ? "/" : path.replace(/\\/+$/, "") + "/");
+    const canonicalUrl = window.location.origin + (path === "/" ? "/" : path.replace(/\/+$/, "") + "/");
     document.title = title;
     const setMeta = (attribute: "name" | "property", key: string, value: string) => {
       let tag = document.querySelector('meta[' + attribute + '="' + key + '"]');
