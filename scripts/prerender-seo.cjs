@@ -191,9 +191,9 @@ function renderFallback(page) {
 
 for (const page of pages) {
   const titleBody = page.title
-    .replace(/\\s*\\|\\s*QRrekha$/u, "")
-    .replace(/^QRrekha\\s*[|—–-]\\s*/u, "")
-    .replace(/\\s*[—–]\\s*/gu, " | ");
+    .replace(/\s*\\|\s*QRrekha$/u, "")
+    .replace(/^QRrekha\s*[|—–-]\s*/u, "")
+    .replace(/\s*[—–]\s*/gu, " | ");
   page.title = "QRrekha | " + titleBody;
   const canonical = origin + canonicalPath(page.path);
   let html = baseHtml;
