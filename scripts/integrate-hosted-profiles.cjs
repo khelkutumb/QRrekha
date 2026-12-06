@@ -496,7 +496,7 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   if (window.__qrrekhaLogoRefresh) return;
   window.__qrrekhaLogoRefresh = true;
-  const logoUrl = "/qrrekha-logo.svg?v=4";
+  const logoUrl = "/favicon.svg?v=4";
   const refreshLogo = () => {
     document.querySelectorAll("header img, nav img, [role='banner'] img").forEach((img) => {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
