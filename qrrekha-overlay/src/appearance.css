@@ -964,3 +964,6 @@ html.qrrekha-dark :focus-visible, html.dark :focus-visible { outline-color: #fff
 input, textarea, select { accent-color: #000 !important; }
 html.qrrekha-dark input, html.qrrekha-dark textarea, html.qrrekha-dark select,
 html.dark input, html.dark textarea, html.dark select { accent-color: #fff !important; }
+
+/* Keep fixed-size Adsterra creatives within the available mobile width. */
+.qrrekha-ad-slot iframe{max-width:100%;}
