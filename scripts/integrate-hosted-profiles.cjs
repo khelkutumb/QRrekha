@@ -496,7 +496,8 @@ if (!source.includes("HostedProfileCreator")) {
 (function () {
   if (window.__qrrekhaLogoRefresh) return;
   window.__qrrekhaLogoRefresh = true;
-  const logoUrl = "/favicon.svg?v=4";
+  const logoUrl = "/qrrekha-logo.svg?v=4";
+  const faviconUrl = "/favicon-96.png";
   const refreshLogo = () => {
     document.querySelectorAll("header img, nav img, [role='banner'] img").forEach((img) => {
       const hint = [img.getAttribute("alt"), img.getAttribute("title"), img.getAttribute("aria-label"), img.getAttribute("src")].join(" ").toLowerCase();
@@ -505,7 +506,7 @@ if (!source.includes("HostedProfileCreator")) {
       img.setAttribute("alt", "QRrekha");
       img.style.setProperty("object-fit", "contain");
     });
-    document.querySelectorAll("link[rel~='icon']").forEach((link) => { link.href = logoUrl; });
+    document.querySelectorAll("link[rel~='icon']").forEach((link) => { link.href = faviconUrl; });
   };
   refreshLogo();
   const observer = new MutationObserver(refreshLogo);
@@ -737,7 +738,7 @@ if (fs.existsSync(htmlPath)) {
     '<meta property="og:type" content="website">',
     '<meta property="og:url" content="https://qrrekha.pages.dev/">',
     '<meta property="og:site_name" content="QRrekha">',
-    '<link rel="icon" type="image/svg+xml" href="/qrrekha-logo.svg">',
+    '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">',
     '<meta property="og:image" content="https://qrrekha.pages.dev/qrrekha-logo.svg">',
     '<meta property="og:image:alt" content="QRrekha | One QR. Every destination.">',
     '<meta name="twitter:card" content="summary_large_image">',
