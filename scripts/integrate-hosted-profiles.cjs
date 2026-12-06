@@ -728,6 +728,8 @@ if (fs.existsSync(htmlPath)) {
   if (!html.includes("family=Plus+Jakarta+Sans")) html = html.replace("</head>", "    " + fontLinks + "\n</head>");
   const headTags = [
     '<meta name="google-site-verification" content="hhmOtLiqMwypRx-KnSRhmkHhgzAHl83KE2lsbLdunZI" />',
+    '<meta name="application-name" content="QRrekha">',
+    '<link rel="manifest" href="/site.webmanifest">',
     '<meta name="description" content="Create free QR codes for links, contact details, Wi-Fi and UPI, or bring all your social links together with a shareable Social QR profile.">',
     '<meta name="theme-color" content="#050505">',
     '<meta property="og:title" content="QRrekha | One QR. Every destination.">',
