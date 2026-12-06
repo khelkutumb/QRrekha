@@ -74,7 +74,7 @@ const pages = [
   },
   {
     path: "/about",
-    title: "About QRrekha | Simple QR Codes and Social Profiles",
+    title: "About | Simple QR Codes and Social Profiles",
     description: "Learn about QRrekha's free QR generator and social profile pages for sharing public links from one scannable destination.",
     heading: "About QRrekha",
     intro: "QRrekha makes it easier to create QR codes and share the public links people need to find you online.",
@@ -116,7 +116,7 @@ const pages = [
   },
   {
     path: "/privacy",
-    title: "QRrekha Privacy Policy | Accounts and Public Profiles",
+    title: "Privacy Policy | Accounts and Public Profiles",
     description: "Understand how QRrekha handles account details, public profile information, photos, reports and third-party links.",
     heading: "Privacy policy",
     intro: "This summary explains the main information used to provide QRrekha accounts, QR codes and hosted Social QR profiles. Read the full policy in the QRrekha app for details.",
@@ -129,7 +129,7 @@ const pages = [
   },
   {
     path: "/terms",
-    title: "QRrekha Terms of Use | QR Codes and Social Profiles",
+    title: "Terms of Use | QR Codes and Social Profiles",
     description: "Read the rules for creating QR codes, publishing social profiles, sharing links and using QRrekha responsibly.",
     heading: "Terms of use",
     intro: "Use QRrekha lawfully and responsibly. These key points summarize how standard QR creation and hosted Social QR profiles should be used.",
@@ -155,7 +155,7 @@ const pages = [
   },
   {
     path: "/report",
-    title: "Report a QRrekha Profile | Safety and Abuse Reports",
+    title: "Report a Profile | Safety and Abuse Reports",
     description: "Report a public QRrekha profile for spam, impersonation, abusive content or suspicious links and help keep visitors safer.",
     heading: "Report a profile",
     intro: "Use the report form to flag a public QRrekha Social QR profile that may contain spam, impersonation, harassment or a suspicious destination.",
