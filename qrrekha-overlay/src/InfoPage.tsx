@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { submitProfileReport } from "./qrrekhaApi";
+import { AdsterraBanner, AdsterraSmartlink, PublicAdScripts, type AdsterraBannerFormat } from "./AdsterraAds";
 
 type Page = "about" | "help" | "contact" | "privacy" | "terms" | "disclaimer" | "report" | "business" | "qr-code-guide";
 
@@ -13,6 +14,16 @@ const pageMeta: Record<Page, { title: string; description: string }> = {
   report: { title: "Report a profile", description: "Report a public Qrrekha profile for spam, impersonation, abusive content or suspicious links and help keep the community safer." },
   business: { title: "QR codes for businesses", description: "Explore practical ways to use QR codes for business cards, menus, storefronts, product information and customer contact." },
   "qr-code-guide": { title: "QR code guide", description: "Learn how to create, test and share standard black-and-white QR codes, with practical tips for reliable scanning." },
+};
+
+const bannerByPage: Partial<Record<Page, AdsterraBannerFormat>> = {
+  business: "160x300",
+  "qr-code-guide": "468x60",
+  help: "160x600",
+  contact: "320x50",
+  about: "300x250",
+  disclaimer: "728x90",
+  terms: "native",
 };
 
 function PageShell({ page, children }: { page: Page; children: React.ReactNode }) {
@@ -77,6 +88,13 @@ function PageShell({ page, children }: { page: Page; children: React.ReactNode }
       <section className="qrrekha-info-card mt-5 rounded-3xl border px-6 py-7 shadow-sm sm:px-9 sm:py-9">
         {children}
       </section>
+      {page !== "report" && (
+        <div className="mx-auto mt-6 max-w-3xl space-y-5">
+          <PublicAdScripts />
+          {bannerByPage[page] && <AdsterraBanner format={bannerByPage[page]!} />}
+          <AdsterraSmartlink />
+        </div>
+      )}
     </div>
   </main>;
 }
@@ -223,6 +241,7 @@ export default function InfoPage({ page }: { page: Page }) {
       <div><h2 className="text-base font-bold text-slate-900">Retention</h2><p className="mt-1">Account and profile information is kept while needed to provide the service. Safety reports and related moderation records may be retained after a profile or account is deleted when reasonably necessary to investigate abuse, protect users, resolve disputes or meet legal obligations. Report references to deleted profiles are detached from the deleted profile record.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Sign-in session</h2><p className="mt-1">Qrrekha uses browser storage for your authentication session so you can remain signed in between visits. You can sign out to clear the local session on your device.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Security</h2><p className="mt-1">Qrrekha uses server-side account checks and database access controls to protect account-managed profiles. No internet service can promise absolute security, so avoid submitting sensitive information.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Advertising and Adsterra</h2><p className="mt-1">Selected public information pages display advertisements and a sponsored link served through Adsterra. When these ad scripts load, Adsterra and its partners may process technical information such as your IP address, browser and device details, the page URL, cookies or similar identifiers, and ad interactions to deliver ads, measure performance and help prevent fraud. Their processing is governed by their own privacy notices and settings. Qrrekha does not intentionally include QR content entered into the generator, generated QR payloads, account credentials, private profile edit keys or private profile-management data in advertising requests, analytics events or advertising URLs.</p></div>
     </div>
   </PageShell>;
 
@@ -245,6 +264,7 @@ export default function InfoPage({ page }: { page: Page }) {
       <div><h2 className="text-base font-bold text-slate-900">Your content and links</h2><p className="mt-1">You are responsible for the names, text and destinations you submit. Do not use profiles for impersonation, harassment, scams, malware, unlawful material or misleading links. Only publish information you have permission to share.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Public profiles</h2><p className="mt-1">Published Social QR profiles are publicly accessible. Anyone who scans or receives the profile link may view its content and follow its external links. Do not use a public profile to store confidential or sensitive information.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">External services</h2><p className="mt-1">Qrrekha does not control third-party websites linked from profiles. Check the destination before sharing a QR code and exercise normal care when opening external links.</p></div>
+      <div><h2 className="text-base font-bold text-slate-900">Advertisements</h2><p className="mt-1">Selected public information pages may display advertisements and sponsored links provided by third parties. Those providers may process technical information and ad interactions under their own terms and privacy notices. Sponsored links are labelled as advertisements; review a destination before opening it.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Changes and availability</h2><p className="mt-1">Features may be updated, changed or temporarily unavailable as the service is maintained. Keep your own copy of important links and information.</p></div>
       <div><h2 className="text-base font-bold text-slate-900">Reporting concerns</h2><p className="mt-1">Use the <a href="/report" className="font-semibold text-slate-900 underline underline-offset-4">Report a profile</a> page to flag public profiles that appear to violate these rules. Reports are reviewed, but submission does not guarantee a particular outcome or response time.</p></div>
     </div>
