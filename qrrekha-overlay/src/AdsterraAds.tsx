@@ -58,7 +58,7 @@ export function AdsterraBanner({ format }: { format: AdsterraBannerFormat }) {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-  const activeFormat = format === "728x90" && isMobile ? "320x50" : format;
+  const activeFormat = (format === "728x90" || format === "468x60") && isMobile ? "320x50" : format;
 
   useEffect(() => {
     const host = hostRef.current;
