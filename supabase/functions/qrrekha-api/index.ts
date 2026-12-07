@@ -144,7 +144,10 @@ async function authenticatedUser(req: Request): Promise<string | null> {
 function isQrrekhaAdmin(user: { email?: string; email_confirmed_at?: string | null } | null) {
   return user?.email?.toLowerCase() === "khelkutumb@gmail.com" && !!user.email_confirmed_at;
 }
-function hasRecentAuthentication(req: Request, maxAgeSeconds = 300) {
+// Call only after authenticatedAccount() has verified this same bearer token
+// with Supabase Auth. auth_time records the user's actual authentication time;
+// iat changes when a token is refreshed and is not suitable for reauthentication.
+function hasRecentAuthentication(req: Request, verifiedUserId: string, maxAgeSeconds = 300) {
   const match = (req.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return false;
   try {
@@ -153,9 +156,10 @@ function hasRecentAuthentication(req: Request, maxAgeSeconds = 300) {
     const normalized = payloadPart.replace(/-/g, "+").replace(/_/g, "/");
     const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
     const payload = JSON.parse(atob(padded));
-    const issuedAt = Number(payload.iat);
-    const age = Date.now() / 1000 - issuedAt;
-    return Number.isFinite(issuedAt) && age >= 0 && age <= maxAgeSeconds;
+    const authTime = Number(payload.auth_time);
+    const age = Date.now() / 1000 - authTime;
+    return payload.sub === verifiedUserId &&
+      Number.isFinite(authTime) && age >= 0 && age <= maxAgeSeconds;
   } catch { return false; }
 }
 
@@ -241,7 +245,7 @@ async function handle(req: Request) {
   if (action === "delete-account") {
     const account = await authenticatedAccount(req);
     if (!account) return response({ error: "Please sign in again before deleting your account." }, 401, origin);
-    if (!hasRecentAuthentication(req)) return response({ error: "Please confirm your password again before deleting your account." }, 401, origin);
+    if (!hasRecentAuthentication(req, account.id)) return response({ error: "Please confirm your password again before deleting your account." }, 401, origin);
     if (!await rateLimit(req, "account-delete:" + account.id, 3, 3600)) {
       return response({ error: "Account deletion limit reached. Please try again later." }, 429, origin);
     }
