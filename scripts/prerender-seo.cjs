@@ -190,7 +190,7 @@ const supplementalSections = {
 function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/"; }
 
 const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
-const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map(match => match[1].trim());
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1].trim());
 if (!sitemapLocations.length) throw new Error("Sitemap contains no URLs; refusing to prerender an empty site.");
 const canonicalized = new Map();
 const sitemapPaths = sitemapLocations.map(location => {
@@ -207,7 +207,7 @@ if (new Set(sitemapPaths).size !== sitemapPaths.length) {
   throw new Error("Sitemap contains duplicate URLs or routes after canonical normalization.");
 }
 if (canonicalized.size) {
-  const normalizedSitemap = sitemap.replace(/<loc>([^<]+)<\\/loc>/gu, (match, location) => {
+  const normalizedSitemap = sitemap.replace(/<loc>([^<]+)<\/loc>/gu, (match, location) => {
     const trimmed = location.trim();
     return "<loc>" + (canonicalized.get(trimmed) || trimmed) + "</loc>";
   });
