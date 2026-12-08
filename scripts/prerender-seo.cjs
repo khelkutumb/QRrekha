@@ -187,7 +187,7 @@ const supplementalSections = {
 };
 
 
-function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\\/+$/u, "") + "/"; }
+function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/"; }
 
 const sourceSitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const sourceLocations = sourceSitemap.split("<loc>").slice(1).map(entry => entry.split("</loc>")[0].trim());
@@ -197,7 +197,7 @@ const sourcePaths = sourceLocations.map(location => {
   if (url.protocol !== "https:" || url.origin !== origin || url.search || url.hash) {
     throw new Error("Sitemap URL must use the canonical HTTPS origin without query or hash: " + location);
   }
-  return url.pathname === "/" ? "/" : url.pathname.replace(/\\/+$/u, "");
+  return url.pathname === "/" ? "/" : url.pathname.replace(/\/+$/u, "");
 });
 if (new Set(sourcePaths).size !== sourcePaths.length) throw new Error("Source sitemap contains duplicate routes.");
 
@@ -209,10 +209,10 @@ if (obsoleteRoutes.some(route => route !== "/how-it-works")) {
   throw new Error("Sitemap routes without public page content: " + obsoleteRoutes.join(", "));
 }
 
-const canonicalSitemap = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
-  pages.map(page => "  <url><loc>" + origin + canonicalPath(page.path) + "</loc></url>").join("\\n") +
-  "\\n</urlset>\\n";
+const canonicalSitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  pages.map(page => "  <url><loc>" + origin + canonicalPath(page.path) + "</loc></url>").join("\n") +
+  "\n</urlset>\n";
 fs.writeFileSync(path.join(dist, "sitemap.xml"), canonicalSitemap, "utf8");
 
 function escapeHtml(value) {
