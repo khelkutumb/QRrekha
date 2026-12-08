@@ -61,13 +61,14 @@ const pages = [
   {
     path: "/qr-code-guide",
     title: "QR Code Guide: Create, Test and Print | QRrekha",
-    description: "Learn how to create, test and share standard black-and-white QR codes, with practical tips for reliable scanning on screens and in print.",
+    description: "Learn how static QR codes work, when they keep working, how hosted Social QR profiles differ, and how to test a code before printing or sharing.",
     heading: "QR code guide",
     intro: "A QR code works best when it opens the right destination and can be scanned easily in the place where people will use it. Follow these steps before sharing a code.",
     sections: [
       { heading: "Choose the right QR type", paragraphs: ["Decide what should happen after a scan. A website QR opens a page; a contact QR can share details; a Wi-Fi QR can help someone join a network; and a UPI QR can open a supported payment app. Use a Social QR profile when you want to share several public links from one page."] },
       { heading: "Keep the code easy to scan", paragraphs: ["QRrekha uses black QR modules on a white background with a clear quiet zone. Keep that border intact, avoid stretching or cropping the image, and do not cover the pattern with text or other objects."] },
       { heading: "Test the final image", paragraphs: ["Scan the downloaded file on more than one phone. For printed material, test the actual printed size, viewing distance and lighting. Confirm that the destination opens quickly and works on a mobile screen."] },
+      { heading: "Static QR codes and hosted Social QR profiles", paragraphs: ["The standard QR generator creates a static code: the destination is encoded directly in the pattern, not routed through a Qrrekha short link. It does not need an account, subscription or scan allowance. It keeps working as long as the encoded destination remains available. If you change that destination, create and print a new code.", "A Social QR profile is different. Its code opens a Qrrekha-hosted profile page, so you can update the links on that page without printing a new code. The profile depends on the page remaining published and the Qrrekha service remaining available."] },
       { heading: "Keep the destination available", paragraphs: ["A QR code stores the destination or data that was encoded when it was created. If a website address changes, the old code will still point to the old address. Use destinations you control and review printed codes when you update your links."] }
     ],
     links: [["Create a QR code", "/create-qr"], ["Social QR profiles", "/hosted"], ["Business QR ideas", "/business-social-qr-code"]]
@@ -92,6 +93,8 @@ const pages = [
     heading: "Help center",
     intro: "Find answers about creating standard QR codes and managing hosted Social QR profiles.",
     sections: [
+      { heading: "Do standard QR codes expire?", paragraphs: ["No. The standard generator creates a static code that contains its destination directly. It does not depend on a Qrrekha redirect, subscription or scan allowance. It keeps working while the destination itself remains available. A hosted Social QR profile is different because it opens a page hosted by Qrrekha."] },
+      { heading: "Can I change a QR code after printing it?", paragraphs: ["A standard static QR code cannot change its encoded destination. If the destination changes, create and print a new code. A hosted Social QR profile lets you update the links on its profile page without reprinting, but the profile must remain published and the service must remain available."] },
       { heading: "Do I need an account to create a QR code?", paragraphs: ["No. Both standard QR and Social QR creation work without signing in. Guest Social QR profiles use a private edit key; an account adds dashboard management."] },
       { heading: "How do I create a Social QR profile?", paragraphs: ["Open the hosted profile creator, add a display name and at least one public HTTPS link, review the page and publish it. Save the private edit key shown after publishing, or sign in to manage the profile from your dashboard."] },
       { heading: "Can anyone see my published profile?", paragraphs: ["Yes. Anyone with a published profile link or QR code can view its public details and follow its links. Do not add passwords or private information."] },
