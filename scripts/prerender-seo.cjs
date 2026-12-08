@@ -187,40 +187,33 @@ const supplementalSections = {
 };
 
 
-function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/"; }
+function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\\/+$/u, "") + "/"; }
 
-const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
-const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1].trim());
-if (!sitemapLocations.length) throw new Error("Sitemap contains no URLs; refusing to prerender an empty site.");
-const canonicalized = new Map();
-const sitemapPaths = sitemapLocations.map(location => {
+const sourceSitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
+const sourceLocations = sourceSitemap.split("<loc>").slice(1).map(entry => entry.split("</loc>")[0].trim());
+if (!sourceLocations.length) throw new Error("Sitemap contains no URLs; refusing to prerender an empty site.");
+const sourcePaths = sourceLocations.map(location => {
   const url = new URL(location);
   if (url.protocol !== "https:" || url.origin !== origin || url.search || url.hash) {
     throw new Error("Sitemap URL must use the canonical HTTPS origin without query or hash: " + location);
   }
-  const expectedPath = canonicalPath(url.pathname);
-  const canonicalUrl = origin + expectedPath;
-  if (canonicalUrl !== location) canonicalized.set(location, canonicalUrl);
-  return expectedPath === "/" ? "/" : expectedPath.slice(0, -1);
+  return url.pathname === "/" ? "/" : url.pathname.replace(/\\/+$/u, "");
 });
-if (new Set(sitemapPaths).size !== sitemapPaths.length) {
-  throw new Error("Sitemap contains duplicate URLs or routes after canonical normalization.");
-}
-if (canonicalized.size) {
-  const normalizedSitemap = sitemap.replace(/<loc>([^<]+)<\/loc>/gu, (match, location) => {
-    const trimmed = location.trim();
-    return "<loc>" + (canonicalized.get(trimmed) || trimmed) + "</loc>";
-  });
-  fs.writeFileSync(path.join(dist, "sitemap.xml"), normalizedSitemap, "utf8");
-}
+if (new Set(sourcePaths).size !== sourcePaths.length) throw new Error("Source sitemap contains duplicate routes.");
+
 const pagePaths = pages.map(page => page.path);
 if (new Set(pagePaths).size !== pagePaths.length) throw new Error("Public QRrekha page paths must be unique.");
-const sitemapPathSet = new Set(sitemapPaths);
-const missingPages = sitemapPaths.filter(route => !pagePaths.includes(route));
-const unlistedPages = pagePaths.filter(route => !sitemapPathSet.has(route));
-if (missingPages.length) throw new Error("Sitemap routes without public page content: " + missingPages.join(", "));
-if (unlistedPages.length) throw new Error("Public pages missing from the sitemap: " + unlistedPages.join(", "));
 if (new Set(pages.map(page => page.title)).size !== pages.length) throw new Error("Public page titles must be unique.");
+const obsoleteRoutes = sourcePaths.filter(route => !pagePaths.includes(route));
+if (obsoleteRoutes.some(route => route !== "/how-it-works")) {
+  throw new Error("Sitemap routes without public page content: " + obsoleteRoutes.join(", "));
+}
+
+const canonicalSitemap = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
+  pages.map(page => "  <url><loc>" + origin + canonicalPath(page.path) + "</loc></url>").join("\\n") +
+  "\\n</urlset>\\n";
+fs.writeFileSync(path.join(dist, "sitemap.xml"), canonicalSitemap, "utf8");
 
 function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
