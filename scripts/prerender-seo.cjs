@@ -187,10 +187,10 @@ const supplementalSections = {
 };
 
 
-function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\\/+$/u, "") + "/"; }
+function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/"; }
 
 const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
-const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map(match => match[1].trim());
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => match[1].trim());
 if (!sitemapLocations.length) throw new Error("Sitemap contains no URLs; refusing to prerender an empty site.");
 const sitemapPaths = sitemapLocations.map(location => {
   const url = new URL(location);
@@ -199,7 +199,7 @@ const sitemapPaths = sitemapLocations.map(location => {
   }
   const expectedPath = canonicalPath(url.pathname);
   if (url.pathname !== expectedPath) throw new Error("Sitemap URL must use a trailing-slash canonical path: " + location);
-  return url.pathname === "/" ? "/" : url.pathname.replace(/\\/+$/u, "");
+  return url.pathname === "/" ? "/" : url.pathname.replace(/\/+$/u, "");
 });
 if (new Set(sitemapLocations).size !== sitemapLocations.length || new Set(sitemapPaths).size !== sitemapPaths.length) {
   throw new Error("Sitemap contains duplicate URLs or routes.");
