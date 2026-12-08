@@ -186,7 +186,32 @@ const supplementalSections = {
   ]
 };
 
-function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/"; }
+
+function canonicalPath(routePath) { return routePath === "/" ? "/" : routePath.replace(/\\/+$/u, "") + "/"; }
+
+const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map(match => match[1].trim());
+if (!sitemapLocations.length) throw new Error("Sitemap contains no URLs; refusing to prerender an empty site.");
+const sitemapPaths = sitemapLocations.map(location => {
+  const url = new URL(location);
+  if (url.protocol !== "https:" || url.origin !== origin || url.search || url.hash) {
+    throw new Error("Sitemap URL must use the canonical HTTPS origin without query or hash: " + location);
+  }
+  const expectedPath = canonicalPath(url.pathname);
+  if (url.pathname !== expectedPath) throw new Error("Sitemap URL must use a trailing-slash canonical path: " + location);
+  return url.pathname === "/" ? "/" : url.pathname.replace(/\\/+$/u, "");
+});
+if (new Set(sitemapLocations).size !== sitemapLocations.length || new Set(sitemapPaths).size !== sitemapPaths.length) {
+  throw new Error("Sitemap contains duplicate URLs or routes.");
+}
+const pagePaths = pages.map(page => page.path);
+if (new Set(pagePaths).size !== pagePaths.length) throw new Error("Public QRrekha page paths must be unique.");
+const sitemapPathSet = new Set(sitemapPaths);
+const missingPages = sitemapPaths.filter(route => !pagePaths.includes(route));
+const unlistedPages = pagePaths.filter(route => !sitemapPathSet.has(route));
+if (missingPages.length) throw new Error("Sitemap routes without public page content: " + missingPages.join(", "));
+if (unlistedPages.length) throw new Error("Public pages missing from the sitemap: " + unlistedPages.join(", "));
+if (new Set(pages.map(page => page.title)).size !== pages.length) throw new Error("Public page titles must be unique.");
 
 function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
